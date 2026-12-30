@@ -73,8 +73,13 @@ integration tests check configuration preservation only.
   leftover temporary paths. Two local compilations under different build
   roots produced identical outputs. All 203 paths have the same relative
   names as before. Nix also reproduced the firmware bundle, AppImage and
-  reports byte for byte on the same local builder. Cross-machine equality
-  remains untested. Verify each release artifact by its own digest.
+  reports byte for byte on the same local builder. The
+  [GitHub candidate for `8a89a9f`](https://github.com/sustainablelobster/rea-offline/actions/runs/52864466304)
+  and the local build of `e8765b1` used the same Nix derivation and produced
+  the same AppImage SHA-256,
+  `a4c9c0d71d8d2e780dc7f7d28ed085d84090bc055acabc08337f51068c1b1408`.
+  Only the candidate workflow changed between those commits. Both builders
+  passed all five offline tests. Verify each new artifact by its own digest.
 - Of 102 crate archives, 99 have a matching notice filename. The
   [pathfinder_simd 0.5.4 revision](https://github.com/servo/pathfinder/tree/6ef6ccb519d7771dbea02e7ef50cc0ee34b3020b)
   supplies separate MIT and Apache texts. The remaining two crates have
