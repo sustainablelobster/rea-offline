@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)
+root=$(CDPATH='' cd -- "${0%/*}/.." && pwd -P)
 prefix=$root/cutter/usr
 export LD_LIBRARY_PATH="$prefix/lib:$root/native/lib" QT_PLUGIN_PATH="$prefix/plugins"
 export PYTHONHOME="$prefix" PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1

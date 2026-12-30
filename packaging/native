@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)
+root=$(CDPATH='' cd -- "${0%/*}/.." && pwd -P)
 cmd=${0##*/}
 case "$cmd" in
   apktool) exec "$root/jdk/bin/java" -jar "$root/apktool.jar" "$@" ;;

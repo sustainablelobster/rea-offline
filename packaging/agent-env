@@ -1,5 +1,5 @@
 #!/bin/sh
 set -eu
-bindir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)
+bindir=$(CDPATH='' cd -- "${0%/*}" && pwd -P)
 export LITELLM_LOCAL_MODEL_COST_MAP=True HF_HUB_OFFLINE=1
 exec "$bindir/python3" -I -B -c 'import sys; from agent_env.cli import cli; sys.argv[0]="agent-env"; sys.exit(cli())' "$@"
