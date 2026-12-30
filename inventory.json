@@ -1,0 +1,117 @@
+{
+  "tools": {
+    "rea": {
+      "version": "7.2.0",
+      "license": "MIT",
+      "github": "morluto/rea"
+    },
+    "node": {
+      "version": "24.22.1",
+      "license": "MIT",
+      "github": "nodejs/node"
+    },
+    "lzma": {
+      "version": "1.5.3",
+      "license": "MIT",
+      "github": "Brooooooklyn/lzma"
+    },
+    "runtime": {
+      "version": "20251108",
+      "license": "MIT",
+      "github": "AppImage/type2-runtime"
+    },
+    "ghidra": {
+      "version": "12.2",
+      "license": "Apache-2.0",
+      "github": "NationalSecurityAgency/ghidra"
+    },
+    "jdk": {
+      "version": "25.0.5.1+2",
+      "license": "GPL-2.0-only WITH Classpath-exception-2.0",
+      "github": "adoptium/temurin25-binaries"
+    },
+    "jadx": {
+      "version": "1.5.7",
+      "license": "Apache-2.0",
+      "github": "skylot/jadx"
+    },
+    "jadx-mcp": {
+      "version": "0.8.0",
+      "license": "Apache-2.0",
+      "github": "1013503897/jadx-headless-mcp"
+    },
+    "apktool": {
+      "version": "3.0.3",
+      "license": "Apache-2.0",
+      "github": "iBotPeaches/Apktool"
+    },
+    "kuna": {
+      "version": "1.1000",
+      "license": "Apache-2.0",
+      "github": "Noelo-Lab/kuna"
+    },
+    "wabt": {
+      "version": "1.0.42",
+      "license": "Apache-2.0",
+      "github": "WebAssembly/wabt"
+    },
+    "wakaru": {
+      "version": "1.14.0",
+      "license": "Apache-2.0",
+      "github": "pionxzh/wakaru"
+    },
+    "nativeaot": {
+      "version": "effeb734fc570c32650f88b159608979dc7b423e",
+      "license": "MIT",
+      "github": "Washi1337/ghidra-nativeaot"
+    },
+    "rizin": {
+      "version": "0.9.1",
+      "license": "LGPL-3.0-only",
+      "github": "rizinorg/rizin"
+    },
+    "yr": {
+      "version": "1.25.0",
+      "license": "BSD-3-Clause",
+      "github": "VirusTotal/yara-x"
+    },
+    "ilspycmd": {
+      "version": "11.1.0.9782",
+      "license": "MIT",
+      "github": "icsharpcode/ILSpy"
+    },
+    "dotnet": {
+      "version": "10.0.16",
+      "license": "MIT",
+      "github": "dotnet/runtime"
+    },
+    "mitmdump": {
+      "version": "12.3.1",
+      "license": "MIT",
+      "github": "mitmproxy/mitmproxy"
+    }
+  },
+  "native": "sources.json",
+  "external": {
+    "IDA and Hex-Rays": "Vendor application and license required. No redistribution grant established.",
+    "Hopper": "No redistribution grant established for the vendor installer.",
+    "JEB": "Requires a licensed, caller-operated JEB MCP service.",
+    "Binary Ninja": "No redistribution grant established for the proprietary application.",
+    "Google Chrome": "No redistribution grant established for vendor binaries.",
+    "Docker": "A functioning daemon is a host service.",
+    "macOS and Windows helpers": "Only needed on non-Linux hosts.",
+    "Agent clients and models": "Provided by the offline user.",
+    "LLDB": "The LLDB trace adapter in this release runs through NativeMacOSProvider."
+  },
+  "pending": {
+    "Chromium": "Check portable browser, sandbox compatibility, source and notice obligations.",
+    "Cutter": "Check the GUI runtime, plugins, licensing and the REA bridge.",
+    "Binwalk": "Build and verify the version 3 provider and dependency closure.",
+    "Unblob": "The Linux 26.6.4 engine is bundled. Check sandbox behavior, wheel licenses and format-specific external extractors.",
+    "AgentEnv": "The desktop build workflow requires a Docker service, container images, and a separate Python >=3.11.4 environment for agentenv-framework 0.9.1485.",
+    "Frida": "Review the optional native component and unresolved upstream notices.",
+    "pwntools, pyelftools, Unicorn and pwndbg": "Review optional providers, native dependencies and component notices.",
+    "ida-pro-mcp": "Verify optional integration licensing separately from the vendor application.",
+    "Component review": "Check runtime static dependencies, bundled archives, missing notices and corresponding source completeness before redistribution."
+  }
+}

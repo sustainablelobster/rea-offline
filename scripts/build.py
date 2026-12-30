@@ -1,0 +1,258 @@
+"""Build a relocatable AppDir and Type 2 image from an already verified cache."""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess as sp
+import tarfile
+import tempfile
+
+from fetch import ROOT, digest, verify
+from catalog import report, discover
+
+IMAGE = "REA-x86_64.AppImage"
+EPOCH = 1735689600
+COMPRESS = {
+    "zstd": ["-comp", "zstd", "-Xcompression-level", "15"],
+    "xz": ["-comp", "xz", "-Xbcj", "x86"],
+    "store": ["-noI", "-noD", "-noF", "-noX"],
+    "fast": ["-comp", "zstd", "-Xcompression-level", "3"],
+}
+
+
+def run(*cmd):
+    sp.run(cmd, check=True)
+
+
+def copy(src, target, executable=False):
+    target.parent.mkdir(exist_ok=True, parents=True)
+    shutil.copyfile(src, target)
+    target.chmod(0o755 if executable else 0o644)
+
+
+def unpack(archive, target, strip=True, select=None):
+    target.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(archive) as tar:
+        for member in tar:
+            if select and not select(member.name):
+                continue
+            if strip:
+                head, _, name = member.name.partition('/')
+                if not name:
+                    continue
+                if member.islnk():
+                    member.linkname = member.linkname.removeprefix(head + '/')
+                member.name = name
+            tar.extract(member, target, filter="data")
+
+
+def unzip(archive, target):
+    run('unzip', '-qq', '-o', archive, '-d', target)
+
+
+def patch_rea(rea):
+    # The CLI ships both an ES module tree and compiled command chunks.
+    # Check the anchors in both and refuse to silently lose offline behavior.
+    def patch(path, anchor, addition):
+        text = path.read_text()
+        if text.count(anchor) != 1:
+            raise ValueError(f"Review upstream change in {path}: {anchor}")
+        path.write_text(text.replace(anchor, anchor + '\n' + addition))
+
+    dist = rea / "dist"
+    (chunk,) = (dist / "cli-runtime").glob("commandSuggestion-*.js")
+    for path in [chunk, dist / "application/ClientRegistrationIdentity.js"]:
+        patch(path, 'currentClientRegistrationCommand = (selection = {}) => {',
+              'if (process.env.REA_OFFLINE_LAUNCHER) return [process.env.REA_OFFLINE_LAUNCHER, "mcp"];')
+        patch(path, 'inspectDirectRegistrationCommand = (command, currentCommandPath, lookup) => {',
+              '''if (process.env.REA_OFFLINE_LAUNCHER && command.length === 2 &&
+                 command[0] === process.env.REA_OFFLINE_LAUNCHER && command[1] === "mcp")
+                 return {launch:"offline",identity:"owned",installation:"current",entrypoint:command[0]};''')
+    (chunk,) = (dist / "cli-runtime").glob("SetupRegistrationEnvironment-*.js")
+    for path in [chunk, dist / "application/SetupRegistrationEnvironment.js"]:
+        patch(path, 'Object.entries(registrationEnvironment).filter(([key]) =>',
+              '!String(registrationEnvironment[key]).startsWith(process.env.REA_OFFLINE_ROOT + "/") &&')
+        patch(path, 'const value = environment[key];',
+              'if (String(value).startsWith(process.env.REA_OFFLINE_ROOT + "/")) return [];')
+    for path in [chunk, dist / 'application/ClientRegistrationStatus.js']:
+        marker = 'if (commandFacts.launch === "managed_shim")'
+        text = path.read_text()
+        if text.count(marker) != 1:
+            raise ValueError(f"Review registration alignment in {path}")
+        path.write_text(text.replace(marker, 'if (commandFacts.launch === "offline" && identity === "owned") return "aligned";\n' + marker))
+    (chunk,) = (dist / "cli-runtime").glob("SetupHost-*.js")
+    for path in [chunk, dist / "application/SetupPlan.js"]:
+        text, count = re.subn(r'const installHopper = input\.forceHopperInstall[^;]+;',
+                              'const installHopper = false;', path.read_text())
+        if count != 1:
+            raise ValueError(f"Review upstream Hopper setup logic in {path}")
+        path.write_text(text)
+    skill = rea / 'skills/reverse-engineer-anything/SKILL.md'
+    skill.write_text(re.sub(r'npx (?:-y )?rea-agents(?:@[\d.]+)?', 'REA-x86_64.AppImage', skill.read_text()))
+
+
+def native(cache, lock, app, work):
+    tree = work / 'debs'
+    for name, entry in lock.items():
+        if name.endswith('.deb'):
+            with sp.Popen(['dpkg-deb', '--fsys-tarfile', cache / name], stdout=sp.PIPE) as proc:
+                with tarfile.open(fileobj=proc.stdout, mode="r|") as archive:
+                    for member in archive:
+                        if member.isfile():
+                            archive.extract(member, tree, filter="data")
+                proc.stdout.read()
+                if proc.wait():
+                    raise ValueError(f"Invalid package {name}")
+    for name, entry in lock.items():
+        if 'files' not in entry:
+            continue
+        pkg = entry['package']
+        for dest, rel in entry['files'].items():
+            path = tree / rel
+            if not path.is_file():
+                path = tree / 'usr' / rel
+            if '.so.' in dest or dest.endswith('.so'):
+                copy(path, app / 'native/lib' / dest)
+            else:
+                copy(path, app / 'native/bin' / dest, True)
+                copy(ROOT / 'packaging/native', app / 'bin' / dest, True)
+        doc = tree / 'usr/share/doc' / pkg / 'copyright'
+        if not doc.is_file():
+            # These split packages use symlinks to a sibling's notice.
+            # Only regular files are imported from the distribution archives.
+            parent = {'binutils': 'binutils-common', 'ncurses': 'libtinfo6',
+                      'python3.10': 'libpython3.10-minimal'}.get(entry['source'], entry['source'])
+            doc = tree / 'usr/share/doc' / parent / 'copyright'
+        if not doc.is_file() or not doc.resolve().is_relative_to(tree):
+            raise ValueError(f"Missing native package notice: {pkg}")
+        copy(doc, app / 'legal/notices' / pkg)
+    for item in ['share/common-licenses', 'lib/python3.10', 'share/libsigrokdecode', 'share/gdb', 'share/wireshark', 'lib/x86_64-linux-gnu/wireshark']:
+        shutil.copytree(tree / 'usr' / item, app / 'native' / item, symlinks=True)
+    for link in (app / 'native').rglob('*'):
+        if link.is_symlink() and (not link.exists() or not link.resolve().is_relative_to(app)):
+            link.unlink()
+    copy(tree / 'usr/lib/file/magic.mgc', app / 'native/share/misc/magic.mgc')
+    for cmd in ['python3', 'apktool', 'ilspycmd']:
+        copy(ROOT / 'packaging/native', app / 'bin' / cmd, True)
+    shutil.rmtree(tree)
+
+
+def nativeaot(cache, app, work):
+    source, bridge, classes = [work / n for n in ('nativeaot', 'bridge', 'classes')]
+    unpack(cache / 'nativeaot', source)
+    unpack(cache / 'upstream', bridge, select=lambda n: '/bridge/nativeaot/' in n)
+    classes.mkdir()
+    files = sorted((source / 'src/main/java').rglob('*.java')) + sorted(bridge.rglob('*.java'))
+    cp = ':'.join(map(str, sorted((app / 'ghidra/Ghidra').rglob('*.jar'))))
+    java = Path(os.environ.get("JAVA_HOME", app / "jdk")) / "bin"
+    run(java / "javac", '-J-Xmx512m', '-J-XX:ActiveProcessorCount=2', '--release', '25',
+        '-proc:none', '-cp', cp, '-d', classes, *files)
+    copy(source / 'LICENSE.md', classes / 'LICENSE-ghidra-nativeaot.md')
+    run(java / "jar", '--create', '--file', app / 'nativeaot.jar',
+        '--date=2025-01-01T00:00:00Z', '-C', classes, '.')
+
+
+def assemble(cache, lock, app, work):
+    app.mkdir()
+    copy(ROOT / "packaging/AppRun", app / "AppRun", True)
+    copy(ROOT / "packaging/rea.desktop", app / "rea.desktop")
+    unpack(cache / "rea", app / "rea")
+    copy(app / 'rea/assets/rea-plugin.png', app / 'rea.png')
+    (app / ".DirIcon").symlink_to("rea.png")
+    patch_rea(app / 'rea')
+    modules = app / 'rea/node_modules'
+    for name in ['@napi-rs/lzma', '@lydell/node-pty']:
+        for path in modules.glob(name + '-*'):
+            if path.name != 'node-pty-linux-x64':
+                shutil.rmtree(path)
+    unpack(cache / 'lzma', modules / '@napi-rs/lzma-linux-x64-gnu')
+    for name in ['node', 'jdk', 'kuna', 'wabt']:
+        unpack(cache / name, app / name)
+    for name in ['apktool', 'jadx-mcp']:
+        copy(cache / name, app / (name + '.jar'))
+    unzip(cache / 'jadx', app / 'jadx')
+    unzip(cache / 'ghidra', app)
+    (ghidra,) = app.glob('ghidra_*')
+    ghidra.rename(app / 'ghidra')
+    nativeaot(cache, app, work)
+    unzip(cache / 'ilspycmd', work / 'ilspy')
+    shutil.copytree(work / 'ilspy/tools/net10.0/any', app / 'ilspy')
+    unpack(cache / 'dotnet', app / 'dotnet', strip=False)
+    for name in ['wakaru', 'yr', 'mitmdump']:
+        unpack(cache / name, app / 'bin', strip=False, select=lambda path: path == name)
+    unpack(cache / 'rizin', app / 'rizin', strip=False,
+           select=lambda n: n == 'bin/rizin' or n.startswith('share/'))
+    native(cache, lock, app, work)
+    for name, entry in lock.items():
+        if 'wheel' in entry:
+            unzip(cache / name, app / 'native/wheels')
+        elif name.endswith('-license'):
+            copy(cache / name, app / 'legal/notices' / name)
+        elif name.endswith('-src') or ('source' in entry and 'package' not in entry):
+            copy(cache / name, app / 'legal/sources' / name)
+    copy(ROOT / 'packaging/unblob', app / 'bin/unblob', True)
+    inventory = json.loads((ROOT / 'inventory.json').read_text())
+    if inventory['tools']['rea']['version'] != json.loads((app/'rea/package.json').read_text())['version']:
+        raise ValueError('Unexpected REA version')
+    if discover(cache / 'upstream') != json.loads((ROOT / 'discovery.json').read_text()):
+        raise ValueError('Review updated upstream dependencies and refresh discovery.json')
+    (app / 'legal/sbom.json').write_text(json.dumps(report(lock, inventory, app), sort_keys=True, indent=2) + '\n')
+    for name in ['sources.json', 'inventory.json', 'discovery.json', 'scripts/build.py',
+                 'scripts/catalog.py', 'scripts/fetch.py', 'packaging/AppRun', 'packaging/native',
+                 'packaging/rea.desktop', 'packaging/unblob', 'flake.nix', 'flake.lock', 'tests/test_build.py']:
+        copy(ROOT / name, app / 'legal' / name)
+    for f in app.rglob('*'):
+        if f.is_symlink():
+            if os.path.isabs(os.readlink(f)) or not f.resolve(strict=True).is_relative_to(app):
+                raise ValueError(f"Nonportable link {f}")
+        else:
+            f.chmod(0o755 if f.is_dir() or f.stat().st_mode & 0o111 else 0o644)
+
+
+def image(app, runtime, path, mode):
+    with tempfile.TemporaryDirectory(dir=path.parent) as folder:
+        payload = Path(folder) / 'payload'
+        # -mkfs-time and -all-time work across squashfs-tools 4.5 and later.
+        env = os.environ.copy()
+        env.pop("SOURCE_DATE_EPOCH", None)
+        sp.run(['mksquashfs', app, payload, '-noappend', '-all-root', '-no-xattrs',
+                '-no-progress', '-quiet', '-processors', '3', '-mem', '512M', '-b', '1M',
+                '-mkfs-time', str(EPOCH), '-all-time', str(EPOCH), *COMPRESS[mode]],
+               env=env, check=True)
+        tmp = Path(folder) / 'image'
+        with tmp.open('wb') as out:
+            for part in (runtime, payload):
+                with part.open('rb') as f:
+                    shutil.copyfileobj(f, out)
+        tmp.chmod(0o755)
+        tmp.replace(path)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--cache', type=Path, default=ROOT / 'tmp/cache')
+    p.add_argument('--work', type=Path, default=ROOT / 'tmp/build')
+    p.add_argument('--out', type=Path, default=ROOT / 'dist')
+    p.add_argument('--compression', choices=['zstd', 'fast', 'store'], default='zstd')
+    opts = p.parse_args()
+    lock = verify(opts.cache)
+    opts.work.mkdir(parents=True, exist_ok=True)
+    opts.out.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=opts.work) as folder:
+        app = Path(folder).resolve() / 'AppDir'
+        assemble(opts.cache, lock, app, app.parent)
+        last = opts.work / 'AppDir'
+        if last.is_dir():
+            shutil.rmtree(last)
+        app.rename(last)
+    path = opts.out / IMAGE
+    copy(last / 'legal/sbom.json', opts.out / 'sbom.json')
+    image(last, opts.cache / 'runtime', path, opts.compression)
+    (opts.out / 'SHA256SUMS').write_text(f'{digest(path)}  {IMAGE}\n')
+    print(f'{path}: {path.stat().st_size:,} bytes')
+
+
+if __name__ == '__main__':
+    main()

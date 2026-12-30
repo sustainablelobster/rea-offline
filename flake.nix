@@ -1,0 +1,43 @@
+{
+  description = "REA offline distribution for Linux x86-64";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  outputs = { self, nixpkgs }:
+    let
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
+      inherit (pkgs) lib;
+      tools = with pkgs; [
+        python3 curl cacert dpkg unzip zip squashfsTools xz zstd _7zz
+        binutils gnumake jq git
+      ];
+      entries = builtins.fromJSON (builtins.readFile ./sources.json);
+      inputs = pkgs.linkFarm "rea-sources" (lib.mapAttrsToList (name: entry: {
+        inherit name;
+        path = pkgs.fetchurl { name = lib.replaceStrings ["~"] ["-"] name; inherit (entry) url sha256; };
+      }) entries);
+      src = lib.fileset.toSource {
+        root = ./.;
+        fileset = lib.fileset.unions [ ./scripts ./packaging ./sources.json ./inventory.json ./tests ./discovery.json ./flake.nix ./flake.lock ];
+      };
+      image = pkgs.runCommand "rea-offline" {
+        nativeBuildInputs = tools ++ [ pkgs.jdk25_headless ];
+        disallowedReferences = [ inputs ];
+      } ''
+        export JAVA_HOME=${pkgs.jdk25_headless}
+        export HOME=$TMPDIR
+        cd ${src}
+        python3 scripts/build.py --cache ${inputs} --work "$TMPDIR/work" --out "$out"
+      '';
+    in {
+      packages.${system} = {
+        default = image; appimage = image; fetch = inputs;
+        builder = pkgs.runCommand "rea-builder" { nativeBuildInputs = tools ++ [ pkgs.jdk25_headless ]; } "touch $out";
+      };
+      devShells.${system}.default = pkgs.mkShell { packages = tools; };
+      checks.${system}.unit = pkgs.runCommand "rea-tests" { nativeBuildInputs = tools; } ''
+        cd ${src}
+        python3 -B -m unittest discover -s tests
+        touch "$out"
+      '';
+    };
+}

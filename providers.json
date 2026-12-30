@@ -1,0 +1,19 @@
+{
+  "apktool": "v3.0.3",
+  "dotnet": "v10.0.16",
+  "ghidra": "Ghidra_12.2_build",
+  "ilspycmd": "11.3.0.10298",
+  "jadx": "v1.5.7",
+  "jadx-mcp": "v0.9.0",
+  "jdk": "jdk-25.0.5.1+2",
+  "kuna": "v1.1025",
+  "lzma": "1.5.3",
+  "mitmdump": "v12.3.2",
+  "nativeaot": "effeb734fc570c32650f88b159608979dc7b423e",
+  "node": "v24.24.0",
+  "rizin": "v0.9.1",
+  "runtime": "continuous",
+  "wabt": "1.0.42",
+  "wakaru": "v1.20.0",
+  "yr": "v1.25.0"
+}

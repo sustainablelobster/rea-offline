@@ -1,0 +1,33 @@
+.PHONY: fetch build inventory audit test smoke update benchmark release
+fetch:
+	nix build --no-link .\#fetch .\#builder
+
+build:
+	nix build --offline .\#appimage
+	mkdir -p dist
+	cp -Lf result/* dist/
+	chmod +x dist/REA-x86_64.AppImage
+	cd dist && sha256sum -c SHA256SUMS
+
+inventory:
+	python3 scripts/catalog.py
+
+audit:
+	python3 scripts/catalog.py --release
+
+test:
+	python3 -m unittest discover -s tests -v
+	nix flake check
+
+smoke:
+	scripts/test-image.sh dist/REA-x86_64.AppImage ubuntu:22.04
+	scripts/test-image.sh dist/REA-x86_64.AppImage debian:12-slim
+
+update:
+	python3 scripts/update.py
+
+benchmark:
+	python3 scripts/benchmark.py --matrix
+
+release: audit test build smoke
+	@echo 'Candidate tested locally. Publication requires a reviewed GitHub Actions run.'

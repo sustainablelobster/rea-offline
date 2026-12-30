@@ -1,0 +1,47 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)
+# The runtime sets APPIMAGE to the original file even in extract-and-run mode.
+# A manually extracted AppDir is independently movable.
+export REA_OFFLINE_ROOT="$root" REA_OFFLINE_LAUNCHER="${APPIMAGE:-$root/AppRun}"
+case "${1:-}" in
+  update) echo 'Replace the offline image with a verified release to update REA.' >&2; exit 2 ;;
+  setup)
+    for arg do
+      case "$arg" in
+        --install-hopper|--install-hopper=true|--install-agentenv|--install-agentenv=true)
+          echo 'Online installers are unavailable in REA Offline.' >&2; exit 2 ;;
+      esac
+    done ;;
+esac
+export PATH="$root/bin:$root/node/bin:$root/jdk/bin:$root/wabt/bin:${PATH:-/usr/bin:/bin}"
+export UV_OFFLINE=1 npm_config_offline=true npm_config_update_notifier=false npm_config_audit=false
+export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+export JAVA_HOME="${JAVA_HOME:-$root/jdk}"
+export GHIDRA_INSTALL_DIR="${GHIDRA_INSTALL_DIR:-$root/ghidra}"
+# NativeAOT is opt-in. Enabling it for unrelated binaries causes upstream refusals.
+if [ "${REA_OFFLINE_NATIVEAOT:-0}" = 1 ]; then
+  export REA_GHIDRA_NATIVEAOT_JAR="${REA_GHIDRA_NATIVEAOT_JAR:-$root/nativeaot.jar}"
+fi
+export REA_JADX_MCP_JAR="${REA_JADX_MCP_JAR:-$root/jadx-mcp.jar}"
+export REA_WABT_BIN_DIRECTORY="${REA_WABT_BIN_DIRECTORY:-$root/wabt/bin}"
+export REA_KUNA_COMMAND="${REA_KUNA_COMMAND:-$root/kuna/kuna}"
+export REA_RIZIN_COMMAND="${REA_RIZIN_COMMAND:-$root/rizin/bin/rizin}"
+export REA_ILSPY_CMD_PATH="${REA_ILSPY_CMD_PATH:-$root/bin/ilspycmd}"
+export REA_ADB_PATH="${REA_ADB_PATH:-$root/bin/adb}"
+export REA_APKTOOL_COMMAND="${REA_APKTOOL_COMMAND:-$root/bin/apktool}"
+export REA_OBJDUMP_COMMAND="${REA_OBJDUMP_COMMAND:-$root/bin/objdump}"
+export REA_WAKARU_COMMAND="${REA_WAKARU_COMMAND:-$root/bin/wakaru}"
+export REA_YARA_COMMAND="${REA_YARA_COMMAND:-$root/bin/yara}"
+export REA_GDB_COMMAND="${REA_GDB_COMMAND:-$root/bin/gdb}"
+export REA_SIGROK_COMMAND="${REA_SIGROK_COMMAND:-$root/bin/sigrok-cli}"
+export REA_TSHARK_COMMAND="${REA_TSHARK_COMMAND:-$root/bin/tshark}"
+export REA_CAPINFOS_COMMAND="${REA_CAPINFOS_COMMAND:-$root/bin/capinfos}"
+export REA_UNBLOB_COMMAND="${REA_UNBLOB_COMMAND:-$root/bin/unblob}"
+export REA_MITMDUMP_COMMAND="${REA_MITMDUMP_COMMAND:-$root/bin/mitmdump}"
+export REA_SIGROK_PRLIMIT_COMMAND="${REA_SIGROK_PRLIMIT_COMMAND:-$root/bin/prlimit}"
+export REA_JAVASCRIPT_PRLIMIT_COMMAND="${REA_JAVASCRIPT_PRLIMIT_COMMAND:-$root/bin/prlimit}"
+export REA_EVM_PRLIMIT_COMMAND="${REA_EVM_PRLIMIT_COMMAND:-$root/bin/prlimit}"
+export REA_FIRMWARE_PRLIMIT_COMMAND="${REA_FIRMWARE_PRLIMIT_COMMAND:-$root/bin/prlimit}"
+export REA_TSHARK_PRLIMIT_COMMAND="${REA_TSHARK_PRLIMIT_COMMAND:-$root/bin/prlimit}"
+exec "$root/node/bin/node" "$root/rea/scripts/rea.mjs" "$@"

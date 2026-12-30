@@ -1,0 +1,38 @@
+"""Check an extracted AppDir before running its commands in a clean container."""
+from pathlib import Path
+import argparse
+import json
+import os
+from fetch import ROOT, digest
+
+
+def verify_image(app, sbom):
+    app = app.resolve()
+    for path in app.rglob('*'):
+        if path.is_symlink():
+            if os.path.isabs(os.readlink(path)) or not path.resolve(strict=True).is_relative_to(app):
+                raise ValueError(f'Non-relocatable link {path}')
+    for name in ['inventory.json', 'discovery.json', 'sources.json']:
+        if digest(app/'legal'/name) != digest(ROOT/name):
+            raise ValueError(f"Image and checkout disagree on {name}")
+    if digest(app/'legal/sbom.json') != digest(sbom):
+        raise ValueError('SBOM mismatch')
+    sources = notices = 0
+    for name, entry in json.loads((ROOT/'sources.json').read_text()).items():
+        if 'package' in entry:
+            if (app/'legal/notices'/entry['package']).stat().st_size == 0:
+                raise ValueError(f'Empty notice for {name}')
+            notices += 1
+        if name.endswith('-src') or ('source' in entry and 'package' not in entry):
+            if digest(app/'legal/sources'/name) != entry['sha256']:
+                raise ValueError(f'Unexpected embedded source {name}')
+            sources += 1
+    print(f'Verified {sources} source files, {notices} native notices and embedded manifests')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('directory', type=Path)
+    parser.add_argument('sbom', type=Path)
+    args = parser.parse_args()
+    verify_image(args.directory, args.sbom)

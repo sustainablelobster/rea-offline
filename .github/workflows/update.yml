@@ -1,0 +1,45 @@
+name: Discover updates
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  issues: write
+concurrency: updates
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Prepare update for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/update.py
+          python3 scripts/check-tools.py > providers.json
+          python3 scripts/providers.py
+          if [[ $(date -u +%u) == 1 ]]; then scripts/refresh-native.sh; fi
+          git diff --quiet && exit 0
+          change=$(git diff | sha256sum | cut -c1-12)
+          version=$(jq -er '.tools.rea.version' inventory.json)
+          branch="automation/rea-$version-$change"
+          if git ls-remote --exit-code --heads origin "$branch"; then exit 0; fi
+          git switch -c "$branch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add sources.json discovery.json inventory.json providers.json
+          git commit -m "Refresh upstream inventory for REA $version"
+          git push origin "$branch"
+          gh pr create --head "$branch" --title "Review REA $version and provider updates" \
+            --body "Review dependency discovery, licensing and offline checks. providers.json tracks available releases independently of the tested pins in sources.json."
+          gh workflow run candidate.yml --ref "$branch"
+      - if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title 'REA discovery needs review' \
+            --body "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
