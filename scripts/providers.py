@@ -46,6 +46,8 @@ def propose(folder):
                 asset, = [a for a in release['assets'] if a['browser_download_url'] == entry['url']]
                 if asset.get('digest') != 'sha256:' + entry['sha256']:
                     raise ValueError(f"Missing or inconsistent upstream digest for {name}")
+            if name == 'mitmdump':
+                lock['mitmdump-src'] = pin(lock['mitmdump-src']['url'].replace(old, version))
             key = name + '-license'
             lock[key] = pin(lock[key]['url'].replace(old, version))
         print(f"{name}: {old} -> {version}")

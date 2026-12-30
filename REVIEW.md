@@ -24,7 +24,9 @@ not establish the terms for every file in a distribution.
    discovered tools. Retain a reason and evidence for exclusions. Verify the
    full set of corresponding sources and build materials for the intended
    public noncommercial distribution.
-3. Record the approved source-lock digest only after that review. Confirm
+3. Record the approved `review_digest` from `make inventory` only after that
+   review. It covers the source and flake locks, inventory excluding the
+   approval itself, discovery evidence, packaging and scripts. Confirm
    `make audit` succeeds. A new lock requires a new review.
 4. Inspect the main Candidate run's offline tests and build resource usage.
    Check the exact download size against the [GitHub release asset limit](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases).
@@ -32,3 +34,47 @@ not establish the terms for every file in a distribution.
    inventory, source lock and SBOM.
 5. Verify the digest independently on the candidate and enter it with the run
    ID in the publication workflow. Stop if the commit or bytes changed.
+   For large images check the numbered release assets and run `sh restore.sh`
+   in a fresh directory. Compare the result to the approved image digest.
+
+## Evidence from the expanded development image
+
+- The source check validates the SHA-256 and size of every member named in
+  each locked Debian source descriptor. The native inventory includes 202
+  binary package records. Their distribution notices can include several
+  licenses per package.
+- The Nix firmware bundle records its six package versions and declared
+  licenses under `firmware/manifest.json`. Its separate loader keeps the
+  new libc ABI local to the four firmware commands. Review the Nix patches,
+  Cargo dependencies, relinking materials and upstream attribution.
+- The [runtime dependency script](https://github.com/AppImage/type2-runtime/blob/dd6cebedcbddde9c82f89b011e8e1d40b6e43868/scripts/common/install-dependencies.sh)
+  pins FUSE 3.15.0 and Squashfuse 0.5.2. Their matching archives and the
+  runtime patch set are included. The exact static Alpine library versions
+  and their obligations still need verification.
+- The image includes the source snapshots cited by REA for clean-git-ref,
+  minimisted and the LZMA binding. These snapshots do not supply the original
+  notices missing from the published releases. Preserve the existing upstream
+  supplements. The optional Frida binding has its own unresolved notices.
+- Of 209 Ghidra BOM entries, 208 map to shipped files. The BOM contains two
+  locations for DMG.jar. The copy at `GPL/DMG/data/lib/DMG.jar` is present,
+  while `GPL/DMG/lib/DMG.jar` is absent. The merged SBOM uses SHA-256 for
+  the actual files. The licensing report indexes 213 JARs across the image.
+  A license in the parent distribution can cover multiple JARs. Review the
+  166 without an internal notice filename individually.
+- All 145 wheels have version-matched Python source distributions. Five wheel
+  metadata directories lack a separate notice file matching the scanner's
+  naming rules. Check e2b, protobuf-py-ext, tokenizers, types-certifi and
+  LIEF. Review embedded native libraries including the media libraries in
+  PyAV. A Python source distribution alone may omit these dependencies.
+- The portable Chromium source archive contains packaging instructions and
+  patches. Full browser sources and third-party credits remain outstanding.
+  Cutter ships a separate Qt, Rizin and Python stack whose versions must be
+  matched independently of the standalone Rizin and AgentEnv packages.
+- [REA's engine inventory](https://github.com/morluto/rea/blob/rea-agents-7.2.0/THIRD_PARTY_NOTICES.md)
+  distinguishes the IDA bridge from its licensed host. The pyelftools
+  distribution includes the separately licensed Construct code. Its inclusion
+  does not provide the optional pwntools, Unicorn or pwndbg workflows.
+
+These findings are tied to the development inputs. Recompute the reports on
+each candidate and keep publication blocked until the outstanding evidence is
+reviewed.

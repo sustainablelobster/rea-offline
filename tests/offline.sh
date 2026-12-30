@@ -40,7 +40,7 @@ grep -iq gzip result
 grep -qx 'offline fixture' extracted/sample.gz_extract/sample
 LD_LIBRARY_PATH="$app/cutter/usr/lib:$app/native/lib" ldd "$app/cutter/usr/plugins/platforms/libqxcb.so" > deps
 if grep -q "not found" deps; then cat deps; exit 1; fi
-"$app/bin/python3" -c 'import ssl, sqlite3, ctypes'
+"$app/bin/python3" -c 'import ssl, sqlite3, ctypes, elftools'
 "$app/rizin/bin/rizin" -v
 JAVA_HOME="$app/jdk" PATH="$app/jdk/bin:$PATH" "$app/jadx/bin/jadx" --version
 "$app/bin/dconf" help >/dev/null

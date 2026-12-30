@@ -124,14 +124,14 @@
     "LLDB": "The LLDB trace adapter in this release runs through NativeMacOSProvider."
   },
   "pending": {
-    "Chromium": "Portable 159.0.8154.112-1 included. Check sandbox launch on supported graphical hosts. The portable build recipe is only part of the corresponding source and notice set.",
+    "Chromium": "159.0.8154.112-1 included. The host refused sandboxed startup. Verify under user namespaces and collect the full upstream source, patches and third-party notices.",
     "Cutter": "2.4.1 loads the REA Python bridge on Jammy under Xvfb. Resolve matching Qt, Python, Rizin and bundled plugin sources and notices.",
-    "Binwalk": "3.1.0 and selected helpers included. Reconcile optional format-specific tools and the Rust dependency graph.",
+    "Binwalk": "3.1.0 included for REA region inspection. Review the Rust dependency graph and corresponding notices.",
     "Unblob": "All 15 external commands are present. Review bundled wheel native dependencies and third-party notices.",
     "AgentEnv": "The 0.9.1485 client, CPython 3.12, REA runtime archive and Docker CLI are included. Desktop images, apt dependencies and application-specific inputs still require provisioning.",
     "Frida": "Review the optional native component and unresolved upstream notices.",
-    "pwntools, pyelftools, Unicorn and pwndbg": "Review optional providers, native dependencies and component notices.",
-    "ida-pro-mcp": "Verify optional integration licensing separately from the vendor application.",
-    "Component review": "Resolve the documented original notice gaps and verify the source and notice sets of bundled runtimes, language packages and nested archives."
+    "ida-pro-mcp": "Upstream credits an MIT bridge separately from licensed IDA Pro. Verify the selected release, its dependencies and compatibility with the external host.",
+    "Component review": "Resolve the documented original notice gaps and verify the source and notice sets of bundled runtimes, language packages and nested archives.",
+    "pwntools, Unicorn and pwndbg": "Optional ELF and debugger extensions remain unbundled. pyelftools 0.33 is included separately."
   }
 }

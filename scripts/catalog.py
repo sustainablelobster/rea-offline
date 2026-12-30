@@ -134,7 +134,9 @@ def licensing(lock, app):
         with ZipFile(jar) as data:
             notices = [f for f in data.namelist() if re.search(r'(^|/)(license|notice|copying)', f, re.I)]
         archives[str(jar.relative_to(app))] = dict(sha256=digest(jar), notices=sorted(notices))
-    return dict(packages=records, jars=archives, review_digest=review_digest(),
+    firmware = {str(path.relative_to(app)): digest(path) for path in sorted((app/'firmware').rglob('*'))
+                if path.is_file()}
+    return dict(packages=records, jars=archives, firmware=firmware, review_digest=review_digest(),
                 missing_wheel_notices=[k for k,v in records.items() if v.get('notices') == []])
 
 

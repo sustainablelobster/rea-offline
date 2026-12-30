@@ -44,7 +44,7 @@ def refresh():
     path = ROOT/'sources.json'
     pins = {k:v for k,v in json.loads(path.read_text()).items() if 'wheel' not in v and 'sdist' not in v}
     with tempfile.TemporaryDirectory() as folder, ThreadPoolExecutor(max_workers=5) as pool:
-        for minor, requirements in [(10, 'unblob==26.6.4\nsetuptools<81\n'),
+        for minor, requirements in [(10, 'unblob==26.6.4\npyelftools==0.33\nsetuptools<81\n'),
                                     (12, 'agentenv-framework==0.9.1485\n')]:
             req = Path(folder)/'requirements.in'
             req.write_text(requirements)

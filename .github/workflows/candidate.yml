@@ -42,6 +42,16 @@ jobs:
             scripts/test-image.sh dist/REA-x86_64.AppImage "$os"
             df -h /
           done
+      - name: Verify release transport without publishing
+        run: |
+          stage=$(mktemp -d)
+          trap 'rm -rf "$stage"' EXIT
+          cp dist/SHA256SUMS "$stage/"
+          ln -s "$(realpath dist/REA-x86_64.AppImage)" "$stage/REA-x86_64.AppImage"
+          python3 scripts/transport.py "$stage"
+          if [[ -f "$stage/PARTSUMS" ]]; then
+            stat -c '%n %s' "$stage"/*.part* >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Review distribution eligibility
         id: review
         run: |

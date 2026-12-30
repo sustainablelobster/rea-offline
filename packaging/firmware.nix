@@ -19,7 +19,7 @@ in runCommand "rea-firmware" { nativeBuildInputs = [ patchelf ]; } ''
   cp ${xz.src} $out/sources/xz-${xz.version}.tar.xz
   chmod u+w $out/bin/* $out/lib/libdeflate* $out/lib/liblzma*
   patchelf --replace-needed libbz2.so.1 libbz2.so.1.0 $out/bin/binwalk
-  patchelf --remove-rpath $out/lib/libdeflate.so.0
+  patchelf --remove-rpath $out/lib/libdeflate.so.0 $out/lib/liblzma.so.5
   for f in $out/bin/*; do
     patchelf --remove-rpath --set-interpreter /lib64/ld-linux-x86-64.so.2 "$f"
   done

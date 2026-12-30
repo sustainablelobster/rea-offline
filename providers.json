@@ -101,6 +101,7 @@
   "pypi/pydantic": "2.14.4",
   "pypi/pydantic-core": "2.50.5",
   "pypi/pydantic-settings": "2.16.4",
+  "pypi/pyelftools": "0.33",
   "pypi/pyfatfs": "1.1.0",
   "pypi/pygments": "2.21.1",
   "pypi/pyjwt": "2.15.1",

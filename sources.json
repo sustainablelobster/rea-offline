@@ -688,6 +688,14 @@
     "sha256": "bcf13b51a5db1de95ae4e72498c0d46f14dd79a7fee55b58cb7f4166687b9093",
     "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-unknown-linux-gnu-install_only.tar.gz"
   },
+  "agent-python-build-src": {
+    "sha256": "05b0f102c23732e11ebeab2a65e5e16c378cd786eaf59c4337772ec15f023fb0",
+    "url": "https://codeload.github.com/astral-sh/python-build-standalone/tar.gz/refs/tags/20261215"
+  },
+  "agent-python-src": {
+    "sha256": "b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+    "url": "https://www.python.org/ftp/python/3.12.16/Python-3.12.16.tar.xz"
+  },
   "agent-python_dateutil-4.0.0-py3-none-any.whl": {
     "environment": "agent",
     "filename": "python_dateutil-4.0.0-py3-none-any.whl",
@@ -1442,9 +1450,17 @@
     "sha256": "d80a20197637712e6d93d28803e7dc24fff72e567571284d6c6c5a5f3bceff1c",
     "url": "https://github.com/ungoogled-software/ungoogled-chromium-portablelinux/releases/download/159.0.8154.112-1/ungoogled-chromium-159.0.8154.112-1-x86_64_linux.tar.xz"
   },
+  "chromium-license": {
+    "sha256": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b",
+    "url": "https://raw.githubusercontent.com/chromium/chromium/159.0.8154.112/LICENSE"
+  },
   "chromium-src": {
     "sha256": "51457796afcc8049d53bbf8fe297a8de5b4237882182d25803a9f121c47f616c",
     "url": "https://codeload.github.com/ungoogled-software/ungoogled-chromium-portablelinux/tar.gz/refs/tags/159.0.8154.112-1"
+  },
+  "clean-git-ref-src": {
+    "sha256": "98920defc4bc74bd9f0b741c469ab59535465b375cbbcde301aa3795355d5794",
+    "url": "https://codeload.github.com/TheSavior/clean-git-ref/tar.gz/bf3c8afc8032bcdc6a53634c18b601dc6df478fb"
   },
   "click-8.5.1-py3-none-any.whl": {
     "license": "BSD-3-Clause",
@@ -2084,6 +2100,10 @@
   "jadx-mcp-license": {
     "sha256": "612097054771e7268f449b9d479bd47e7ef0901961d1515804e03f1d84e1920d",
     "url": "https://raw.githubusercontent.com/1013503897/jadx-headless-mcp/v0.8.0/LICENSE"
+  },
+  "jadx-mcp-src": {
+    "sha256": "b4ba88f6a47432fd6448dd4ebeca220f25b44af07e22b00fb657da65f79c800a",
+    "url": "https://codeload.github.com/1013503897/jadx-headless-mcp/tar.gz/2b2a560e8035169f75e3c4f1695e773f9c0eebd0"
   },
   "jansson_2.13.1-1.1build3.debian.tar.xz": {
     "sha256": "550ffa63aeb6fb9144f15ca25c210e6bf2cc2392705f285fce9b468034333512",
@@ -4914,6 +4934,10 @@
     "sha256": "e77a0bd21b0993ca12ca86086249ae6b9556a14dfcdd396a13f83e49912935ab",
     "url": "https://registry.npmjs.org/@napi-rs/lzma-linux-x64-gnu/-/lzma-linux-x64-gnu-1.5.3.tgz"
   },
+  "lzma-src": {
+    "sha256": "5b21b3ea3b9e4cb05b9619d15db6a4e4c4e75f2366810cc746e303e25a433bc3",
+    "url": "https://codeload.github.com/Brooooooklyn/lzma/tar.gz/d0a45a40f08dec10ac75d84c364d9cfcfa887d06"
+  },
   "lzo2_2.10-2build3.debian.tar.xz": {
     "sha256": "1cba624c726c06c86bf793f8ee74df86babe7d87ab241b4cc22c00336d0b84b2",
     "source": "lzo2",
@@ -4999,6 +5023,10 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/m/mesa/mesa_23.2.1.orig.tar.gz",
     "version": "23.2.1-1ubuntu3.1~22.04.4"
   },
+  "minimisted-src": {
+    "sha256": "b731a1c0b23e4df1554f35c62bcce76a43bc97fa79037ebf8d002c0329b0c68c",
+    "url": "https://codeload.github.com/kt3k/minimisted/tar.gz/95fdfb8d6efb9546c1117854fe3a58105f6332ce"
+  },
   "mitmdump": {
     "sha256": "f7b4237f5702f6cd21357fe6e4680a7e905f8f9b816b872230d018ea696c34d5",
     "url": "https://downloads.mitmproxy.org/12.3.1/mitmproxy-12.3.1-linux-x86_64.tar.gz"
@@ -5006,6 +5034,10 @@
   "mitmdump-license": {
     "sha256": "cc4ab04ed7180af6c0ede7147f9ec2aa05212c088d7b3c8e38bbffe91c9c8f82",
     "url": "https://raw.githubusercontent.com/mitmproxy/mitmproxy/v12.3.1/LICENSE"
+  },
+  "mitmdump-src": {
+    "sha256": "699d61561cf20f374fd654a30afc0e82af609976b1f589c42e1809210eb6f89b",
+    "url": "https://codeload.github.com/mitmproxy/mitmproxy/tar.gz/refs/tags/v12.3.1"
   },
   "mpdecimal_2.5.1-2build2.debian.tar.xz": {
     "sha256": "547ea3bbf9f6ecfc0d7124881aa6b34816d7c84eff59c23ea5a94213ed8506c3",
@@ -5424,6 +5456,17 @@
     "url": "https://files.pythonhosted.org/packages/85/fe/f9dc00de87940cfa8db26e7a530be0b9b8e9203d647dd1eaf66ac56be9f4/pydantic_core-2.50.5-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
     "version": "2.50.5",
     "wheel": "pydantic-core"
+  },
+  "pyelftools-0.33-py3-none-any.whl": {
+    "license": "See wheel metadata",
+    "sha256": "f215ad5f47d3f1373a21496a6c9e0707c622840d0622f23ff7ce08678b020036",
+    "url": "https://files.pythonhosted.org/packages/46/2a/f9697576603dae937727827505a6126a066affb227034e77e6f9068910da/pyelftools-0.33-py3-none-any.whl",
+    "version": "0.33",
+    "wheel": "pyelftools"
+  },
+  "pyelftools-license": {
+    "sha256": "ae18bf4cb82f92af7547259177bc28bc48e4fc732518bcedfe690226288d3445",
+    "url": "https://raw.githubusercontent.com/eliben/pyelftools/v0.33/LICENSE"
   },
   "pyfatfs-1.1.0-py3-none-any.whl": {
     "license": "See wheel metadata",
@@ -5975,6 +6018,12 @@
     "url": "https://files.pythonhosted.org/packages/5b/4f/bc9ffaa137ad0f0b0391632531e089cb0a6cfc879d7ef3185cfc00af60ab/pydantic_settings-2.16.4.tar.gz",
     "version": "2.16.4"
   },
+  "pypi-pyelftools-0.33.tar.gz": {
+    "sdist": "pyelftools",
+    "sha256": "660d82dcbeb8e83d1702bd97f223f761625da06111c0cc988eac6b8ab0c1b61f",
+    "url": "https://files.pythonhosted.org/packages/a3/11/767522582afab1b884d277de0e6e011640cb9d7292a38694b4b1a1df1ae8/pyelftools-0.33.tar.gz",
+    "version": "0.33"
+  },
   "pypi-pyfatfs-1.1.0.tar.gz": {
     "sdist": "pyfatfs",
     "sha256": "9725ccd0a4da1c09c27358abbf10f08c043ac84210af576803e087f51a2b30e0",
@@ -6359,6 +6408,14 @@
   "runtime": {
     "sha256": "2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d",
     "url": "https://github.com/AppImage/type2-runtime/releases/download/20251108/runtime-x86_64"
+  },
+  "runtime-libfuse-src": {
+    "sha256": "70589cfd5e1cff7ccd6ac91c86c01be340b227285c5e200baa284e401eea2ca0",
+    "url": "https://github.com/libfuse/libfuse/releases/download/fuse-3.15.0/fuse-3.15.0.tar.xz"
+  },
+  "runtime-squashfuse-src": {
+    "sha256": "db0238c5981dabbd80ee09ae15387f390091668ca060a7bc38047912491443d3",
+    "url": "https://codeload.github.com/vasi/squashfuse/tar.gz/refs/tags/0.5.2"
   },
   "runtime-src": {
     "sha256": "f5fec23be76e50e2445ed2d018bac49b367490fc483c62c4637e99ec705d27ba",

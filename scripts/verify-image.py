@@ -19,6 +19,13 @@ def verify_image(app, sbom):
         raise ValueError('SBOM mismatch')
     if digest(app/'legal/licensing.json') != digest(sbom.with_name('licensing.json')):
         raise ValueError('Licensing report mismatch')
+    report = json.loads((app/'legal/licensing.json').read_text())
+    for name, entry in report['jars'].items():
+        if digest(app/name) != entry['sha256']:
+            raise ValueError(f'JAR digest mismatch for {name}')
+    for name, expected in report['firmware'].items():
+        if digest(app/name) != expected:
+            raise ValueError(f'Firmware digest mismatch for {name}')
     sources = notices = 0
     for name, entry in json.loads((ROOT/'sources.json').read_text()).items():
         if 'package' in entry:

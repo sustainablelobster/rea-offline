@@ -18,7 +18,10 @@ case "$cmd" in
     export XDG_DATA_DIRS="$root/native/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
     export DEBUGINFOD_URLS=''
     unset PYTHONPATH
-    if [ "$cmd" = python3 ]; then cmd=python3.10; fi ;;
+    if [ "$cmd" = python3 ]; then
+        cmd=python3.10
+        export PYTHONPATH="$root/native/wheels"
+    fi ;;
   yara) export MAGIC="$root/native/share/misc/magic.mgc" ;;
 esac
 export LD_LIBRARY_PATH="$root/native/lib"

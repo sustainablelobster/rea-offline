@@ -15,7 +15,7 @@ from catalog import report, discover, check_sources, licensing
 IMAGE = "REA-x86_64.AppImage"
 EPOCH = 1735689600
 COMPRESS = {
-    "zstd": ["-comp", "zstd", "-Xcompression-level", "15"],
+    "zstd": ["-comp", "zstd", "-Xcompression-level", "9"],
     "xz": ["-comp", "xz", "-Xbcj", "x86"],
     "store": ["-noI", "-noD", "-noF", "-noX"],
     "fast": ["-comp", "zstd", "-Xcompression-level", "3"],
@@ -154,7 +154,7 @@ def nativeaot(cache, app, work):
         '--date=2025-01-01T00:00:00Z', '-C', classes, '.')
 
 
-def extras(cache, app, work):
+def extras(cache, app):
     bundle = Path(os.environ['REA_FIRMWARE_BUNDLE'])
     shutil.copytree(bundle, app/'firmware', copy_function=shutil.copyfile)
     manifest = json.loads((bundle/'manifest.json').read_text())
@@ -218,7 +218,7 @@ def assemble(cache, lock, app, work):
     unpack(cache / 'rizin', app / 'rizin', strip=False,
            select=lambda n: n == 'bin/rizin' or n.startswith('share/'))
     native(cache, lock, app, work)
-    extras(cache, app, work)
+    extras(cache, app)
     for name, entry in lock.items():
         if 'wheel' in entry:
             target = ('agent/lib/python3.12/site-packages' if entry.get('environment') == 'agent'

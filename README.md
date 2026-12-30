@@ -10,7 +10,22 @@ The publication workflow withholds artifacts while any review is pending.
 
 ## Offline use
 
-Copy the image and checksum to a directory you control. Pick its permanent
+Download the image and `SHA256SUMS` from the same approved release. For a
+multipart release, download **all** numbered parts, `PARTSUMS`, `SHA256SUMS`
+and `restore.sh` to a new directory on the connected machine. Check the
+release identity and inspect the script before running it. In that directory run
+
+```sh
+sh restore.sh
+```
+
+This uses the system shell, awk and GNU coreutils. It checks part names, order,
+individual checksums and the final image hash before creating the executable.
+Allow an additional image's worth of free space. Existing images are preserved.
+A checksum detects corruption. Compare against a trusted digest independently
+when verifying authenticity.
+
+Copy the single image and checksum to a directory you control. Pick its permanent
 location before running setup. The agent keeps an absolute path to the image.
 
 ```sh
@@ -60,11 +75,27 @@ The launcher provides REA 7.2.0, Node.js and npm, Ghidra 12.2 with a full
 Temurin JDK 25, the NativeAOT extension, Kuna, Rizin, GDB, GNU objdump, both
 YARA engines, JADX and its headless MCP adapter, Apktool, adb, ILSpyCmd on
 .NET 10, WABT, Wakaru, TShark, capinfos, sigrok-cli, mitmdump, Unblob,
-Python, ps, prlimit, xprop and dconf. Set `REA_YARA_COMMAND` to the extracted
-`bin/yr` to select YARA-X. Some external programs have additional OS or
-device prerequisites. Unblob's format-specific external extractors remain
-under review. The image does not include a browser, desktop VM images or
-every optional integration. The inventory tracks remaining work explicitly.
+Binwalk 3.1.0, the 15 external commands listed by Unblob, CPython 3.10,
+pyelftools, ungoogled Chromium, Cutter 2.4.1, AgentEnv 0.9.1485 with its own
+CPython 3.12, Docker CLI, ps, prlimit, xprop and dconf. The existing agent
+and model, host services, displays and device permissions remain external.
+See [the inventory](inventory.json) for open reviews and missing providers.
+
+- To select YARA-X, point `REA_YARA_COMMAND` to an extracted `bin/yr`.
+- Chromium uses the host sandbox. Some hosts restrict unprivileged user
+  namespaces. Supply a working browser through `REA_BROWSER_EXECUTABLE` on
+  those systems. No sandbox opt-out is set by this package.
+- For the optional Cutter GUI, extract once and run `squashfs-root/bin/cutter`
+  under a graphical session. To opt into the REA bridge, follow
+  [the plugin instructions](https://github.com/morluto/rea/blob/rea-agents-7.2.0/docs/reverse-engineering-tools.md#cutter-bridge)
+  using `squashfs-root/rea/bridge/cutter/rea_bridge.py`. The launcher does
+  not modify your plugin directory.
+- The AgentEnv launcher, Docker CLI and REA npm runtime archive are present.
+  Provision a local Docker daemon, container images and workload dependencies
+  separately. Building new desktop images from scratch still requires external
+  inputs. The package cannot currently perform that workflow fully offline.
+- Binwalk is configured for the region inspection used by REA. Unblob uses
+  its default Landlock sandbox. An incompatible kernel can prevent extraction.
 
 ## Rebuild
 
@@ -93,7 +124,8 @@ Determinate installer. It disconnects the builder after fetching, writes
 the image and checksums to `dist/` and removes the container on exit.
 
 For debugging on a connected build host, `nix develop` supplies the tools.
-Run `python3 scripts/fetch.py` and then `python3 scripts/build.py` to use a
+Run `python3 scripts/fetch.py`, then
+`REA_FIRMWARE_BUNDLE=$(nix build --no-link --print-out-paths .#firmware) python3 scripts/build.py` to use a
 local cache under `tmp/cache` and retain `tmp/build/AppDir`. This development
 path uses the bundled JDK when JAVA_HOME is unset. Release builds use Nix's
 pinned compiler. The build rejects changed input hashes, escaping symlinks,
@@ -113,20 +145,23 @@ unrecognized upstream registration code and changed discovery metadata.
   inventory and repeat the offline checks.
 - The assembled image keeps source archives in `legal/sources`, package notices
   in `legal/notices`, common license texts in `native/share/common-licenses`
-  and the component inventory in `legal/sbom.json`. Bundled distributions also
+  and the component inventory in `legal/sbom.json`. The Nix firmware
+  components carry sources in `firmware/sources`. The accompanying
+  `legal/licensing.json` links native packages and wheels to sources,
+  enumerates JAR notices and flags missing wheel notices. Bundled distributions also
   retain their own notices. The SBOM covers primary inputs, native packages
   and detected npm and Python packages. Nested archives require additional review.
 - `make inventory` reports unresolved coverage and the current lock digest.
   Resolve each pending entry through packaging or a documented exclusion.
-  After reviewing the actual distribution, record the approved digest in
+  After reviewing the actual distribution, record `review_digest` in
   `inventory.json` as `reviewed_lock`. Any lock change invalidates that review.
   `make audit` must pass for publication.
 
 Run `scripts/refresh-native.sh` to refresh native pins. It uses a temporary
 container, verifies the Wireshark repository key and reads the signed package
 indices. Run `python3 scripts/wheels.py` with uv and the Python packaging
-library available to resolve the pinned Unblob release for Linux CPython
-3.10. Both commands change the lock. Inspect their diffs before committing.
+library available to resolve both Linux Python environments, including matching
+source distributions. Both commands change the lock. Inspect their diffs before committing.
 
 The [native resolver](scripts/native.py) reads installed package ownership,
 dynamic library dependencies and signed APT indices in a disposable Ubuntu
@@ -140,7 +175,7 @@ Ubuntu mirrors may retire old builds. Keep an offline copy of verified inputs.
 ## GitHub maintenance and releases
 
 The daily discovery job compares the published npm release to the matching Git
-tag and checks provider feeds. It proposes same-major Node, Apktool, JADX,
+tag and checks provider feeds, including the Python dependency graph. It proposes same-major Node, Apktool, JADX,
 YARA-X and mitmdump upgrades by pull request. Other provider versions are
 reported separately for compatibility review. The Monday run also refreshes
 the Linux package lock. The repository must allow Actions to create pull requests.
@@ -151,8 +186,9 @@ merges automatically.
 
 The Candidate workflow runs on standard Linux runners and records size, disk
 usage, build time and peak memory. It tests the same image on all five bases.
-Only eligible main builds upload a candidate, for seven days. If the image
-reaches 2 GiB, distribution pauses for review. `make benchmark` compares
+Only eligible main builds upload a candidate, for seven days. During publication, images
+of at least 2 GiB are split into 1,900 MiB parts. Smaller images are uploaded
+directly. The publish job verifies the combined digest before upload. `make benchmark` compares
 SquashFS settings and outer archives on a FUSE-capable host. The pinned
 runtime supports Zstandard and zlib. XZ is usable for transport and is
 reported as unsupported for the inner filesystem. Allow space for
@@ -167,6 +203,7 @@ does not depend on the reviewer's identity type. Older releases are retained.
 
 ## Transport measurements
 
+The current build uses Zstandard level 9 for faster assembly.
 The [first full transport comparison](measurements/transport.json) used the
 1,842,612,728-byte development image before the addition of Unblob. All three
 archives extracted back to the original SHA-256. Savings are relative to the
