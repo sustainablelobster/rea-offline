@@ -7,14 +7,27 @@ let
   # Our launcher supplies its own PATH. Skip the Nix CLI wrapper.
   scanner = pkgs.binwalk.overrideAttrs (old: {
     patches = (old.patches or []) ++ [ ./binwalk-workers.patch ];
-    postInstall = "";
+    # Rust embeds vendored source locations in panic messages. Outside a
+    # Nix sandbox the build root includes a fresh random suffix on every run.
+    preBuild = (old.preBuild or "") + ''
+      export RUSTFLAGS="''${RUSTFLAGS:+$RUSTFLAGS }--remap-path-prefix=$NIX_BUILD_TOP=/usr/src/rea-binwalk"
+    '';
+    postInstall = ''
+      if LC_ALL=C grep -aFq "$NIX_BUILD_TOP/" "$out/bin/binwalk"; then
+        echo "Binwalk contains its temporary build directory" >&2
+        exit 1
+      fi
+    '';
   });
   packages = [ scanner sasquatch erofs-utils glibc libdeflate xz ];
   manifest = writeText "firmware.json" (builtins.toJSON (map (pkg: {
     inherit (pkg) pname version;
     license = map (item: item.spdxId or item.shortName) (lib.toList pkg.meta.license);
   }) packages));
-in runCommand "rea-firmware" { nativeBuildInputs = [ patchelf ]; } ''
+in runCommand "rea-firmware" {
+  nativeBuildInputs = [ patchelf ];
+  passthru = { inherit scanner; };
+} ''
   mkdir -p $out/{bin,lib,sources}
   cp ${manifest} $out/manifest.json
   cp ${scanner}/bin/binwalk $out/bin/binwalk

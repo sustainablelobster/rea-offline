@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import tarfile
 
+import crates
 import evidence
 from fetch import ROOT, digest
 
@@ -180,7 +181,8 @@ def jadx_version(lock):
 
 
 def check_sources(lock, cache):
-    """Check every signed Debian source descriptor's list against pinned bytes."""
+    """Compare supplemental evidence and native source descriptors with pinned bytes."""
+    crates.check_pathfinder(cache)
     evidence.check_runtime(lock, cache)
     with tarfile.open(cache/'lief-src') as archive:
         license_file, = [m for m in archive if m.name.partition('/')[2] == 'LICENSE']
@@ -299,6 +301,10 @@ def report_errors(lock, folder):
                 or not sbom['components']):
             return ['Incomplete component evidence']
         failures = []
+        for key, pkg in data['binwalk']['packages'].items():
+            if not pkg['archive_notices'] and (not pkg['supplements'] or
+                    any(not data['notice_files'].get(path) for path in pkg['supplements'])):
+                failures.append(f'Missing supplemental evidence for {key}')
         for name, missing in [('JARs', data['unmapped_jars']), ('wheels', data['missing_wheel_notices']),
                               ('Rust crates', data['binwalk']['missing_notices'])]:
             if not isinstance(missing, list):

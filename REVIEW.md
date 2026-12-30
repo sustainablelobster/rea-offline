@@ -68,18 +68,38 @@ integration tests check configuration preservation only.
   dependencies, 87 are runtime entries in the SBOM and 15 are build inputs.
   All 102 source archives are present. The report records license declarations,
   archive notices and source headers for crates missing a notice file.
-- Comparing this local build with `03de639` found a single change
-  outside `legal/` in `firmware/bin/binwalk`. The dependency graphs match,
-  but the binaries contain different temporary Nix build paths and LLVM
-  symbol suffixes. Byte-for-byte reproducibility across builders remains
-  unverified. Retain and verify the approved artifact for publication.
-- 99 crates have a matching notice filename. The exact
-  [pathfinder_simd source revision](https://github.com/servo/pathfinder/tree/6ef6ccb519d7771dbea02e7ef50cc0ee34b3020b)
-  supplies separate MIT and Apache texts for 0.5.4.
-  `pathfinder_geometry` 0.5.1 identifies the Pathfinder developers and both
-  licenses in source headers. `crc32c` 0.6.8 includes a zlib attribution in
-  `src/combine.rs`. Compare that file with the retained `zlib.h`. Neither
-  crate includes a standalone notice. Both remain flagged for review.
+- Binwalk embeds paths to vendored Rust sources. The compiler maps its
+  temporary build root to `/usr/src/rea-binwalk` and the build rejects
+  leftover temporary paths. Two local compilations under different build
+  roots produced identical outputs. All 203 paths have the same relative
+  names as before. Nix also reproduced the firmware bundle, AppImage and
+  reports byte for byte on the same local builder. Cross-machine equality
+  remains untested. Verify each release artifact by its own digest.
+- Of 102 crate archives, 99 have a matching notice filename. The
+  [pathfinder_simd 0.5.4 revision](https://github.com/servo/pathfinder/tree/6ef6ccb519d7771dbea02e7ef50cc0ee34b3020b)
+  supplies separate MIT and Apache texts. The remaining two crates have
+  generated supplements under `legal/notices/binwalk-src/`. The build
+  preserves the original declarations and records the paths to the evidence
+  in `legal/licensing.json`. The verifier regenerates the supplements from
+  the shipped source archives and compares their bytes.
+- For `pathfinder_geometry` 0.5.1, the commit recorded in the crate
+  (`a5e98fac00f433fe2ff4b2135383d82491b8bfc5`) was unavailable. The
+  [matching upstream tree](https://github.com/servo/pathfinder/tree/1cd5966d3d7c3d395b6886d1ed63eb7b306f9be3/geometry)
+  contains byte-identical copies of all nine Rust files and the original
+  Cargo manifest. Its two root licenses also match the texts retained for
+  pathfinder_simd. This comparison runs against the pinned build-only
+  archive. The supplement preserves each source file’s own copyright and
+  license header, including both 2019 and 2020 attributions.
+- For `crc32c` 0.6.8, the [release README](https://github.com/zowens/crc32c/blob/254a861f7cc71bfe455e86f0e1d86e3c83c33390/README.md#license)
+  offers an Apache 2.0 option. The supplement links to the existing
+  `rea/licenses/Apache-2.0.txt`, checked against the SHA-256 of the
+  [Apache text](https://www.apache.org/licenses/LICENSE-2.0.txt). The
+  [translated code’s header](https://github.com/zowens/crc32c/blob/254a861f7cc71bfe455e86f0e1d86e3c83c33390/src/combine.rs)
+  matches the notice in [zlib 1.2.11](https://github.com/madler/zlib/tree/cacf7f1d4e3d44d871b605da3b647f07d718623f)
+  after removing comment markers. The supplement includes the translation
+  statement, the original attribution and the referenced `zlib.h` notice.
+  This match establishes the notice text only. The exact zlib revision used
+  by the translator is unknown.
 - The [runtime dependency script](https://github.com/AppImage/type2-runtime/blob/dd6cebedcbddde9c82f89b011e8e1d40b6e43868/scripts/common/install-dependencies.sh)
   pins libfuse 3.15.0 and Squashfuse 0.5.2. The
   [20251108 release](https://github.com/AppImage/type2-runtime/releases/tag/20251108)

@@ -3674,6 +3674,10 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/universe/p/partclone/partclone_0.3.17+dfsg.orig.tar.xz",
     "version": "0.3.17+dfsg-1build2"
   },
+  "pathfinder-geometry-reference": {
+    "sha256": "dbc5a67c837ef9e22c812b18c22a99591d2dd6854ebdb123cc9660650a6a735d",
+    "url": "https://codeload.github.com/servo/pathfinder/tar.gz/1cd5966d3d7c3d395b6886d1ed63eb7b306f9be3"
+  },
   "pathfinder_simd-apache-license": {
     "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
     "url": "https://raw.githubusercontent.com/servo/pathfinder/6ef6ccb519d7771dbea02e7ef50cc0ee34b3020b/LICENSE-APACHE"

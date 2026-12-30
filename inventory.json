@@ -110,7 +110,7 @@
   },
   "pending": {
     "Frida": "Optional 17.31.1 Node binding excluded pending original binding and native component notices. The upstream licensing supplements remain included.",
-    "Binwalk": "Review source and attribution for 102 locked Rust dependencies, especially crc32c and pathfinder_geometry, and verify embedded native components.",
+    "Binwalk": "Review attribution for all 102 locked Rust dependencies, including the verified supplemental texts, and verify embedded native components.",
     "Unblob": "Verify statically linked code and nested third-party source coverage in the native wheels, including LIEF.",
     "AppImage runtime": "Review Alpine patch revisions and any remaining static dependencies and relinking requirements against release build provenance.",
     "REA notices": "Original notices remain incomplete for clean-git-ref, minimisted and the LZMA package family. Verify attribution separately from the preserved templates.",

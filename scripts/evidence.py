@@ -43,12 +43,29 @@ def check_runtime(lock, cache):
                 raise ValueError(f'Alpine source mismatch for {path}')
 
 
+def crate_notices(lock, app):
+    if digest(app/crates.APACHE_TEXT) != crates.APACHE_SHA256:
+        raise ValueError('Review the Apache license text for crc32c')
+    paths = ['legal/notices/' + key for key in crates.PATHFINDER_LICENSES]
+    for path in paths:
+        if digest(app/path) != lock[Path(path).name]['sha256']:
+            raise ValueError(f'Unexpected Pathfinder license {path}')
+    extra = {'crate-pathfinder_simd-0.5.4-src': paths}
+    for key, expected in crates.supplements(app/'legal/sources').items():
+        path = crates.notice_path(key)
+        if (app/path).read_bytes() != expected.encode():
+            raise ValueError(f'Supplement does not match {key}')
+        extra[key] = [path, crates.APACHE_TEXT] if key == crates.CRC else [path, *paths]
+    return extra
+
+
 def binwalk(lock, app):
     binary = app/'firmware/bin/binwalk'
     sources = app/'legal/sources'
     if crates.pins(binary, sources/'binwalk-src') != {k: v for k, v in lock.items() if 'crate' in v}:
         raise ValueError('Review Binwalk Rust dependencies and refresh the crate lock')
     packages = crates.graph(binary)
+    supplements = crate_notices(lock, app)
     result = {}
     for node in packages:
         if node.get('root'):
@@ -63,12 +80,11 @@ def binwalk(lock, app):
                              re.match(r'licen[sc]e|copying|copyright|unlicense|notice', Path(m.name).name, re.I))
             headers = sorted(m.name for m in tar if not notices and m.isfile() and m.name.endswith('.rs')
                              and re.search(rb'copyright|licensed under', tar.extractfile(m).read(), re.I))
-        extra = []
-        if name == 'pathfinder_simd' and version == '0.5.4':
-            extra = ['legal/notices/pathfinder_simd-' + kind + '-license' for kind in ('mit', 'apache')]
         result[key] = dict(name=name, version=version, kind=node.get('kind', 'runtime'),
-                           declared=pkg.get('license'), archive_notices=notices, supplements=extra,
+                           declared=pkg.get('license'), archive_notices=notices, supplements=supplements.get(key, []),
                            source_headers=headers)
+    if supplements.keys() - result.keys():
+        raise ValueError('Review supplemental notices after the Binwalk dependency change')
     return dict(packages=result, graph=packages,
                 missing_notices=[k for k,v in result.items() if not v['archive_notices'] and not v['supplements']])
 

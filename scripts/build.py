@@ -9,6 +9,7 @@ import subprocess as sp
 import tarfile
 import tempfile
 
+import crates
 from fetch import ROOT, digest, verify
 from catalog import (JDK_COMMANDS, WABT_COMMANDS, check_credits, check_payload, check_scope,
                      check_sources, discover, licensing, report)
@@ -252,6 +253,9 @@ def assemble(cache, lock, app, work):
             copy(cache / name, app / 'legal/notices' / name)
         elif 'sdist' in entry or name.endswith('-src') or ('source' in entry and 'package' not in entry):
             copy(cache / name, app / 'legal/sources' / name)
+
+    for key, text in crates.supplements(app/'legal/sources').items():
+        (app/crates.notice_path(key)).write_text(text)
 
     for launcher in (app/'native/wheels/setuptools').glob('*.exe'):
         launcher.unlink()

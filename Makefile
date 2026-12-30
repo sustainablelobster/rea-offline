@@ -1,4 +1,4 @@
-.PHONY: fetch build inventory audit test smoke update benchmark release
+.PHONY: fetch build repro inventory audit test smoke update benchmark release
 fetch:
 	nix build --no-link .\#fetch .\#builder
 
@@ -8,6 +8,11 @@ build:
 	cp -Lf result/* dist/
 	chmod +x dist/REA-x86_64.AppImage
 	cd dist && sha256sum -c SHA256SUMS
+
+repro: build
+	nix build --offline --rebuild --no-link .\#firmware.scanner
+	nix build --offline --rebuild --no-link .\#firmware
+	nix build --offline --rebuild --no-link .\#appimage
 
 inventory:
 	python3 scripts/catalog.py

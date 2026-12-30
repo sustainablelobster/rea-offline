@@ -55,7 +55,8 @@ class PackageTests(unittest.TestCase):
                           runtime_sources=['runtime-src'], wheel_binaries={'test.so': {}},
                           notice_files={'LICENSE': 'digest'}, missing_wheel_notices=[],
                           rea={'packages': {'test': 'test'}, 'attributions': {'file': 'digest'}},
-                          binwalk={'packages': {'crate-test-src': {}}, 'missing_notices': []})
+                          binwalk={'packages': {'crate-test-src': {'archive_notices': [], 'supplements': ['LICENSE']}},
+                                   'missing_notices': []})
 
             def validate(**changes):
                 (root/'licensing.json').write_text(json.dumps(report | changes))
@@ -64,6 +65,7 @@ class PackageTests(unittest.TestCase):
             self.assertEqual(validate(), [])
             self.assertTrue(validate(review_digest='stale'))
             self.assertTrue(validate(packages={}))
+            self.assertIn('Missing supplemental evidence for crate-test-src', validate(notice_files={'unrelated': 'digest'}))
             self.assertTrue(validate(unmapped_jars=['file.jar']))
             self.assertTrue(validate(missing_wheel_notices=['library.whl']))
             self.assertTrue(validate(binwalk=report['binwalk'] | {'missing_notices': ['test']}))

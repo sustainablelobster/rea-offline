@@ -142,6 +142,13 @@ repeating setup and uninstalling preserve unrelated client configuration.
 The launcher uses the host kernel, glibc, standard C++/GCC runtime and base
 system shell utilities. It isolates additional native libraries in child wrappers.
 
+After `make fetch`, use `make repro` to check local reproducibility.
+Nix first builds the image, then recompiles Binwalk and rebuilds the firmware
+bundle and the image in separate offline steps. Each step compares the
+complete output with the original. A mismatch fails the check. Binwalk
+uses [Rust source path remapping](https://doc.rust-lang.org/rustc/remap-source-paths.html)
+to keep temporary build directory names out of the executable.
+
 On an x86-64 Ubuntu host with Docker and no local Nix installation,
 `scripts/container-build.sh` uses a temporary container with a hashed
 Determinate installer. It disconnects the builder after fetching, writes
@@ -183,7 +190,9 @@ unrecognized upstream registration code and changed discovery metadata.
   `result` pointing at the new `nix build .#firmware` output and the matching
   locked upstream source archive in the cache. Inspect the generated diff
   and repeat the fetch and offline build. The build rejects an unmatched
-  dependency graph or a changed runtime build ID.
+  dependency graph or a changed runtime build ID. If crc32c, Pathfinder
+  or the zlib source package changes, review the [supplemental notices](REVIEW.md#evidence-from-the-headless-development-image)
+  and update the version-specific source comparisons.
 - `make inventory` reports unresolved coverage and the current lock digest.
   Resolve each pending entry through packaging or a documented exclusion.
   After reviewing the actual distribution, record `review_digest` in
@@ -246,15 +255,15 @@ does not depend on the reviewer's identity type. Older releases are retained.
 ## Transport measurements
 
 The REA 7.2.0 development image uses Zstandard level 9. Additional sources
-and license evidence added 48,041,984 bytes (2.8%) since `03de639`. It fits
+and license evidence added 48,046,080 bytes (2.8%) since `03de639`. It fits
 in one release asset with 365 MiB to spare under the 2 GiB threshold.
 A forced multipart test split the same image at 1 GiB and restored it
 byte for byte.
 
 | Measurement | Earlier build `ebd85b1` | Headless build `03de639` | Current build |
 |---|---:|---:|---:|
-| AppImage bytes | 2,992,499,192 | 1,716,345,336 | 1,764,387,320 |
-| Pinned inputs | 995 | 585 | 714 |
+| AppImage bytes | 2,992,499,192 | 1,716,345,336 | 1,764,391,416 |
+| Pinned inputs | 995 | 585 | 715 |
 | Native binary packages | 202 | 141 | 141 |
 | Python wheels | 145 | 42 | 42 |
 | SBOM components | 864 | 506 | 599 |
