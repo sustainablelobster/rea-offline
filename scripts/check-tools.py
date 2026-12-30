@@ -1,7 +1,6 @@
 """Check release feeds without replacing provider pins or admitting new licenses."""
 from concurrent.futures import ThreadPoolExecutor
 import json
-import re
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -13,10 +12,6 @@ def latest(entry):
     repo = provider.get('github')
     url = f'https://api.github.com/repos/{repo}/releases/latest'
     field = 'tag_name'
-    if key == 'docker-cli':
-        with urlopen('https://download.docker.com/linux/static/stable/x86_64/', timeout=30) as response:
-            versions = re.findall(r'docker-([0-9]+\.[0-9]+\.[0-9]+)\.tgz', response.read().decode())
-        return key, max(versions, key=lambda v: tuple(map(int, v.split('.'))))
     if key.startswith('pypi/'):
         url, field = f"https://pypi.org/pypi/{provider['wheel']}/json", 'info'
     elif key == 'lzma':

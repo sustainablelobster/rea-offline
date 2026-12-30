@@ -37,16 +37,19 @@ not establish the terms for every file in a distribution.
    For large images check the numbered release assets and run `sh restore.sh`
    in a fresh directory. Compare the result to the approved image digest.
 
-## Evidence from the expanded development image
+## Evidence from the headless development image
 
 - The source check validates the SHA-256 and size of every member named in
-  each locked Debian source descriptor. The native inventory includes 202
-  binary package records. Their distribution notices can include several
-  licenses per package.
+  each locked Debian source descriptor. The lock covers 141 native
+  binary packages from 98 source packages. Their notices can include
+  several licenses per package. The image retains the e2fsprogs source
+  and notice because Unblob still uses debugfs.
 - The Nix firmware bundle records its six package versions and declared
   licenses under `firmware/manifest.json`. Its separate loader keeps the
-  new libc ABI local to the four firmware commands. Review the Nix patches,
-  Cargo dependencies, relinking materials and upstream attribution.
+  new libc ABI local to the four firmware commands. Binwalk 3.1.0 counts
+  outstanding scan results using the patch in `legal/packaging/binwalk-workers.patch`.
+  Check that patch against `legal/sources/binwalk-src` and review the Nix
+  patches, Cargo dependencies, relinking materials and upstream attribution.
 - The [runtime dependency script](https://github.com/AppImage/type2-runtime/blob/dd6cebedcbddde9c82f89b011e8e1d40b6e43868/scripts/common/install-dependencies.sh)
   pins FUSE 3.15.0 and Squashfuse 0.5.2. Their matching archives and the
   runtime patch set are included. The exact static Alpine library versions
@@ -55,21 +58,25 @@ not establish the terms for every file in a distribution.
   minimisted and the LZMA binding. These snapshots do not supply the original
   notices missing from the published releases. Preserve the existing upstream
   supplements. The optional Frida binding has its own unresolved notices.
-- Of 209 Ghidra BOM entries, 208 map to shipped files. The BOM contains two
-  locations for DMG.jar. The copy at `GPL/DMG/data/lib/DMG.jar` is present,
-  while `GPL/DMG/lib/DMG.jar` is absent. The merged SBOM uses SHA-256 for
-  the actual files. The licensing report indexes 213 JARs across the image.
-  A license in the parent distribution can cover multiple JARs. Review the
-  166 without an internal notice filename individually.
-- All 145 wheels have version-matched Python source distributions. Five wheel
-  metadata directories lack a separate notice file matching the scanner's
-  naming rules. Check e2b, protobuf-py-ext, tokenizers, types-certifi and
-  LIEF. Review embedded native libraries including the media libraries in
-  PyAV. A Python source distribution alone may omit these dependencies.
-- The portable Chromium source archive contains packaging instructions and
-  patches. Full browser sources and third-party credits remain outstanding.
-  Cutter ships a separate Qt, Rizin and Python stack whose versions must be
-  matched independently of the standalone Rizin and AgentEnv packages.
+- Ghidra's upstream BOM lists 209 locations. The merged SBOM hashes the 164
+  shipped files. The excluded Ghidra server and Gradle wrapper account for
+  44 entries. Upstream lists DMG.jar twice, and only the copy at
+  `GPL/DMG/data/lib/DMG.jar` exists. The retained modules include embedded
+  third-party source packages alongside the full Ghidra source archive.
+- The licensing report indexes 168 JARs. Review the 139 without an internal
+  notice filename against the parent distribution's notices. For the headless
+  JADX MCP server, verify the nested dependencies including JADX 1.5.6.
+  The build checks that the corresponding license pin matches the server's
+  build script. The standalone JADX release is outside the package.
+- All 42 wheels have version-matched Python source distributions. LIEF lacks
+  a separate notice matching the scanner's naming rules. Check its licensing
+  and the vendored native libraries in all wheels. Python source archives
+  may omit some of those dependencies.
+- Host integrations retain their REA bridge code. Review any upstream changes
+  to executable discovery and installer behavior before approving a refresh.
+  The image excludes browsers, Docker, AgentEnv, the Cutter application and
+  their dedicated runtimes. The source archives for shared components remain
+  complete, including upstream build scripts.
 - [REA's engine inventory](https://github.com/morluto/rea/blob/rea-agents-7.2.0/THIRD_PARTY_NOTICES.md)
   distinguishes the IDA bridge from its licensed host. The pyelftools
   distribution includes the separately licensed Construct code. Its inclusion

@@ -1,5 +1,0 @@
-#!/bin/sh
-set -eu
-root=$(CDPATH='' cd -- "${0%/*}/.." && pwd -P)
-export LD_LIBRARY_PATH="$root/chromium:$root/native/lib"
-exec "$root/chromium/chrome" "$@"

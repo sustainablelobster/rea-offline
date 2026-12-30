@@ -71,31 +71,44 @@ hardware, a display, a running external service or OS permissions still does.
 
 ## Current coverage
 
-The launcher provides REA 7.2.0, Node.js and npm, Ghidra 12.2 with a full
-Temurin JDK 25, the NativeAOT extension, Kuna, Rizin, GDB, GNU objdump, both
-YARA engines, JADX and its headless MCP adapter, Apktool, adb, ILSpyCmd on
-.NET 10, WABT, Wakaru, TShark, capinfos, sigrok-cli, mitmdump, Unblob,
-Binwalk 3.1.0, the 15 external commands listed by Unblob, CPython 3.10,
-pyelftools, ungoogled Chromium, Cutter 2.4.1, AgentEnv 0.9.1485 with its own
-CPython 3.12, Docker CLI, ps, prlimit, xprop and dconf. The existing agent
-and model, host services, displays and device permissions remain external.
-See [the inventory](inventory.json) for open reviews and missing providers.
+The image includes the engines REA runs locally and their runtime dependencies.
+Host applications, desktop services and container infrastructure stay on the host.
+The offline target can register the skill and MCP server without a package manager.
 
-- To select YARA-X, point `REA_YARA_COMMAND` to an extracted `bin/yr`.
-- Chromium uses the host sandbox. Some hosts restrict unprivileged user
-  namespaces. Supply a working browser through `REA_BROWSER_EXECUTABLE` on
-  those systems. No sandbox opt-out is set by this package.
-- For the optional Cutter GUI, extract once and run `squashfs-root/bin/cutter`
-  under a graphical session. To opt into the REA bridge, follow
+| Function | Included in the image |
+|---|---|
+| CLI, skill and MCP | REA 7.2.0, Node.js, ps and prlimit |
+| Binary analysis | Headless Ghidra 12.2, the Java 25 runtime with javac and jar, NativeAOT extension, Kuna, Rizin, GDB, GNU objdump, YARA and YARA-X |
+| Android and .NET | Headless JADX MCP with embedded JADX libraries, Apktool, adb and ILSpyCmd on .NET 10 |
+| WebAssembly and JavaScript | WABT's wasm-validate, wasm-objdump and wasm2wat, plus Wakaru |
+| Network and device analysis | TShark, capinfos, sigrok-cli and mitmdump |
+| Firmware | Binwalk 3.1.0, Unblob and its 15 external commands, CPython 3.10 and pyelftools |
+
+To select YARA-X, point `REA_YARA_COMMAND` to an extracted `bin/yr`.
+Binwalk is configured for REA's region inspection. A [local patch](packaging/binwalk-workers.patch)
+makes Binwalk wait for all scan results before exiting. Unblob uses its default
+Landlock sandbox. An incompatible kernel can prevent extraction.
+
+### Optional host integrations
+
+These settings are only needed for the corresponding workflows. The launcher
+preserves caller-supplied paths and leaves installation to the operator.
+
+- Set `REA_BROWSER_EXECUTABLE` or `REA_ELECTRON_EXECUTABLE` to an existing application.
+  The image keeps REA's browser integration code. Browser binaries and download
+  helpers are excluded.
+- With a host installation of Cutter, follow
   [the plugin instructions](https://github.com/morluto/rea/blob/rea-agents-7.2.0/docs/reverse-engineering-tools.md#cutter-bridge)
-  using `squashfs-root/rea/bridge/cutter/rea_bridge.py`. The launcher does
-  not modify your plugin directory.
-- The AgentEnv launcher, Docker CLI and REA npm runtime archive are present.
-  Provision a local Docker daemon, container images and workload dependencies
-  separately. Building new desktop images from scratch still requires external
-  inputs. The package cannot currently perform that workflow fully offline.
-- Binwalk is configured for the region inspection used by REA. Unblob uses
-  its default Landlock sandbox. An incompatible kernel can prevent extraction.
+  using the extracted `squashfs-root/rea/bridge/cutter/rea_bridge.py`.
+- Desktop builds use your AgentEnv installation, Docker client and daemon,
+  container images and runtime archive. Supply `REA_AGENT_ENV_COMMAND`,
+  `REA_DOCKER_COMMAND` and `REA_BUILD_COMPUTER_REA_ARCHIVE` as needed.
+- Optional desktop and firmware operations can use host xprop, dconf, dtc and
+  mke2fs. Their overrides are `REA_XPROP_COMMAND`, `REA_DCONF_COMMAND`,
+  `REA_DTC_PATH` and `REA_FIRMWARE_MKE2FS_COMMAND`.
+
+Standalone JADX, npm, npx and Corepack are unnecessary for the bundled
+providers and setup. See [the inventory](inventory.json) for remaining gaps.
 
 ## Rebuild
 
@@ -110,11 +123,16 @@ make test
 make smoke
 ```
 
-The first step fetches the locked inputs and build tools. The second runs
+The first step fetches the locked inputs and build tools and compiles the
+patched Binwalk from the Nixpkgs source and pinned Rust dependencies.
+The second runs
 `nix build --offline .#appimage`, verifies each input, assembles the image and
 copies the results to `dist/`. The smoke tests use Docker with network access
 disabled and a read-only root. Pull the test images before disconnecting.
 The CI baseline covers Ubuntu 22.04, 24.04 and 26.04, Debian 12 and 13.
+It checks the extracted image against the lock and SBOM, analyzes a generated
+Java class with headless Ghidra, starts both MCP servers and verifies that
+repeating setup and uninstalling preserve unrelated client configuration.
 The launcher uses the host kernel, glibc, standard C++/GCC runtime and base
 system shell utilities. It isolates additional native libraries in child wrappers.
 
@@ -137,7 +155,9 @@ unrecognized upstream registration code and changed discovery metadata.
   upstream source, native packages, corresponding source files and license texts.
 - [inventory.json](inventory.json) records pinned providers, preliminary license
   labels, external requirements and open reviews. [discovery.json](discovery.json)
-  records upstream manifest fingerprints and detected configuration keys.
+  records upstream manifest fingerprints and separates launcher defaults
+  (`bundled_settings`) from optional host integrations (`host_settings`).
+  Other detected keys remain in `settings` for review.
   Heuristic discovery requires review of documentation and newly added integrations.
 - [providers.json](providers.json) records observed release feeds. Newer
   versions can violate REA's version checks or the oldest distribution ABI.
@@ -160,7 +180,7 @@ unrecognized upstream registration code and changed discovery metadata.
 Run `scripts/refresh-native.sh` to refresh native pins. It uses a temporary
 container, verifies the Wireshark repository key and reads the signed package
 indices. Run `python3 scripts/wheels.py` with uv and the Python packaging
-library available to resolve both Linux Python environments, including matching
+library available to resolve the embedded Python 3.10 environment and matching
 source distributions. Both commands change the lock. Inspect their diffs before committing.
 
 The [native resolver](scripts/native.py) reads installed package ownership,
@@ -175,8 +195,8 @@ Ubuntu mirrors may retire old builds. Keep an offline copy of verified inputs.
 ## GitHub maintenance and releases
 
 The daily discovery job compares the published npm release to the matching Git
-tag and checks provider feeds, including the Python dependency graph. It proposes same-major Node, Apktool, JADX,
-YARA-X and mitmdump upgrades by pull request. Other provider versions are
+tag and checks provider feeds, including the Python dependency graph. It proposes same-major
+Node, Apktool, YARA-X and mitmdump upgrades by pull request. Other provider versions are
 reported separately for compatibility review. The Monday run also refreshes
 the Linux package lock. The repository must allow Actions to create pull requests.
 The workflow dispatches
@@ -203,7 +223,21 @@ does not depend on the reviewer's identity type. Older releases are retained.
 
 ## Transport measurements
 
-The current build uses Zstandard level 9 for faster assembly.
+The headless REA 7.2.0 development build uses Zstandard level 9. Compared
+with the previous build at `ebd85b1`, the image shrank by 1,276,153,856 bytes
+(42.6%). It fits in one release asset with 411 MiB to spare under the
+2 GiB threshold.
+
+| Measurement | Previous build | Headless build |
+|---|---:|---:|
+| AppImage bytes | 2,992,499,192 | 1,716,345,336 |
+| Pinned inputs | 995 | 585 |
+| Native binary packages | 202 | 141 |
+| Python wheels | 145 | 42 |
+| SBOM components | 864 | 506 |
+
+### Historical compression comparison
+
 The [first full transport comparison](measurements/transport.json) used the
 1,842,612,728-byte development image before the addition of Unblob. All three
 archives extracted back to the original SHA-256. Savings are relative to the

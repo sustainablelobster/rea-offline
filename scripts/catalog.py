@@ -8,6 +8,19 @@ import tarfile
 
 from fetch import ROOT, digest
 
+HOST_SETTINGS = {
+    'REA_AGENT_ENV_COMMAND', 'REA_BUILD_COMPUTER_REA_ARCHIVE', 'REA_DOCKER_COMMAND',
+    'REA_BROWSER_EXECUTABLE', 'REA_ELECTRON_EXECUTABLE', 'REA_DCONF_COMMAND',
+    'REA_XPROP_COMMAND', 'REA_DTC_PATH', 'REA_FIRMWARE_MKE2FS_COMMAND',
+    'REA_CUTTER_BRIDGE_DIR', 'REA_DARWIN_SWIFTC_PATH', 'REA_ESP_IDF_PATH', 'REA_IDA_MCP_CONFIG',
+}
+EXCLUDED_COMMANDS = {
+    'agent-env', 'docker', 'chrome', 'chromium', 'chromedriver', 'firefox', 'cutter',
+    'jadx', 'jadx-gui', 'npm', 'npx', 'corepack', 'xprop', 'dconf', 'dtc', 'mke2fs',
+}
+WABT_COMMANDS = {'wasm-validate', 'wasm-objdump', 'wasm2wat'}
+JDK_COMMANDS = {'java', 'javac', 'jar'}
+
 
 def discover(archive):
     names = set()
@@ -34,10 +47,61 @@ def discover(archive):
             if path in ['THIRD_PARTY_NOTICES.md', 'LICENSE', '.gitmodules', 'package.json']:
                 result[path] = hashlib.sha256(raw).hexdigest()
             names.update(s.decode() for s in re.findall(
-                rb'\bREA_[A-Z0-9_]+_(?:COMMAND|PATH|JAR|EXECUTABLE|BIN_DIRECTORY|PYTHON|GDB)\b', raw))
+                rb'\bREA_[A-Z0-9_]+_(?:COMMAND|PATH|JAR|ARCHIVE|EXECUTABLE|BIN_DIRECTORY|BRIDGE_DIR|MCP_CONFIG|PYTHON|GDB)\b', raw))
     result['reviewed_tree'] = evidence.hexdigest()
-    result['settings'] = sorted(names)
+    launcher = (ROOT/'packaging/AppRun').read_text()
+    bundled = set(re.findall(r'^\s*export (REA_\w+)=', launcher, re.M))
+    if bundled & HOST_SETTINGS:
+        raise ValueError(f'Unexpected defaults for host settings: {bundled & HOST_SETTINGS}')
+    result['bundled_settings'] = sorted(names & bundled)
+    result['host_settings'] = sorted(names & HOST_SETTINGS)
+    # Preserve unknown settings and non-tool configuration for manual review.
+    result['settings'] = sorted(names - bundled - HOST_SETTINGS)
     return result
+
+
+def check_scope(lock, inventory):
+    for name in lock.keys() | inventory['tools'].keys():
+        if (name in EXCLUDED_COMMANDS
+                or name.startswith(('agent-', 'docker-cli', 'chromium', 'cutter', 'jadx-license'))):
+            raise ValueError(f'Excluded input {name}')
+    for name, entry in lock.items():
+        if entry.get('environment') or EXCLUDED_COMMANDS.intersection(entry.get('files', {})):
+            raise ValueError(f'Excluded payload in {name}')
+    wheels = {(row['wheel'], row['version']) for row in lock.values() if 'wheel' in row}
+    packages = {row['source'] for row in lock.values() if 'package' in row}
+    for name, row in lock.items():
+        if 'sdist' in row and (row['sdist'], row['version']) not in wheels:
+            raise ValueError(f'Unused wheel source {name}')
+        if 'source' in row and row['source'] not in packages:
+            raise ValueError(f'Unused native source {name}')
+
+
+def check_payload(app):
+    from zipfile import ZipFile
+    for name in ('agent', 'desktop', 'chromium', 'cutter', 'jadx', 'node/lib', 'node/include',
+                 'jdk/include', 'jdk/lib/src.zip', 'jdk/jmods', 'wabt/include', 'wabt/lib',
+                 'rea/native/windows', 'ghidra/docker', 'ghidra/ghidraRun', 'ghidra/Extensions',
+                 'ghidra/server', 'ghidra/Ghidra/Features/GhidraServer'):
+        if (app/name).exists():
+            raise ValueError(f'Unexpected payload {name}')
+    for folder, expected in [('node/bin', {'node'}), ('jdk/bin', JDK_COMMANDS), ('wabt/bin', WABT_COMMANDS)]:
+        if {p.name for p in (app/folder).iterdir()} != expected:
+            raise ValueError(f'Unexpected command set in {folder}')
+    for path in app.rglob('*'):
+        parts = path.relative_to(app).parts
+        if parts[0] == 'legal' or parts[:2] == ('firmware', 'sources'):
+            continue
+        if path.suffix.lower() in ('.exe', '.dylib', '.whl', '.bat'):
+            raise ValueError(f'Unexpected platform file {path}')
+        if path.name.lower() in EXCLUDED_COMMANDS and path.is_file() and path.stat().st_mode & 0o111:
+            raise ValueError(f'Unexpected executable {path}')
+    for name in ('rea/bridge/cutter/rea_bridge.py', 'ghidra/support/analyzeHeadless',
+                 'bin/ps', 'bin/prlimit', 'bin/yara', 'bin/yr'):
+        if not (app/name).is_file():
+            raise ValueError(f'Missing required file {name}')
+    with ZipFile(app/'jadx-mcp.jar') as jar:
+        jar.getinfo('jadx/api/JadxDecompiler.class')
 
 
 def report(lock, inventory, app):
@@ -54,13 +118,14 @@ def report(lock, inventory, app):
         if 'package' in entry:
             components.append(dict(type='library', name=entry['package'], version=entry['version'],
                 hashes=[{'alg': 'SHA-256', 'content': entry['sha256']}]))
-    for folder in [app/'rea/node_modules', app/'node/lib/node_modules']:
-        for path in sorted(folder.rglob('package.json')):
-            if path.parent.parent.name != 'node_modules' and not path.parent.parent.name.startswith('@'):
-                continue
-            pkg = json.loads(path.read_text())
-            if 'version' in pkg and 'name' in pkg:
-                components.append(dict(type='library', name=pkg['name'], version=pkg['version']))
+    components.append(dict(type='library', name='jadx-core', version=jadx_version(lock),
+                           licenses=[{'license': {'id': 'Apache-2.0'}}]))
+    for path in sorted((app/'rea/node_modules').rglob('package.json')):
+        if path.parent.parent.name != 'node_modules' and not path.parent.parent.name.startswith('@'):
+            continue
+        pkg = json.loads(path.read_text())
+        if 'version' in pkg and 'name' in pkg:
+            components.append(dict(type='library', name=pkg['name'], version=pkg['version']))
     for entry in json.loads((app/'firmware/manifest.json').read_text()):
         components.append(dict(type='library', name=entry['pname'], version=entry['version'],
             licenses=[{'license': {'name': value}} for value in entry['license']]))
@@ -87,8 +152,16 @@ def review_digest():
     return h.hexdigest()
 
 
+def jadx_version(lock):
+    return lock['jadx-core-license']['url'].split('/')[-2].removeprefix('v')
+
+
 def check_sources(lock, cache):
     """Check every signed Debian source descriptor's list against pinned bytes."""
+    with tarfile.open(cache/'jadx-mcp-src') as archive:
+        script, = (p for p in archive if p.name.partition('/')[2] == 'build.gradle.kts')
+        if f'val jadxVersion = "{jadx_version(lock)}"' not in archive.extractfile(script).read().decode():
+            raise ValueError('Review the embedded JADX version and matching license')
     for name, record in lock.items():
         if not name.endswith('.dsc'):
             continue
@@ -119,8 +192,7 @@ def licensing(lock, app):
             records[name] = dict(sources=sources[row['source']], notice=str(notice.relative_to(app)),
                                  sha256=digest(notice))
         if 'wheel' in row:
-            base = app/('agent/lib/python3.12/site-packages' if row.get('environment') else 'native/wheels')
-            folder = base/('-'.join(name.removeprefix('agent-').split('-')[:2])+'.dist-info')
+            folder = app/'native/wheels'/('-'.join(name.split('-')[:2])+'.dist-info')
             meta = BytesParser().parsebytes((folder/'METADATA').read_bytes(), headersonly=True)
             files = [str(p.relative_to(app)) for p in sorted(folder.rglob('*')) if p.is_file()
                      and re.search('license|copying|notice', str(p.relative_to(folder)), re.I)]
@@ -142,6 +214,10 @@ def licensing(lock, app):
 
 def audit(lock, inventory):
     failures = list(inventory['pending'])
+    try:
+        check_scope(lock, inventory)
+    except ValueError as error:
+        failures.append(str(error))
     source_names = {entry.get('source') for entry in lock.values() if entry.get('url','').endswith('.dsc')}
     sdists = {(entry['sdist'], entry['version']) for entry in lock.values() if 'sdist' in entry}
     for name, entry in lock.items():

@@ -3,7 +3,13 @@
 with pkgs;
 let
   be = sasquatch.override { bigEndian = true; };
-  packages = [ binwalk sasquatch erofs-utils glibc libdeflate xz ];
+  # Wait for every submitted scan, including on a busy single-core host.
+  # Our launcher supplies its own PATH. Skip the Nix CLI wrapper.
+  scanner = pkgs.binwalk.overrideAttrs (old: {
+    patches = (old.patches or []) ++ [ ./binwalk-workers.patch ];
+    postInstall = "";
+  });
+  packages = [ scanner sasquatch erofs-utils glibc libdeflate xz ];
   manifest = writeText "firmware.json" (builtins.toJSON (map (pkg: {
     inherit (pkg) pname version;
     license = map (item: item.spdxId or item.shortName) (lib.toList pkg.meta.license);
@@ -11,7 +17,7 @@ let
 in runCommand "rea-firmware" { nativeBuildInputs = [ patchelf ]; } ''
   mkdir -p $out/{bin,lib,sources}
   cp ${manifest} $out/manifest.json
-  cp ${binwalk}/bin/.binwalk-wrapped $out/bin/binwalk
+  cp ${scanner}/bin/binwalk $out/bin/binwalk
   cp ${sasquatch}/bin/sasquatch ${be}/bin/sasquatch-v4be ${erofs-utils}/bin/fsck.erofs $out/bin/
   cp -L ${glibc}/lib/{ld-linux-x86-64.so.2,libc.so.6,libm.so.6,libpthread.so.0,libdl.so.2,librt.so.1} $out/lib/
   cp -L ${libdeflate}/lib/libdeflate.so.0 $out/lib/

@@ -26,14 +26,10 @@ SOURCES
 apt-get -o Acquire::Retries=3 update --error-on=any >&2
 apt-get -o Acquire::Retries=3 -y --no-install-recommends upgrade >&2
 apt-get -o Acquire::Retries=3 -y --no-install-recommends install \
-    procps util-linux binutils adb yara sigrok-cli dconf-cli x11-utils python3.10 gdb tshark \
-    libegl1 libglx0 libopengl0 libgl1 libfontconfig1 libharfbuzz0b libxcomposite1 libxdamage1 \
-    libxext6 libxfixes3 libxrandr2 libasound2 libatk1.0-0 libatk-bridge2.0-0 libatspi2.0-0 \
-    libcairo2 libcups2 libdbus-1-3 libexpat1 libgbm1 libglib2.0-0 libnss3 libpango-1.0-0 \
-    libxkbcommon0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 \
-    libxcb-render-util0 libxcb-xinerama0 libxcb-randr0 libxcb-shape0 libxcb-xfixes0 libxcb-sync1 \
-    libx11-xcb1 libxrender1 libxcursor1 libxi6 libice6 libsm6 p7zip-full e2fsprogs lz4 lziprecover lzop \
-    android-sdk-libsparse-utils unar zstd partclone device-tree-compiler cabextract unzip bzip2 xz-utils >&2
+    procps util-linux binutils adb yara sigrok-cli python3.10 gdb tshark \
+    libfontconfig1 libfreetype6 liblzo2-2 liblz4-1 libuuid1 libzstd1 libxxhash0 zlib1g libbz2-1.0 \
+    p7zip-full e2fsprogs lz4 lziprecover lzop \
+    android-sdk-libsparse-utils unar zstd partclone cabextract unzip bzip2 xz-utils >&2
 python3.10 /resolver.py
 BUILDER
 python3 - "$work/packages.json" <<'PY'

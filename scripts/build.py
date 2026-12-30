@@ -10,7 +10,8 @@ import tarfile
 import tempfile
 
 from fetch import ROOT, digest, verify
-from catalog import report, discover, check_sources, licensing
+from catalog import (JDK_COMMANDS, WABT_COMMANDS, check_payload, check_scope,
+                     check_sources, discover, licensing, report)
 
 IMAGE = "REA-x86_64.AppImage"
 EPOCH = 1735689600
@@ -167,31 +168,50 @@ def extras(cache, app):
     for name in ('unblob', 'jefferson', 'ubireader_extract_files', 'ubireader_extract_images'):
         copy(ROOT/'packaging/unblob', app/'bin'/name, True)
     (app/'native/bin/7z.so').symlink_to('../lib/7z.so')
-    unpack(cache/'chromium', app/'chromium', select=lambda n: not n.endswith('/chromedriver'))
-    copy(ROOT/'packaging/chromium', app/'bin/chromium', True)
-    # Read the pinned SquashFS without executing the vendor's runtime.
-    run('unsquashfs', '-no-progress', '-processors', '2', '-o', '189632',
-        '-d', app/'cutter', cache/'cutter')
-    copy(ROOT/'packaging/cutter', app/'bin/cutter', True)
-    unpack(cache/'docker-cli', app/'bin', select=lambda n: n == 'docker/docker')
-    unpack(cache/'agent-python', app/'agent')
-    copy(ROOT/'packaging/agent-env', app/'agent/bin/agent-env', True)
-    # Use the exact npm release including its bundled production dependencies.
-    copy(cache/'rea', app/'desktop/rea.tgz')
     for key in ('upstream', 'nativeaot'):
         copy(cache/key, app/'legal/sources'/key)
-    for key, files in [('docker-cli-src', ['LICENSE', 'NOTICE']),
-                       ('cutter-src', ['COPYING']), ('ghidra-src', ['NOTICE']), ('binwalk-src', ['LICENSE']),
-                       ('runtime-src', ['LICENSE']), ('chromium-src', ['LICENSE'])]:
+    for key, files in [('ghidra-src', ['NOTICE']), ('binwalk-src', ['LICENSE']),
+                       ('runtime-src', ['LICENSE'])]:
         unpack(cache/key, app/'legal/notices'/key,
                select=lambda n: n.partition('/')[2] in files)
 
 
+def jdk_member(path):
+    # Keep the runtime modules, compiler and legal tree together. The full
+    # matching JDK source archive is already supplied under legal/sources.
+    name = path.partition('/')[2]
+    return (name in ('NOTICE', 'LICENSE', 'release')
+            or name in {f'bin/{cmd}' for cmd in JDK_COMMANDS}
+            or name.startswith(('conf/', 'legal/'))
+            or (name.startswith('lib/') and name != 'lib/src.zip'
+                and not name.startswith('lib/server/classes_')))
+
+
+def headless_ghidra(cache, app):
+    # Keep cross-target processor definitions, the native Linux decompiler
+    # and embedded source bundles (including third-party GPL components).
+    run('unzip', '-qq', cache / 'ghidra', '-x', '*/os/win_*', '*/os/mac_*',
+        '*.bat', '*/docs/GhidraClass/*', '*/docs/ghidra_stubs/*', '*/pypkg/dist/*', '-d', app)
+    (distribution,) = app.glob('ghidra_*')
+    ghidra = distribution.rename(app / 'ghidra')
+    for folder in ('docker', 'server', 'Ghidra/Features/GhidraServer', 'Extensions',
+                   'support/gradle', 'support/eclipse', 'support/GhidraGo'):
+        shutil.rmtree(ghidra / folder)
+    for filename in ('ghidraRun', 'docs/GhidraAPI_javadoc.zip', 'support/buildExtension.gradle',
+                     'support/ghidraDebug', 'support/jshellRun', 'support/pyghidraRun',
+                     'support/updateServerAllowList'):
+        (ghidra / filename).unlink()
+
+
 def assemble(cache, lock, app, work):
+    inventory = json.loads((ROOT / 'inventory.json').read_text())
+    check_scope(lock, inventory)
     app.mkdir()
     copy(ROOT / "packaging/AppRun", app / "AppRun", True)
     copy(ROOT / "packaging/rea.desktop", app / "rea.desktop")
-    unpack(cache / "rea", app / "rea")
+    unpack(cache / "rea", app / "rea", select=lambda n: not n.startswith((
+        'package/native/windows/', 'package/node_modules/playwright-core/bin/',
+        'package/node_modules/@napi-rs/lzma/node_modules/@napi-rs/lzma-linux-x64-gnu/')))
     copy(app / 'rea/assets/rea-plugin.png', app / 'rea.png')
     (app / ".DirIcon").symlink_to("rea.png")
     patch_rea(app / 'rea')
@@ -201,14 +221,14 @@ def assemble(cache, lock, app, work):
             if path.name != 'node-pty-linux-x64':
                 shutil.rmtree(path)
     unpack(cache / 'lzma', modules / '@napi-rs/lzma-linux-x64-gnu')
-    for name in ['node', 'jdk', 'kuna', 'wabt']:
-        unpack(cache / name, app / name)
+    unpack(cache / 'node', app / 'node', select=lambda n: n.partition('/')[2] in ('bin/node', 'LICENSE'))
+    unpack(cache / 'jdk', app / 'jdk', select=jdk_member)
+    unpack(cache / 'kuna', app / 'kuna')
+    wabt = {f'bin/{cmd}' for cmd in WABT_COMMANDS}
+    unpack(cache / 'wabt', app / 'wabt', select=lambda n: n.partition('/')[2] in wabt)
     for name in ['apktool', 'jadx-mcp']:
         copy(cache / name, app / (name + '.jar'))
-    unzip(cache / 'jadx', app / 'jadx')
-    unzip(cache / 'ghidra', app)
-    (ghidra,) = app.glob('ghidra_*')
-    ghidra.rename(app / 'ghidra')
+    headless_ghidra(cache, app)
     nativeaot(cache, app, work)
     unzip(cache / 'ilspycmd', work / 'ilspy')
     shutil.copytree(work / 'ilspy/tools/net10.0/any', app / 'ilspy')
@@ -216,20 +236,20 @@ def assemble(cache, lock, app, work):
     for name in ['wakaru', 'yr', 'mitmdump']:
         unpack(cache / name, app / 'bin', strip=False, select=lambda path: path == name)
     unpack(cache / 'rizin', app / 'rizin', strip=False,
-           select=lambda n: n == 'bin/rizin' or n.startswith('share/'))
+           select=lambda n: n == 'bin/rizin' or n.startswith('share/rizin/'))
     native(cache, lock, app, work)
     extras(cache, app)
     for name, entry in lock.items():
         if 'wheel' in entry:
-            target = ('agent/lib/python3.12/site-packages' if entry.get('environment') == 'agent'
-                      else 'native/wheels')
-            unzip(cache / name, app / target)
+            unzip(cache / name, app / 'native/wheels')
         elif name.endswith(('-license', '-notice')):
             copy(cache / name, app / 'legal/notices' / name)
         elif 'sdist' in entry or name.endswith('-src') or ('source' in entry and 'package' not in entry):
             copy(cache / name, app / 'legal/sources' / name)
 
-    inventory = json.loads((ROOT / 'inventory.json').read_text())
+    for launcher in (app/'native/wheels/setuptools').glob('*.exe'):
+        launcher.unlink()
+    check_payload(app)
     if inventory['tools']['rea']['version'] != json.loads((app/'rea/package.json').read_text())['version']:
         raise ValueError('Unexpected REA version')
     if discover(cache / 'upstream') != json.loads((ROOT / 'discovery.json').read_text()):

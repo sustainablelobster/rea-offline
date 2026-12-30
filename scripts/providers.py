@@ -26,7 +26,7 @@ def propose(folder):
     inv = json.loads((folder/'inventory.json').read_text())
     lock = json.loads((folder/'sources.json').read_text())
     observed = json.loads((folder/'providers.json').read_text())
-    for name in ['node', 'apktool', 'jadx', 'yr', 'mitmdump']:
+    for name in ['node', 'apktool', 'yr', 'mitmdump']:
         item = inv['tools'][name]
         old, tag = item['version'], observed[name]
         if not newer(old, tag):

@@ -30,11 +30,6 @@
       "license": "GPL-2.0-only WITH Classpath-exception-2.0",
       "github": "adoptium/temurin25-binaries"
     },
-    "jadx": {
-      "version": "1.5.7",
-      "license": "Apache-2.0",
-      "github": "skylot/jadx"
-    },
     "jadx-mcp": {
       "version": "0.8.0",
       "license": "Apache-2.0",
@@ -89,26 +84,6 @@
       "version": "12.3.1",
       "license": "MIT",
       "github": "mitmproxy/mitmproxy"
-    },
-    "chromium": {
-      "version": "159.0.8154.112-1",
-      "license": "BSD-3-Clause and component licenses",
-      "github": "ungoogled-software/ungoogled-chromium-portablelinux"
-    },
-    "cutter": {
-      "version": "2.4.1",
-      "license": "GPL-3.0-only and component licenses",
-      "github": "rizinorg/cutter"
-    },
-    "docker-cli": {
-      "version": "29.10.2",
-      "license": "Apache-2.0",
-      "github": "docker/cli"
-    },
-    "agent-python": {
-      "version": "3.12.16+20261215",
-      "license": "PSF-2.0 and component licenses",
-      "github": "astral-sh/python-build-standalone"
     }
   },
   "native": "sources.json",
@@ -117,18 +92,21 @@
     "Hopper": "No redistribution grant established for the vendor installer.",
     "JEB": "Requires a licensed, caller-operated JEB MCP service.",
     "Binary Ninja": "No redistribution grant established for the proprietary application.",
-    "Google Chrome": "No redistribution grant established for vendor binaries.",
-    "Docker": "A functioning daemon is a host service.",
+    "Docker": "Use the host client, daemon and container images for optional desktop builds.",
     "macOS and Windows helpers": "Only needed on non-Linux hosts.",
     "Agent clients and models": "Provided by the offline user.",
-    "LLDB": "The LLDB trace adapter in this release runs through NativeMacOSProvider."
+    "LLDB": "The LLDB trace adapter in this release runs through NativeMacOSProvider.",
+    "AgentEnv": "The host provides the desktop environment, its Python dependencies and any REA runtime archive.",
+    "Browsers and Electron": "Supply an installed browser or Electron executable for interactive sessions.",
+    "Cutter": "Use the host GUI with the included REA bridge plugin.",
+    "Standalone JADX": "The bundled headless MCP server includes its own JADX libraries.",
+    "npm, npx and Corepack": "Offline setup registers this launcher directly. Host package managers are optional.",
+    "xprop and dconf": "Optional desktop integration uses host settings and utilities.",
+    "dtc and mke2fs": "Optional device-tree compilation and filesystem creation use host utilities."
   },
   "pending": {
-    "Chromium": "159.0.8154.112-1 included. The host refused sandboxed startup. Verify under user namespaces and collect the full upstream source, patches and third-party notices.",
-    "Cutter": "2.4.1 loads the REA Python bridge on Jammy under Xvfb. Resolve matching Qt, Python, Rizin and bundled plugin sources and notices.",
     "Binwalk": "3.1.0 included for REA region inspection. Review the Rust dependency graph and corresponding notices.",
     "Unblob": "All 15 external commands are present. Review bundled wheel native dependencies and third-party notices.",
-    "AgentEnv": "The 0.9.1485 client, CPython 3.12, REA runtime archive and Docker CLI are included. Desktop images, apt dependencies and application-specific inputs still require provisioning.",
     "Frida": "Review the optional native component and unresolved upstream notices.",
     "ida-pro-mcp": "Upstream credits an MIT bridge separately from licensed IDA Pro. Verify the selected release, its dependencies and compatibility with the external host.",
     "Component review": "Resolve the documented original notice gaps and verify the source and notice sets of bundled runtimes, language packages and nested archives.",

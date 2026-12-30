@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 from fetch import ROOT, digest
+from catalog import check_payload, check_scope, report as make_sbom
 
 
 def verify_image(app, sbom):
@@ -15,6 +16,12 @@ def verify_image(app, sbom):
     for name in ['inventory.json', 'discovery.json', 'sources.json']:
         if digest(app/'legal'/name) != digest(ROOT/name):
             raise ValueError(f"Image and checkout disagree on {name}")
+    lock = json.loads((ROOT/'sources.json').read_text())
+    inventory = json.loads((ROOT/'inventory.json').read_text())
+    check_scope(lock, inventory)
+    check_payload(app)
+    if make_sbom(lock, inventory, app) != json.loads(sbom.read_text()):
+        raise ValueError('SBOM does not match installed components')
     if digest(app/'legal/sbom.json') != digest(sbom):
         raise ValueError('SBOM mismatch')
     if digest(app/'legal/licensing.json') != digest(sbom.with_name('licensing.json')):
@@ -27,15 +34,20 @@ def verify_image(app, sbom):
         if digest(app/name) != expected:
             raise ValueError(f'Firmware digest mismatch for {name}')
     sources = notices = 0
-    for name, entry in json.loads((ROOT/'sources.json').read_text()).items():
+    for name, entry in lock.items():
+        if name.endswith(('-license', '-notice')) and digest(app/'legal/notices'/name) != entry['sha256']:
+            raise ValueError(f'Unexpected notice {name}')
         if 'package' in entry:
-            if (app/'legal/notices'/entry['package']).stat().st_size == 0:
-                raise ValueError(f'Empty notice for {name}')
+            notice = app/'legal/notices'/entry['package']
+            if notice.stat().st_size == 0 or digest(notice) != report['packages'][name]['sha256']:
+                raise ValueError(f'Missing or changed native notice for {name}')
             notices += 1
         if name in ('nativeaot', 'upstream') or 'sdist' in entry or name.endswith('-src') or ('source' in entry and 'package' not in entry):
             if digest(app/'legal/sources'/name) != entry['sha256']:
                 raise ValueError(f'Unexpected embedded source {name}')
             sources += 1
+    if sources != len(list((app/'legal/sources').iterdir())):
+        raise ValueError('Unexpected source files')
     print(f'Verified {sources} source files, {notices} native notices and embedded manifests')
 
 
