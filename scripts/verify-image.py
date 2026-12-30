@@ -4,7 +4,7 @@ import argparse
 import json
 import os
 from fetch import ROOT, digest
-from catalog import check_payload, check_scope, report as make_sbom
+from catalog import check_payload, check_scope, licensing, report as make_sbom
 
 
 def verify_image(app, sbom):
@@ -13,26 +13,28 @@ def verify_image(app, sbom):
         if path.is_symlink():
             if os.path.isabs(os.readlink(path)) or not path.resolve(strict=True).is_relative_to(app):
                 raise ValueError(f'Non-relocatable link {path}')
-    for name in ['inventory.json', 'discovery.json', 'sources.json']:
+    files = ['inventory.json', 'discovery.json', 'sources.json', 'flake.lock', 'flake.nix']
+    for directory in ('scripts', 'packaging', 'tests'):
+        files.extend(p.relative_to(ROOT) for p in (ROOT/directory).rglob('*')
+                     if p.is_file() and '__pycache__' not in p.parts)
+    for name in files:
         if digest(app/'legal'/name) != digest(ROOT/name):
             raise ValueError(f"Image and checkout disagree on {name}")
     lock = json.loads((ROOT/'sources.json').read_text())
     inventory = json.loads((ROOT/'inventory.json').read_text())
     check_scope(lock, inventory)
     check_payload(app)
-    if make_sbom(lock, inventory, app) != json.loads(sbom.read_text()):
+    reviewed = licensing(lock, app)
+    if make_sbom(lock, inventory, app, reviewed) != json.loads(sbom.read_text()):
         raise ValueError('SBOM does not match installed components')
     if digest(app/'legal/sbom.json') != digest(sbom):
         raise ValueError('SBOM mismatch')
     if digest(app/'legal/licensing.json') != digest(sbom.with_name('licensing.json')):
         raise ValueError('Licensing report mismatch')
     report = json.loads((app/'legal/licensing.json').read_text())
-    for name, entry in report['jars'].items():
-        if digest(app/name) != entry['sha256']:
-            raise ValueError(f'JAR digest mismatch for {name}')
-    for name, expected in report['firmware'].items():
-        if digest(app/name) != expected:
-            raise ValueError(f'Firmware digest mismatch for {name}')
+    reviewed['sbom_sha256'] = digest(sbom)
+    if reviewed != report:
+        raise ValueError('Rebuilt license evidence does not match the packaged report')
     sources = notices = 0
     for name, entry in lock.items():
         if name.endswith(('-license', '-notice')) and digest(app/'legal/notices'/name) != entry['sha256']:

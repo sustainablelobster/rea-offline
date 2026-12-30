@@ -10,7 +10,7 @@ import tarfile
 import tempfile
 
 from fetch import ROOT, digest, verify
-from catalog import (JDK_COMMANDS, WABT_COMMANDS, check_payload, check_scope,
+from catalog import (JDK_COMMANDS, WABT_COMMANDS, check_credits, check_payload, check_scope,
                      check_sources, discover, licensing, report)
 
 IMAGE = "REA-x86_64.AppImage"
@@ -171,9 +171,15 @@ def extras(cache, app):
     for key in ('upstream', 'nativeaot'):
         copy(cache/key, app/'legal/sources'/key)
     for key, files in [('ghidra-src', ['NOTICE']), ('binwalk-src', ['LICENSE']),
-                       ('runtime-src', ['LICENSE'])]:
+                       ('runtime-src', ['LICENSE']), ('runtime-musl-src', ['COPYRIGHT']),
+                       ('runtime-zlib-src', ['LICENSE', 'zlib.h']), ('runtime-zstd-src', ['LICENSE', 'COPYING']),
+                       ('runtime-mimalloc-src', ['LICENSE']), ('runtime-libfuse-src', ['LICENSE', 'LGPL2.txt']),
+                       ('runtime-squashfuse-src', ['LICENSE'])]:
         unpack(cache/key, app/'legal/notices'/key,
                select=lambda n: n.partition('/')[2] in files)
+        for filename in files:
+            if not (app/'legal/notices'/key/filename).stat().st_size:
+                raise ValueError(f'Missing notice {key}/{filename}')
 
 
 def jdk_member(path):
@@ -252,10 +258,15 @@ def assemble(cache, lock, app, work):
     check_payload(app)
     if inventory['tools']['rea']['version'] != json.loads((app/'rea/package.json').read_text())['version']:
         raise ValueError('Unexpected REA version')
-    if discover(cache / 'upstream') != json.loads((ROOT / 'discovery.json').read_text()):
+    discovery = discover(cache / 'upstream')
+    check_credits(inventory, discovery)
+    if discovery != json.loads((ROOT / 'discovery.json').read_text()):
         raise ValueError('Review updated upstream dependencies and refresh discovery.json')
-    (app/'legal/licensing.json').write_text(json.dumps(licensing(lock, app), sort_keys=True, indent=2)+'\n')
-    (app / 'legal/sbom.json').write_text(json.dumps(report(lock, inventory, app), sort_keys=True, indent=2) + '\n')
+    evidence = licensing(lock, app)
+    sbom = app/'legal/sbom.json'
+    sbom.write_text(json.dumps(report(lock, inventory, app, evidence), sort_keys=True, indent=2)+'\n')
+    evidence['sbom_sha256'] = digest(sbom)
+    (app/'legal/licensing.json').write_text(json.dumps(evidence, sort_keys=True, indent=2)+'\n')
     for name in ['sources.json', 'inventory.json', 'discovery.json', 'flake.nix', 'flake.lock']:
         copy(ROOT / name, app / 'legal' / name)
     for name in ('scripts', 'packaging', 'tests'):

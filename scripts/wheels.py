@@ -54,6 +54,9 @@ def refresh():
                 if key in pins and pins[key] != item:
                     raise ValueError(f'Conflicting pin {key}')
                 pins[key] = item
+    lief, = [row for row in pins.values() if row.get('wheel') == 'lief']
+    if any(pins[key]['version'] != lief['version'] for key in ['lief-license', 'lief-src']):
+        raise ValueError('Refresh the full LIEF source and license pins with the wheel')
     path.write_text(json.dumps(pins, indent=2, sort_keys=True)+'\n')
 
 

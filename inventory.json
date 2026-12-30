@@ -102,14 +102,59 @@
     "Standalone JADX": "The bundled headless MCP server includes its own JADX libraries.",
     "npm, npx and Corepack": "Offline setup registers this launcher directly. Host package managers are optional.",
     "xprop and dconf": "Optional desktop integration uses host settings and utilities.",
-    "dtc and mke2fs": "Optional device-tree compilation and filesystem creation use host utilities."
+    "dtc and mke2fs": "Optional device-tree compilation and filesystem creation use host utilities.",
+    "ida-pro-mcp": "The 1.4.0 bridge is MIT and declares Python >=3.11 and mcp >=1.16. It runs alongside separately licensed IDA. Compatibility with that host has not been verified.",
+    "pwntools": "REA selects the caller’s unchanged 4.15.0 environment. The release includes MIT, GPL and BSD material. Its dependency graph is separate from Unblob.",
+    "Unicorn": "REA’s ELF profile selects 2.1.2. The PyPI metadata says BSD while upstream includes GPL-2.0 terms. The host supplies the full environment.",
+    "pwndbg": "The 2026.09.15 adapter uses a caller-supplied checkout and virtual environment. Its frozen graph selects pwntools 4.14.1 and Unicorn 2.1.4, incompatible with the ELF profile."
   },
   "pending": {
-    "Binwalk": "3.1.0 included for REA region inspection. Review the Rust dependency graph and corresponding notices.",
-    "Unblob": "All 15 external commands are present. Review bundled wheel native dependencies and third-party notices.",
-    "Frida": "Review the optional native component and unresolved upstream notices.",
-    "ida-pro-mcp": "Upstream credits an MIT bridge separately from licensed IDA Pro. Verify the selected release, its dependencies and compatibility with the external host.",
-    "Component review": "Resolve the documented original notice gaps and verify the source and notice sets of bundled runtimes, language packages and nested archives.",
-    "pwntools, Unicorn and pwndbg": "Optional ELF and debugger extensions remain unbundled. pyelftools 0.33 is included separately."
+    "Frida": "Optional 17.31.1 Node binding excluded pending original binding and native component notices. The upstream licensing supplements remain included.",
+    "Binwalk": "Review source and attribution for 102 locked Rust dependencies, especially crc32c and pathfinder_geometry, and verify embedded native components.",
+    "Unblob": "Verify statically linked code and nested third-party source coverage in the native wheels, including LIEF.",
+    "AppImage runtime": "Review Alpine patch revisions and any remaining static dependencies and relinking requirements against release build provenance.",
+    "REA notices": "Original notices remain incomplete for clean-git-ref, minimisted and the LZMA package family. Verify attribution separately from the preserved templates.",
+    "Component review": "Review parent license evidence, JAR contents, the JDK, .NET, native packages, runtime distributions and nested components before distribution."
+  },
+  "upstream_credits": {
+    "bundled": [
+      "Android Debug Bridge (adb)",
+      "Apktool",
+      "Binwalk",
+      "GNU GDB",
+      "Ghidra",
+      "ILSpy / ICSharpCode.Decompiler",
+      "JADX",
+      "Kuna",
+      "Unblob",
+      "WABT",
+      "Wakaru",
+      "ghidra-nativeaot",
+      "jadx-headless-mcp",
+      "mitmproxy",
+      "pyelftools"
+    ],
+    "part_of_rea": [
+      "Dinosaur website example",
+      "EVM analysis",
+      "NativeAOT parser",
+      "UF2 family names",
+      "WPF BAML known types",
+      "npm dependencies",
+      "pefile ordinal tables"
+    ],
+    "host": [
+      "Hopper Disassembler",
+      "IDA Pro and Hex-Rays decompilers",
+      "JEB",
+      "LLDB / LLVM",
+      "Unicorn",
+      "ida-pro-mcp",
+      "pwndbg",
+      "pwntools"
+    ],
+    "other_platform": [
+      "Windows native addon"
+    ]
   }
 }

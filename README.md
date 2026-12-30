@@ -71,7 +71,7 @@ hardware, a display, a running external service or OS permissions still does.
 
 ## Current coverage
 
-The image includes the engines REA runs locally and their runtime dependencies.
+The image includes the headless engines listed below and their runtime dependencies.
 Host applications, desktop services and container infrastructure stay on the host.
 The offline target can register the skill and MCP server without a package manager.
 
@@ -106,6 +106,12 @@ preserves caller-supplied paths and leaves installation to the operator.
 - Optional desktop and firmware operations can use host xprop, dconf, dtc and
   mke2fs. Their overrides are `REA_XPROP_COMMAND`, `REA_DCONF_COMMAND`,
   `REA_DTC_PATH` and `REA_FIRMWARE_MKE2FS_COMMAND`.
+
+The IDA bridge and optional Python profiles remain host integrations.
+The ELF and pwndbg profiles require different versions of the same packages.
+The optional Frida binding is excluded pending attribution review.
+See the [integration review](REVIEW.md#optional-integration-review-for-rea-720)
+for dependency versions, evidence and compatibility limits.
 
 Standalone JADX, npm, npx and Corepack are unnecessary for the bundled
 providers and setup. See [the inventory](inventory.json) for remaining gaps.
@@ -168,14 +174,23 @@ unrecognized upstream registration code and changed discovery metadata.
   and the component inventory in `legal/sbom.json`. The Nix firmware
   components carry sources in `firmware/sources`. The accompanying
   `legal/licensing.json` links native packages and wheels to sources,
-  enumerates JAR notices and flags missing wheel notices. Bundled distributions also
-  retain their own notices. The SBOM covers primary inputs, native packages
-  and detected npm and Python packages. Nested archives require additional review.
+  records native wheel dependencies, maps JARs to license evidence and
+  indexes the Binwalk Cargo graph. The CycloneDX SBOM includes runtime
+  crates and six linked AppImage libraries. Nested archives and static
+  dependencies still require review. See [release review](REVIEW.md).
+- When updating Binwalk, build the new firmware bundle first. Run
+  `python3 scripts/crates.py result/bin/binwalk tmp/cache/binwalk-src` with
+  `result` pointing at the new `nix build .#firmware` output and the matching
+  locked upstream source archive in the cache. Inspect the generated diff
+  and repeat the fetch and offline build. The build rejects an unmatched
+  dependency graph or a changed runtime build ID.
 - `make inventory` reports unresolved coverage and the current lock digest.
   Resolve each pending entry through packaging or a documented exclusion.
   After reviewing the actual distribution, record `review_digest` in
   `inventory.json` as `reviewed_lock`. Any lock change invalidates that review.
-  `make audit` must pass for publication.
+  `make audit` checks the reports for the local build under `dist/` and
+  must pass for publication. Use `python3 scripts/catalog.py --reports dist`
+  to inspect blockers without requesting release eligibility.
 
 Run `scripts/refresh-native.sh` to refresh native pins. It uses a temporary
 container, verifies the Wireshark repository key and reads the signed package
@@ -199,8 +214,15 @@ tag and checks provider feeds, including the Python dependency graph. It propose
 Node, Apktool, YARA-X and mitmdump upgrades by pull request. Other provider versions are
 reported separately for compatibility review. The Monday run also refreshes
 the Linux package lock. The repository must allow Actions to create pull requests.
-The workflow dispatches
-candidate checks explicitly for bot-created branches. [Renovate](renovate.json)
+After the [scheduled workflow](.github/workflows/update.yml) lands on
+`main`, it opens draft PRs using the job token. The job needs Contents,
+Pull requests, Actions and Issues write permissions for proposals, explicit
+candidate dispatch and failure reporting. It uses the base commit and
+proposed tree to recognize an interrupted run. A retry can finish creating
+the draft or trigger missing checks without overwriting an edited branch.
+Closed proposals are skipped. See [GitHub’s event rules](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+
+[Renovate](renovate.json)
 can maintain action and Nix pins when enabled on the repository. No branch
 merges automatically.
 
@@ -223,18 +245,22 @@ does not depend on the reviewer's identity type. Older releases are retained.
 
 ## Transport measurements
 
-The headless REA 7.2.0 development build uses Zstandard level 9. Compared
-with the previous build at `ebd85b1`, the image shrank by 1,276,153,856 bytes
-(42.6%). It fits in one release asset with 411 MiB to spare under the
-2 GiB threshold.
+The REA 7.2.0 development image uses Zstandard level 9. Additional sources
+and license evidence added 48,041,984 bytes (2.8%) since `03de639`. It fits
+in one release asset with 365 MiB to spare under the 2 GiB threshold.
+A forced multipart test split the same image at 1 GiB and restored it
+byte for byte.
 
-| Measurement | Previous build | Headless build |
-|---|---:|---:|
-| AppImage bytes | 2,992,499,192 | 1,716,345,336 |
-| Pinned inputs | 995 | 585 |
-| Native binary packages | 202 | 141 |
-| Python wheels | 145 | 42 |
-| SBOM components | 864 | 506 |
+| Measurement | Earlier build `ebd85b1` | Headless build `03de639` | Current build |
+|---|---:|---:|---:|
+| AppImage bytes | 2,992,499,192 | 1,716,345,336 | 1,764,387,320 |
+| Pinned inputs | 995 | 585 | 714 |
+| Native binary packages | 202 | 141 | 141 |
+| Python wheels | 145 | 42 | 42 |
+| SBOM components | 864 | 506 | 599 |
+
+The increase in component count comes from identifying 87 Rust dependencies
+and six linked libraries in the existing binaries.
 
 ### Historical compression comparison
 

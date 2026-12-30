@@ -29,5 +29,5 @@ update:
 benchmark:
 	python3 scripts/benchmark.py --matrix
 
-release: audit test build smoke
+release: test build smoke audit
 	@echo 'Candidate tested locally. Publication requires a reviewed GitHub Actions run.'

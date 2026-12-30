@@ -6,12 +6,14 @@ from pathlib import Path
 import re
 import tarfile
 
+import evidence
 from fetch import ROOT, digest
 
 HOST_SETTINGS = {
     'REA_AGENT_ENV_COMMAND', 'REA_BUILD_COMPUTER_REA_ARCHIVE', 'REA_DOCKER_COMMAND',
     'REA_BROWSER_EXECUTABLE', 'REA_ELECTRON_EXECUTABLE', 'REA_DCONF_COMMAND',
     'REA_XPROP_COMMAND', 'REA_DTC_PATH', 'REA_FIRMWARE_MKE2FS_COMMAND',
+    'REA_PWNDBG_GDB', 'REA_PWNDBG_VENV_PATH', 'REA_PWNTOOLS_PYTHON',
     'REA_CUTTER_BRIDGE_DIR', 'REA_DARWIN_SWIFTC_PATH', 'REA_ESP_IDF_PATH', 'REA_IDA_MCP_CONFIG',
 }
 EXCLUDED_COMMANDS = {
@@ -104,7 +106,14 @@ def check_payload(app):
         jar.getinfo('jadx/api/JadxDecompiler.class')
 
 
-def report(lock, inventory, app):
+def check_credits(inventory, discovery):
+    labels = [item for group in inventory['upstream_credits'].values() for item in group]
+    diff = set(labels) ^ set(discovery['credits'])
+    if diff or len(set(labels)) != len(labels):
+        raise ValueError(f'Review unclassified, obsolete or repeated upstream credits: {sorted(diff)}')
+
+
+def report(lock, inventory, app, evidence_report):
     components = []
     for name, meta in inventory['tools'].items():
         components.append(dict(type='application', name=name, version=meta['version'],
@@ -113,7 +122,7 @@ def report(lock, inventory, app):
     for name, entry in lock.items():
         if 'wheel' in entry:
             components.append(dict(type='library', name=entry['wheel'], version=entry['version'],
-                licenses=[{'license': {'name': entry['license']}}],
+                licenses=[{'license': {'name': evidence_report['packages'][name]['declared']}}],
                 hashes=[{'alg': 'SHA-256', 'content': entry['sha256']}]))
         if 'package' in entry:
             components.append(dict(type='library', name=entry['package'], version=entry['version'],
@@ -126,6 +135,17 @@ def report(lock, inventory, app):
         pkg = json.loads(path.read_text())
         if 'version' in pkg and 'name' in pkg:
             components.append(dict(type='library', name=pkg['name'], version=pkg['version']))
+    for name, pkg in evidence_report['binwalk']['packages'].items():
+        if pkg['kind'] == 'runtime':
+            components.append(dict(type='library', name=pkg['name'], version=pkg['version'],
+                purl=f"pkg:cargo/{pkg['name']}@{pkg['version']}",
+                licenses=[{'license': {'name': pkg['declared']}}],
+                hashes=[{'alg':'SHA-256','content':lock[name]['sha256']}]))
+    for row in lock.values():
+        if 'library' in row:
+            components.append(dict(type='library', name=row['library'], version=row['version'],
+                licenses=[{'license': {'name': row['license']}}],
+                properties=[{'name':'rea:linked-by', 'value':'AppImage runtime'}]))
     for entry in json.loads((app/'firmware/manifest.json').read_text()):
         components.append(dict(type='library', name=entry['pname'], version=entry['version'],
             licenses=[{'license': {'name': value}} for value in entry['license']]))
@@ -134,6 +154,9 @@ def report(lock, inventory, app):
         file = app/'ghidra'/path
         if file.is_file():
             entry['hashes'] = [{'alg':'SHA-256','content':digest(file)}]
+            label = evidence_report['jars']['ghidra/'+path].get('module_license')
+            if label and not entry.get('licenses'):
+                entry['licenses'] = [{'license': {'name': label}}]
             components.append(entry)
     return dict(bomFormat="CycloneDX", specVersion="1.5", version=1, components=components)
 
@@ -142,7 +165,7 @@ def review_digest():
     # Cover both dependency locks and all code that determines the payload.
     h = hashlib.sha256()
     paths = [ROOT/name for name in ('sources.json', 'discovery.json', 'flake.nix', 'flake.lock')]
-    for folder in ('scripts', 'packaging'):
+    for folder in ('scripts', 'packaging', 'tests'):
         paths.extend(p for p in (ROOT/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts)
     for path in sorted(paths):
         h.update(f'{path.relative_to(ROOT)} {digest(path)}\n'.encode())
@@ -158,6 +181,11 @@ def jadx_version(lock):
 
 def check_sources(lock, cache):
     """Check every signed Debian source descriptor's list against pinned bytes."""
+    evidence.check_runtime(lock, cache)
+    with tarfile.open(cache/'lief-src') as archive:
+        license_file, = [m for m in archive if m.name.partition('/')[2] == 'LICENSE']
+        if archive.extractfile(license_file).read() != (cache/'lief-license').read_bytes():
+            raise ValueError('LIEF license and source disagree')
     with tarfile.open(cache/'jadx-mcp-src') as archive:
         script, = (p for p in archive if p.name.partition('/')[2] == 'build.gradle.kts')
         if f'val jadxVersion = "{jadx_version(lock)}"' not in archive.extractfile(script).read().decode():
@@ -197,7 +225,14 @@ def licensing(lock, app):
             files = [str(p.relative_to(app)) for p in sorted(folder.rglob('*')) if p.is_file()
                      and re.search('license|copying|notice', str(p.relative_to(folder)), re.I)]
             declared = meta.get('License-Expression') or meta.get('License') or row['license']
-            records[name] = dict(sources=[wheels[row['wheel'],row['version']]], notices=files,
+            sources_for_wheel = [wheels[row['wheel'], row['version']]]
+            if row['wheel'] == 'lief':
+                if any(lock[k]['version'] != row['version'] for k in ('lief-src', 'lief-license')):
+                    raise ValueError('Refresh full LIEF sources and license with the wheel')
+                files.append('legal/notices/lief-license')
+                declared = 'Apache-2.0'
+                sources_for_wheel.append('lief-src')
+            records[name] = dict(sources=sources_for_wheel, notices=files,
                                  declared=str(declared).splitlines()[0][:160])
     archives = {}
     for jar in sorted(app.rglob('*.jar')):
@@ -208,7 +243,15 @@ def licensing(lock, app):
         archives[str(jar.relative_to(app))] = dict(sha256=digest(jar), notices=sorted(notices))
     firmware = {str(path.relative_to(app)): digest(path) for path in sorted((app/'firmware').rglob('*'))
                 if path.is_file()}
+    unmapped = evidence.jar_evidence(app, archives)
     return dict(packages=records, jars=archives, firmware=firmware, review_digest=review_digest(),
+                binwalk=evidence.binwalk(lock, app), unmapped_jars=unmapped, rea=evidence.rea(app),
+                wheel_binaries=evidence.wheel_binaries(app, lock),
+                runtime_sources=[k for k in sorted(lock) if k.startswith('runtime-') and k.endswith('-src')],
+                notice_files={str(p.relative_to(app)): digest(p) for root in
+                              ('legal/notices', 'jdk/legal', 'ghidra/licenses', 'ghidra/GPL/licenses',
+                               'rea/licenses', 'native/share/common-licenses')
+                              for p in sorted((app/root).rglob('*')) if p.is_file()},
                 missing_wheel_notices=[k for k,v in records.items() if v.get('notices') == []])
 
 
@@ -216,6 +259,7 @@ def audit(lock, inventory):
     failures = list(inventory['pending'])
     try:
         check_scope(lock, inventory)
+        check_credits(inventory, json.loads((ROOT/'discovery.json').read_text()))
     except ValueError as error:
         failures.append(str(error))
     source_names = {entry.get('source') for entry in lock.values() if entry.get('url','').endswith('.dsc')}
@@ -235,17 +279,53 @@ def audit(lock, inventory):
     return failures
 
 
+def report_errors(lock, folder):
+    """Check release evidence even if a reviewer cleared the inventory flags."""
+    try:
+        data = json.loads((folder/'licensing.json').read_text())
+        sbom = json.loads((folder/'sbom.json').read_text())
+        if data['review_digest'] != review_digest():
+            return ['Licensing report is for different inputs']
+        if sbom['bomFormat'] != 'CycloneDX' or data['sbom_sha256'] != digest(folder/'sbom.json'):
+            return ['SBOM differs from the reviewed evidence']
+        packages = {k for k, v in lock.items() if 'wheel' in v or 'package' in v}
+        crates = {k for k, v in lock.items() if 'crate' in v}
+        runtime = sorted(k for k in lock if k.startswith('runtime-') and k.endswith('-src'))
+        if (not packages or packages != data['packages'].keys()
+                or not crates or crates != data['binwalk']['packages'].keys()
+                or not runtime or runtime != data['runtime_sources']
+                or not all(data[k] for k in ('wheel_binaries', 'jars', 'notice_files'))
+                or not data['rea']['packages'] or not data['rea']['attributions']
+                or not sbom['components']):
+            return ['Incomplete component evidence']
+        failures = []
+        for name, missing in [('JARs', data['unmapped_jars']), ('wheels', data['missing_wheel_notices']),
+                              ('Rust crates', data['binwalk']['missing_notices'])]:
+            if not isinstance(missing, list):
+                raise ValueError(f'Invalid missing notice list for {name}')
+            if missing:
+                failures.append(f"Review missing notices for {name} ({', '.join(missing)})")
+        return failures
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        return [f'Cannot validate candidate reports ({error})']
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--release', action='store_true')
+    parser.add_argument('--reports', type=Path, help='Check candidate evidence (defaults to dist for --release)')
     parser.add_argument('--scan', type=Path)
     args = parser.parse_args()
+    if args.scan and (args.release or args.reports):
+        parser.error('--scan cannot be combined with release checks')
     if args.scan:
         print(json.dumps(discover(args.scan), indent=2, sort_keys=True))
     else:
         lock = json.loads((ROOT/'sources.json').read_text())
         inv = json.loads((ROOT/'inventory.json').read_text())
         failures = audit(lock, inv)
+        if args.release or args.reports:
+            failures.extend(report_errors(lock, args.reports or ROOT/'dist'))
         print(json.dumps({'review_digest': review_digest(), 'inputs': len(lock), 'sha256': digest(ROOT/'sources.json'),
                           'release_blockers': failures, 'inventory': inv}, indent=2))
         if args.release and failures:

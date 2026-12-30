@@ -34,6 +34,42 @@ class PackageTests(unittest.TestCase):
         self.inventory['reviewed_lock'] = 'stale'
         self.assertTrue(catalog.audit(self.lock, self.inventory))
 
+    def test_classify_every_upstream_credit_once(self):
+        discovery = json.loads((fetch.ROOT/'discovery.json').read_text())
+        catalog.check_credits(self.inventory, discovery)
+        for label in ('New provider', discovery['credits'][0]):
+            self.inventory['upstream_credits']['test'] = [label]
+            with self.assertRaises(ValueError):
+                catalog.check_credits(self.inventory, discovery)
+
+    def test_release_reviews_require_current_reports(self):
+        lock = {'library.whl': {'wheel': 'library'}, 'crate-test-src': {'crate': 'test'},
+                'runtime-src': {}}
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            self.assertTrue(catalog.report_errors(lock, root))
+            sbom = root/'sbom.json'
+            sbom.write_text('{"bomFormat":"CycloneDX","components":[{"name":"test"}]}')
+            report = dict(review_digest=catalog.review_digest(), sbom_sha256=fetch.digest(sbom),
+                          packages={'library.whl': {}}, jars={'file.jar': {}}, unmapped_jars=[],
+                          runtime_sources=['runtime-src'], wheel_binaries={'test.so': {}},
+                          notice_files={'LICENSE': 'digest'}, missing_wheel_notices=[],
+                          rea={'packages': {'test': 'test'}, 'attributions': {'file': 'digest'}},
+                          binwalk={'packages': {'crate-test-src': {}}, 'missing_notices': []})
+
+            def validate(**changes):
+                (root/'licensing.json').write_text(json.dumps(report | changes))
+                return catalog.report_errors(lock, root)
+
+            self.assertEqual(validate(), [])
+            self.assertTrue(validate(review_digest='stale'))
+            self.assertTrue(validate(packages={}))
+            self.assertTrue(validate(unmapped_jars=['file.jar']))
+            self.assertTrue(validate(missing_wheel_notices=['library.whl']))
+            self.assertTrue(validate(binwalk=report['binwalk'] | {'missing_notices': ['test']}))
+            sbom.write_text('{"bomFormat":"CycloneDX","components":[{"name":"changed"}]}')
+            self.assertTrue(validate())
+
     def test_native_source_coverage(self):
         lock = {k: v for k, v in self.lock.items() if 'files' in v or v.get('source') != 'binutils'}
         self.assertTrue(any('missing source' in msg for msg in catalog.audit(lock, self.inventory)))
@@ -54,7 +90,8 @@ class PackageTests(unittest.TestCase):
         discovery = json.loads((fetch.ROOT/'discovery.json').read_text())
         host = set(discovery['host_settings'])
         self.assertTrue({'REA_DOCKER_COMMAND', 'REA_BROWSER_EXECUTABLE', 'REA_CUTTER_BRIDGE_DIR',
-                         'REA_AGENT_ENV_COMMAND', 'REA_BUILD_COMPUTER_REA_ARCHIVE'} <= host)
+                         'REA_AGENT_ENV_COMMAND', 'REA_BUILD_COMPUTER_REA_ARCHIVE', 'REA_PWNDBG_GDB',
+                         'REA_PWNDBG_VENV_PATH', 'REA_PWNTOOLS_PYTHON', 'REA_IDA_MCP_CONFIG'} <= host)
         self.assertTrue({'REA_JADX_MCP_JAR', 'REA_WABT_BIN_DIRECTORY'} <= set(discovery['bundled_settings']))
         with tempfile.TemporaryDirectory() as folder:
             app = Path(folder)

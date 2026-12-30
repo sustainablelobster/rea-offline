@@ -16,6 +16,20 @@ not establish the terms for every file in a distribution.
 | Wheels | `native/wheels/*.dist-info/` | Inspect licenses and vendored native libraries. Some package metadata has no license expression. |
 | External integrations | [Supported targets](https://github.com/morluto/rea/blob/rea-agents-7.2.0/docs/reference/supported-targets.md) and [desktop prerequisites](https://github.com/morluto/rea/blob/rea-agents-7.2.0/docs/desktop-build-computer.md) | Compare the current source and documentation, including recommendations that have no environment variable or dedicated provider. |
 
+## Optional integration review for REA 7.2.0
+
+These decisions cover the Linux x86-64 image. Source metadata and license
+files were inspected without installing the optional providers. The host
+integration tests check configuration preservation only.
+
+| Integration | Evidence and decision |
+|---|---|
+| Frida 17.31.1 | The [Node package](https://registry.npmjs.org/frida/17.31.1) declares Node >=16, bindings, minimatch and prebuild-install. The bundled Node version satisfies the engine floor. The [tagged binding](https://github.com/frida/frida-node/tree/17.31.1) lacks a standalone original notice. Keep the upstream wxWindows and LGPL supplements. Exclude the binding while native binary provenance, attribution and dependency terms remain open. |
+| ida-pro-mcp 1.4.0 | The [MIT bridge](https://github.com/mrexodia/ida-pro-mcp/blob/1.4.0/LICENSE) depends on [Python >=3.11 and mcp >=1.16.0](https://github.com/mrexodia/ida-pro-mcp/blob/1.4.0/pyproject.toml). This exceeds the bundled Python 3.10 baseline. Keep it with the separately licensed IDA host. No IDA installation was tested. |
+| pwntools 4.15.0 | [REA’s ELF profile](https://github.com/morluto/rea/blob/rea-agents-7.2.0/third_party/pwntools/README.md) requires unchanged caller packages, including pyelftools 0.33 and Unicorn 2.1.2. [PyPI](https://pypi.org/pypi/pwntools/4.15.0/json) lists 24 requirement entries including conditional dependencies. The [license file](https://github.com/Gallopsled/pwntools/blob/3ad86ec5adab1abf9781ca7552a6f5d7cff7a33c/LICENSE-pwntools.txt) identifies GPL and BSD exceptions to MIT. Keep this profile external. |
+| Unicorn 2.1.2 | [PyPI metadata](https://pypi.org/pypi/unicorn/2.1.2/json) identifies BSD and lists test extras. The [project COPYING file](https://github.com/unicorn-engine/unicorn/blob/2.1.2/COPYING) contains GPL v2. Component-level review would be needed to establish terms for the native code and bindings. Keep them in the caller’s environment. |
+| pwndbg 2026.09.15 | [REA’s adapter](https://github.com/morluto/rea/blob/rea-agents-7.2.0/third_party/pwndbg/README.md) expects a host checkout and virtual environment. The [MIT project](https://github.com/pwndbg/pwndbg/blob/55596aa676a2756efb8d67034f31675170eabe48/LICENSE.md) has [156 lock entries](https://github.com/pwndbg/pwndbg/blob/55596aa676a2756efb8d67034f31675170eabe48/uv.lock) including development packages. Its frozen pwntools 4.14.1 and Unicorn 2.1.4 differ from the ELF profile. The two profiles need separate environments. |
+
 ## Before approving a candidate
 
 1. Inspect the upstream and source-lock diff. Review changed download hosts,
@@ -26,8 +40,9 @@ not establish the terms for every file in a distribution.
    public noncommercial distribution.
 3. Record the approved `review_digest` from `make inventory` only after that
    review. It covers the source and flake locks, inventory excluding the
-   approval itself, discovery evidence, packaging and scripts. Confirm
-   `make audit` succeeds. A new lock requires a new review.
+   approval itself, discovery evidence, packaging, scripts and tests.
+   Rebuild the reviewed candidate and run `make audit` against its
+   `dist/licensing.json` and `dist/sbom.json`. A new lock requires a new review.
 4. Inspect the main Candidate run's offline tests and build resource usage.
    Check the exact download size against the [GitHub release asset limit](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases).
    Check that the candidate contains one runnable image, checksum, provenance,
@@ -48,30 +63,66 @@ not establish the terms for every file in a distribution.
   licenses under `firmware/manifest.json`. Its separate loader keeps the
   new libc ABI local to the four firmware commands. Binwalk 3.1.0 counts
   outstanding scan results using the patch in `legal/packaging/binwalk-workers.patch`.
-  Check that patch against `legal/sources/binwalk-src` and review the Nix
-  patches, Cargo dependencies, relinking materials and upstream attribution.
+  The build compares the executable’s Cargo dependency graph with
+  `legal/sources/binwalk-src` and the locked SHA-256 of every crate. Of 102
+  dependencies, 87 are runtime entries in the SBOM and 15 are build inputs.
+  All 102 source archives are present. The report records license declarations,
+  archive notices and source headers for crates missing a notice file.
+- Comparing this local build with `03de639` found a single change
+  outside `legal/` in `firmware/bin/binwalk`. The dependency graphs match,
+  but the binaries contain different temporary Nix build paths and LLVM
+  symbol suffixes. Byte-for-byte reproducibility across builders remains
+  unverified. Retain and verify the approved artifact for publication.
+- 99 crates have a matching notice filename. The exact
+  [pathfinder_simd source revision](https://github.com/servo/pathfinder/tree/6ef6ccb519d7771dbea02e7ef50cc0ee34b3020b)
+  supplies separate MIT and Apache texts for 0.5.4.
+  `pathfinder_geometry` 0.5.1 identifies the Pathfinder developers and both
+  licenses in source headers. `crc32c` 0.6.8 includes a zlib attribution in
+  `src/combine.rs`. Compare that file with the retained `zlib.h`. Neither
+  crate includes a standalone notice. Both remain flagged for review.
 - The [runtime dependency script](https://github.com/AppImage/type2-runtime/blob/dd6cebedcbddde9c82f89b011e8e1d40b6e43868/scripts/common/install-dependencies.sh)
-  pins FUSE 3.15.0 and Squashfuse 0.5.2. Their matching archives and the
-  runtime patch set are included. The exact static Alpine library versions
-  and their obligations still need verification.
-- The image includes the source snapshots cited by REA for clean-git-ref,
-  minimisted and the LZMA binding. These snapshots do not supply the original
-  notices missing from the published releases. Preserve the existing upstream
-  supplements. The optional Frida binding has its own unresolved notices.
+  pins libfuse 3.15.0 and Squashfuse 0.5.2. The
+  [20251108 release](https://github.com/AppImage/type2-runtime/releases/tag/20251108)
+  runtime and its separately pinned debug symbols share GNU build ID
+  `a87aaf5da1bf2ef30becedd1aa58e217818fb503`. Build paths and version
+  functions identify musl 1.2.5, zlib 1.3.1, Zstandard 1.5.6 and mimalloc
+  2.1.7. The matching Alpine recipes, archives, patches and auxiliary files
+  are pinned in `sources.json`. Each recipe member is checked against its
+  SHA-512. Debug symbols are used only during the build. Exact Alpine package
+  revisions, static linkage coverage and relinking obligations remain open.
+- All 31 upstream credit labels are classified once in `inventory.json`.
+  The build checks 19 referenced REA notice hashes and matches 135 installed
+  npm package manifests to runtime notice entries. REA’s
+  [attribution notes](https://github.com/morluto/rea/blob/rea-agents-7.2.0/licenses/README.md)
+  identify missing originals for clean-git-ref, minimisted and the LZMA
+  family. The included snapshots and templates preserve the available
+  evidence. The original attribution remains unresolved.
 - Ghidra's upstream BOM lists 209 locations. The merged SBOM hashes the 164
   shipped files. The excluded Ghidra server and Gradle wrapper account for
   44 entries. Upstream lists DMG.jar twice, and only the copy at
   `GPL/DMG/data/lib/DMG.jar` exists. The retained modules include embedded
   third-party source packages alongside the full Ghidra source archive.
-- The licensing report indexes 168 JARs. Review the 139 without an internal
-  notice filename against the parent distribution's notices. For the headless
-  JADX MCP server, verify the nested dependencies including JADX 1.5.6.
-  The build checks that the corresponding license pin matches the server's
-  build script. The standalone JADX release is outside the package.
-- All 42 wheels have version-matched Python source distributions. LIEF lacks
-  a separate notice matching the scanner's naming rules. Check its licensing
-  and the vendored native libraries in all wheels. Python source archives
-  may omit some of those dependencies.
+- All 168 shipped JARs are indexed. The 139 without an internal notice
+  filename have parent evidence. The verifier matches Ghidra file identifiers
+  against the upstream BOM and records SHA-256 hashes of shipped files,
+  module manifests, parent license texts and 254 JDK legal files. Parent
+  evidence alone cannot establish the terms for nested libraries. Review
+  those separately, including JADX 1.5.6 in the headless MCP server.
+- Each of the 42 wheels has a matching Python source distribution and
+  notice evidence. The LIEF 1.0.0 PyPI source archive contains packaging
+  metadata. The lock now includes a [full source snapshot and Apache license](https://github.com/lief-project/LIEF/tree/d05b3499b6934137e917c009a4df0a9dc8cb11c5).
+  The build compares the license text byte for byte with the snapshot.
+  The report maps 14 shared objects to their wheel RECORD files and lists
+  dynamic dependencies from ELF headers. Review lz4, markdown-it-py and
+  mdurl against their packaged LICENSE files because their metadata lacks
+  a useful license label.
+- The cryptography, lzallright, pydantic-core, pyperscan, unblob and
+  zstandard source distributions contain Cargo locks. These list possible
+  build inputs, including platform-specific dependencies. The pyperscan
+  source also refers to Vectorscan and Hyperscan submodules. Verify which
+  native libraries each wheel actually contains and match those versions
+  to source, patches and license texts. ELF dependencies alone cannot
+  identify statically linked code.
 - Host integrations retain their REA bridge code. Review any upstream changes
   to executable discovery and installer behavior before approving a refresh.
   The image excludes browsers, Docker, AgentEnv, the Cutter application and
