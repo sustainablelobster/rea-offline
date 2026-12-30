@@ -3,11 +3,14 @@ set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)
 export LD_LIBRARY_PATH="$root/native/lib" PYTHONHOME="$root/native"
 export MAGIC="$root/native/share/misc/magic.mgc"
+export PATH="$root/bin:$PATH"
 unset PYTHONPATH
 exec "$root/native/bin/python3.10" -s -B -c '
 import os, sys
 sys.path[0] = os.path.join(sys.prefix, "wheels")
-from unblob.cli import main
-sys.argv[0] = "unblob"
+from importlib.metadata import entry_points
+sys.argv.pop(0)
+entry, = entry_points(group="console_scripts", name=sys.argv[0])
+main = entry.load()
 sys.exit(main())
-' "$@"
+' "${0##*/}" "$@"

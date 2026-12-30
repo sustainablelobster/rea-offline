@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)
+prefix=$root/cutter/usr
+export LD_LIBRARY_PATH="$prefix/lib:$root/native/lib" QT_PLUGIN_PATH="$prefix/plugins"
+export PYTHONHOME="$prefix" PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+unset PYTHONPATH
+export XDG_DATA_DIRS="$prefix/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+exec "$prefix/bin/cutter" "$@"

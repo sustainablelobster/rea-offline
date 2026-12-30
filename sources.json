@@ -9,6 +9,961 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-system-core/adb_10.0.0+r36-9_amd64.deb",
     "version": "1:10.0.0+r36-9"
   },
+  "agent-a2a_sdk-0.3.26-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "a2a_sdk-0.3.26-py3-none-any.whl",
+    "license": "Apache-2.0",
+    "sha256": "754e0573f6d33b225c1d8d51f640efa69cbbed7bdfb06ce9c3540ea9f58d4a91",
+    "url": "https://files.pythonhosted.org/packages/dd/d5/51f4ee1bf3b736add42a542d3c8a3fd3fa85f3d36c17972127defc46c26f/a2a_sdk-0.3.26-py3-none-any.whl",
+    "version": "0.3.26",
+    "wheel": "a2a-sdk"
+  },
+  "agent-agentenv_framework-0.9.1485-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "agentenv_framework-0.9.1485-py3-none-any.whl",
+    "license": "Apache-2.0",
+    "sha256": "14768f69fa9c48c3e4aec2224161747d3643e77a711848e9079dfd62aa5fcca9",
+    "url": "https://files.pythonhosted.org/packages/bf/fb/d683a32fc638d785332421ad175acb7e29feebcf9697021669f197d63bc5/agentenv_framework-0.9.1485-py3-none-any.whl",
+    "version": "0.9.1485",
+    "wheel": "agentenv-framework"
+  },
+  "agent-agentenv_framework_protocol-0.1.500-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "agentenv_framework_protocol-0.1.500-py3-none-any.whl",
+    "license": "Apache-2.0",
+    "sha256": "a9b87f402dc9d6da096b76d1ece3f48bf17e85873d49489723728d9c719c2cd4",
+    "url": "https://files.pythonhosted.org/packages/79/f6/2fb52cafb1e26b2eed463e1f2c6443bbdc641c4f8e19aa013d84b212ee21/agentenv_framework_protocol-0.1.500-py3-none-any.whl",
+    "version": "0.1.500",
+    "wheel": "agentenv-framework-protocol"
+  },
+  "agent-aiohappyeyeballs-2.7.1-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "aiohappyeyeballs-2.7.1-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "9243213661e29250eb41368e5daa826fc017156c3b8a11440826b2e3ed376472",
+    "url": "https://files.pythonhosted.org/packages/71/43/1947f06babed6b3f1d7f38b0c767f52df66bfb2bc10b468c4a7de9eceff2/aiohappyeyeballs-2.7.1-py3-none-any.whl",
+    "version": "2.7.1",
+    "wheel": "aiohappyeyeballs"
+  },
+  "agent-aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": {
+    "environment": "agent",
+    "filename": "aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "license": "Apache-2.0 AND MIT",
+    "sha256": "20f085697d7e911f1f73c43ed03fafbed1e7121797e2eb5428efa80398060584",
+    "url": "https://files.pythonhosted.org/packages/da/e4/aa172eb534b7f02f1f8ff1c3213347eaf3cf218db91a727c6863c22f1035/aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "version": "3.14.5",
+    "wheel": "aiohttp"
+  },
+  "agent-aiosignal-1.4.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "aiosignal-1.4.0-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "053243f8b92b990551949e63930a839ff0cf0b0ebbe0597b0f3fb19e1a0fe82e",
+    "url": "https://files.pythonhosted.org/packages/fb/76/641ae371508676492379f16e2fa48f4e2c11741bd63c48be4b12a6b09cba/aiosignal-1.4.0-py3-none-any.whl",
+    "version": "1.4.0",
+    "wheel": "aiosignal"
+  },
+  "agent-annotated_doc-0.0.7-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "annotated_doc-0.0.7-py3-none-any.whl",
+    "license": "MIT",
+    "sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+    "url": "https://files.pythonhosted.org/packages/5e/b1/9530d6bee606979d54501adcc767d958a38929827f11a524b0d93429d2ad/annotated_doc-0.0.7-py3-none-any.whl",
+    "version": "0.0.7",
+    "wheel": "annotated-doc"
+  },
+  "agent-annotated_types-0.9.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "annotated_types-0.9.0-py3-none-any.whl",
+    "license": "MIT",
+    "sha256": "aaec44242fa1ca64010f6ee8b9f5c19108ad9d0ffed1bdf51a6676c639261ed0",
+    "url": "https://files.pythonhosted.org/packages/55/0d/2169574afa94e34f477ceba1e739ae508ddc920b8a54c9e8fa6427054fda/annotated_types-0.9.0-py3-none-any.whl",
+    "version": "0.9.0",
+    "wheel": "annotated-types"
+  },
+  "agent-anyio-4.17.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "anyio-4.17.0-py3-none-any.whl",
+    "license": "MIT",
+    "sha256": "211f4001d0faeb9c51acbb0555f063aa074a1b19f93ae577af258c1a4b6db765",
+    "url": "https://files.pythonhosted.org/packages/7f/91/e3093099b1b5fc519da2d0a3c08068408f0e9693481ae7bce5ccfd444280/anyio-4.17.0-py3-none-any.whl",
+    "version": "4.17.0",
+    "wheel": "anyio"
+  },
+  "agent-attrs-26.1.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "attrs-26.1.0-py3-none-any.whl",
+    "license": "MIT",
+    "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+    "url": "https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl",
+    "version": "26.1.0",
+    "wheel": "attrs"
+  },
+  "agent-av-19.1.0-cp312-abi3-manylinux_2_28_x86_64.whl": {
+    "environment": "agent",
+    "filename": "av-19.1.0-cp312-abi3-manylinux_2_28_x86_64.whl",
+    "license": "BSD-3-Clause",
+    "sha256": "11b038fd6a842030fb7d2bc9bb43c1fe3fe57009f98fe7c9ac9a5c26e1c4c190",
+    "url": "https://files.pythonhosted.org/packages/ce/11/93c598ed5b6add25853444c65f0a7a74186d4f919d272ec20f27f28a9af4/av-19.1.0-cp312-abi3-manylinux_2_28_x86_64.whl",
+    "version": "19.1.0",
+    "wheel": "av"
+  },
+  "agent-bracex-3.4-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "bracex-3.4-py3-none-any.whl",
+    "license": "MIT",
+    "sha256": "75f1957b8ce1f673f3d39adcf2706436a8e8a380b631fdf3f4485fe25623f86f",
+    "url": "https://files.pythonhosted.org/packages/e4/4b/b322c5385edcae83de32f8a00cbf573c4d01f300cd45d05f9372fd0da86a/bracex-3.4-py3-none-any.whl",
+    "version": "3.4",
+    "wheel": "bracex"
+  },
+  "agent-cbor2-6.4.0-cp312-cp312-manylinux_2_28_x86_64.whl": {
+    "environment": "agent",
+    "filename": "cbor2-6.4.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "license": "MIT",
+    "sha256": "b2c20808cdbd9fd22a0c729855c62c3ef3fe9aab7137d7ce33390642275384c0",
+    "url": "https://files.pythonhosted.org/packages/db/e0/38c9197dbb00c50c5cb3a516618ad660db0ef41667aab7a68452dde1aa97/cbor2-6.4.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "version": "6.4.0",
+    "wheel": "cbor2"
+  },
+  "agent-certifi-2026.11.20-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "certifi-2026.11.20-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+    "url": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl",
+    "version": "2026.11.20",
+    "wheel": "certifi"
+  },
+  "agent-cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": {
+    "environment": "agent",
+    "filename": "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "license": "MIT-0",
+    "sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf",
+    "url": "https://files.pythonhosted.org/packages/b1/db/dceb9dd5b231e1da801793f8acc9f3c52a7e1afe40bb1aae37e02b0faad5/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "version": "2.1.1",
+    "wheel": "cffi"
+  },
+  "agent-charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl": {
+    "environment": "agent",
+    "filename": "charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+    "license": "See wheel metadata",
+    "sha256": "e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6",
+    "url": "https://files.pythonhosted.org/packages/67/92/6db11254f4009dd980e17473a0ee4a4b54945df4d8346af4bef8999ab85a/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+    "version": "3.5.3",
+    "wheel": "charset-normalizer"
+  },
+  "agent-click-8.5.1-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "click-8.5.1-py3-none-any.whl",
+    "license": "BSD-3-Clause",
+    "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+    "url": "https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl",
+    "version": "8.5.1",
+    "wheel": "click"
+  },
+  "agent-connectrpc-0.11.1-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "connectrpc-0.11.1-py3-none-any.whl",
+    "license": "Apache-2.0",
+    "sha256": "8a52e2e92a485fa9681c1101a79a5ebeb31807e3ea3d5aabd41f484a6398bc7b",
+    "url": "https://files.pythonhosted.org/packages/5c/ac/aa647675812cd075f2cb9acb00d62f4f2cbcbc6736049a62342b7371ce5b/connectrpc-0.11.1-py3-none-any.whl",
+    "version": "0.11.1",
+    "wheel": "connectrpc"
+  },
+  "agent-cryptography-51.0.1-cp311-abi3-manylinux_2_28_x86_64.whl": {
+    "environment": "agent",
+    "filename": "cryptography-51.0.1-cp311-abi3-manylinux_2_28_x86_64.whl",
+    "license": "Apache-2.0 OR BSD-3-Clause",
+    "sha256": "da039a0be9bf0d9f45d9993dc73335791f254049fb0acedf83b8af86d6dd99d4",
+    "url": "https://files.pythonhosted.org/packages/80/8f/a699c0a3342b6768ea37952b741634fc60bf541ded9da81ab92daba1f41a/cryptography-51.0.1-cp311-abi3-manylinux_2_28_x86_64.whl",
+    "version": "51.0.1",
+    "wheel": "cryptography"
+  },
+  "agent-distro-1.9.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "distro-1.9.0-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "7bffd925d65168f85027d8da9af6bddab658135b840670a223589bc0c8ef02b2",
+    "url": "https://files.pythonhosted.org/packages/12/b3/231ffd4ab1fc9d679809f356cebee130ac7daa00d6d6f3206dd4fd137e9e/distro-1.9.0-py3-none-any.whl",
+    "version": "1.9.0",
+    "wheel": "distro"
+  },
+  "agent-dnspython-2.9.2-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "dnspython-2.9.2-py3-none-any.whl",
+    "license": "ISC",
+    "sha256": "af15f7d385a6ae2fb35a796fde2138004c8c42c7389090e2addc83e3b3340fd8",
+    "url": "https://files.pythonhosted.org/packages/1e/0c/5346358b3a20275d256978c35203ddc2c8617f78c1b23795b79ba22ced6d/dnspython-2.9.2-py3-none-any.whl",
+    "version": "2.9.2",
+    "wheel": "dnspython"
+  },
+  "agent-dockerfile_parse-2.0.1-py2.py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "dockerfile_parse-2.0.1-py2.py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "bdffd126d2eb26acf1066acb54cb2e336682e1d72b974a40894fac76a4df17f6",
+    "url": "https://files.pythonhosted.org/packages/7a/6c/79cd5bc1b880d8c1a9a5550aa8dacd57353fa3bb2457227e1fb47383eb49/dockerfile_parse-2.0.1-py2.py3-none-any.whl",
+    "version": "2.0.1",
+    "wheel": "dockerfile-parse"
+  },
+  "agent-e2b-2.46.4-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "e2b-2.46.4-py3-none-any.whl",
+    "license": "MIT",
+    "sha256": "5d77e9fee8571a0d24a179f14244984127d18bd93a99a5e90226c876087035b5",
+    "url": "https://files.pythonhosted.org/packages/a0/b5/585a30223d9ee95bc94f32f8d5358b147bf93832e37b809545a3ab7892a0/e2b-2.46.4-py3-none-any.whl",
+    "version": "2.46.4",
+    "wheel": "e2b"
+  },
+  "agent-fastapi-0.170.7-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "fastapi-0.170.7-py3-none-any.whl",
+    "license": "MIT",
+    "sha256": "f1dc81b39834fb15d65d8dd1f3c78f628f776c165d7a9ac234c95a9b2ad86e06",
+    "url": "https://files.pythonhosted.org/packages/c9/25/edf585380b12fd195321edb9eac009230d1e4d16d5f6e3639b2daa2ba10c/fastapi-0.170.7-py3-none-any.whl",
+    "version": "0.170.7",
+    "wheel": "fastapi"
+  },
+  "agent-fastuuid-0.14.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+    "environment": "agent",
+    "filename": "fastuuid-0.14.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "license": "See wheel metadata",
+    "sha256": "808527f2407f58a76c916d6aa15d58692a4a019fdf8d4c32ac7ff303b7d7af09",
+    "url": "https://files.pythonhosted.org/packages/16/6e/c0fb547eef61293153348f12e0f75a06abb322664b34a1573a7760501336/fastuuid-0.14.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "version": "0.14.0",
+    "wheel": "fastuuid"
+  },
+  "agent-filelock-4.7.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "filelock-4.7.0-py3-none-any.whl",
+    "license": "MIT",
+    "sha256": "4683ff145006a0a568ae9ebcacedab5b7c36974ff1852beb8d24eb543b68769b",
+    "url": "https://files.pythonhosted.org/packages/98/67/9a25620cfe8714d1cbc824dfa137726f51c3f96907d03481d59dc4b9a826/filelock-4.7.0-py3-none-any.whl",
+    "version": "4.7.0",
+    "wheel": "filelock"
+  },
+  "agent-frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl": {
+    "environment": "agent",
+    "filename": "frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+    "license": "See wheel metadata",
+    "sha256": "494a5952b1c597ba44e0e78113a7266e656b9794eec897b19ead706bd7074383",
+    "url": "https://files.pythonhosted.org/packages/6a/bd/d91c5e39f490a49df14320f4e8c80161cfcce09f1e2cde1edd16a551abb3/frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+    "version": "1.8.0",
+    "wheel": "frozenlist"
+  },
+  "agent-fsspec-2026.9.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "fsspec-2026.9.0-py3-none-any.whl",
+    "license": "BSD-3-Clause",
+    "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+    "url": "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl",
+    "version": "2026.9.0",
+    "wheel": "fsspec"
+  },
+  "agent-google_api_core-2.46.2-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "google_api_core-2.46.2-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "5bd3274bbd7fdb4c4d0cf423da10afa0b9aa100d012cc4921757e1b74ee2eb9a",
+    "url": "https://files.pythonhosted.org/packages/e4/ba/f6f9d5efbf4ee7dc82568fdb13c5090a8b914c18766692e8226830302231/google_api_core-2.46.2-py3-none-any.whl",
+    "version": "2.46.2",
+    "wheel": "google-api-core"
+  },
+  "agent-google_auth-2.63.7-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "google_auth-2.63.7-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "f16b9bebc3ce358cbc1196d2ce052c8aad0742a0ab869ec07f85de586abb6058",
+    "url": "https://files.pythonhosted.org/packages/7a/f0/f735cbd6be62225e1ad0672eb96840dee2513dbe3ade2b69d69050abf0de/google_auth-2.63.7-py3-none-any.whl",
+    "version": "2.63.7",
+    "wheel": "google-auth"
+  },
+  "agent-googleapis_common_protos-1.76.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "googleapis_common_protos-1.76.0-py3-none-any.whl",
+    "license": "Apache-2.0",
+    "sha256": "59e13344a9f3651aa201a03e2bee815a3bf43a4baf1f9ff8a9b62a840ce25fac",
+    "url": "https://files.pythonhosted.org/packages/05/6d/78dc67a9e779e594b49bf62604034d3a6aa428a55afc729cafda4b7333e1/googleapis_common_protos-1.76.0-py3-none-any.whl",
+    "version": "1.76.0",
+    "wheel": "googleapis-common-protos"
+  },
+  "agent-grpclib-0.4.9-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "grpclib-0.4.9-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "7762ec1c8ed94dfad597475152dd35cbd11aecaaca2f243e29702435ca24cf0e",
+    "url": "https://files.pythonhosted.org/packages/5c/90/b0cbbd9efcc82816c58f31a34963071aa19fb792a212a5d9caf8e0fc3097/grpclib-0.4.9-py3-none-any.whl",
+    "version": "0.4.9",
+    "wheel": "grpclib"
+  },
+  "agent-h11-0.16.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "h11-0.16.0-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+    "url": "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl",
+    "version": "0.16.0",
+    "wheel": "h11"
+  },
+  "agent-h2-4.4.1-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "h2-4.4.1-py3-none-any.whl",
+    "license": "MIT",
+    "sha256": "0e25f1462b23c9cb82d9eb02e28bc706dac2a68cb457c6a0d74d63c8a2a5d0e6",
+    "url": "https://files.pythonhosted.org/packages/7e/22/e85faf23bd72a92d1921e37d674ca56eb298a3c8be31fdecef0ff2b3aaac/h2-4.4.1-py3-none-any.whl",
+    "version": "4.4.1",
+    "wheel": "h2"
+  },
+  "agent-hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": {
+    "environment": "agent",
+    "filename": "hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "license": "Apache-2.0",
+    "sha256": "37ca99065226ae1795d51108603d3b7822e2f95b6e643aa10a10ab59d0704802",
+    "url": "https://files.pythonhosted.org/packages/5c/10/512cf2d89ed1c9bd559ad6d7c44ef79f956d0ef44cb3817977244c201332/hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "version": "1.8.2",
+    "wheel": "hf-xet"
+  },
+  "agent-hpack-4.2.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "hpack-4.2.0-py3-none-any.whl",
+    "license": "MIT",
+    "sha256": "858ac0b02280fa582b5080d68db0899c62a80375e0e5413a74970c5e518b6986",
+    "url": "https://files.pythonhosted.org/packages/71/b4/4a9fcfb2aef6ba44d9073ecd301443aa00b3dac95de5619f2a7de7ec8a91/hpack-4.2.0-py3-none-any.whl",
+    "version": "4.2.0",
+    "wheel": "hpack"
+  },
+  "agent-httpcore-1.0.9-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "httpcore-1.0.9-py3-none-any.whl",
+    "license": "BSD-3-Clause",
+    "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+    "url": "https://files.pythonhosted.org/packages/7e/f5/f66802a942d491edb555dd61e3a9961140fd64c90bce1eafd741609d334d/httpcore-1.0.9-py3-none-any.whl",
+    "version": "1.0.9",
+    "wheel": "httpcore"
+  },
+  "agent-httpcore2-2.18.4-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "httpcore2-2.18.4-py3-none-any.whl",
+    "license": "BSD-3-Clause",
+    "sha256": "e9f94085143ae194800c2bc0278a4be9e313cab3924ee456471f3fd05145cc4e",
+    "url": "https://files.pythonhosted.org/packages/86/b8/0cc4999437049af13d0e41c74d4ba1e5aa43bae7ae8f3cc0897b9bdd21fa/httpcore2-2.18.4-py3-none-any.whl",
+    "version": "2.18.4",
+    "wheel": "httpcore2"
+  },
+  "agent-httpx-0.29.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "httpx-0.29.0-py3-none-any.whl",
+    "license": "BSD-3-Clause",
+    "sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+    "url": "https://files.pythonhosted.org/packages/82/c6/dddba524648da23345e446e6413530474e19e44122dba752d34ae7c4ae57/httpx-0.29.0-py3-none-any.whl",
+    "version": "0.29.0",
+    "wheel": "httpx"
+  },
+  "agent-httpx2-2.18.4-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "httpx2-2.18.4-py3-none-any.whl",
+    "license": "BSD-3-Clause AND MIT",
+    "sha256": "4927c24567c854a0dc8b36fdfad0c112145d201b6471da55e033bb12a1a7f689",
+    "url": "https://files.pythonhosted.org/packages/10/41/186d361f3384ed64a0c7c915e0568ecfbe98e63d6494f62a912b4038f572/httpx2-2.18.4-py3-none-any.whl",
+    "version": "2.18.4",
+    "wheel": "httpx2"
+  },
+  "agent-httpx_sse-0.4.3-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "httpx_sse-0.4.3-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "0ac1c9fe3c0afad2e0ebb25a934a59f4c7823b60792691f779fad2c5568830fc",
+    "url": "https://files.pythonhosted.org/packages/d2/fd/6668e5aec43ab844de6fc74927e155a3b37bf40d7c3790e49fc0406b6578/httpx_sse-0.4.3-py3-none-any.whl",
+    "version": "0.4.3",
+    "wheel": "httpx-sse"
+  },
+  "agent-huggingface_hub-2.9.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "huggingface_hub-2.9.0-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "ef7a99c29ce9320f07957d608362496454dfaf1700d3e924d6a663ca762b3a35",
+    "url": "https://files.pythonhosted.org/packages/71/52/67a74cc89ddb5019e76c161f50a813f3d5fc77dbe173c933bc87902d8e83/huggingface_hub-2.9.0-py3-none-any.whl",
+    "version": "2.9.0",
+    "wheel": "huggingface-hub"
+  },
+  "agent-hyperframe-6.2.1-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "hyperframe-6.2.1-py3-none-any.whl",
+    "license": "MIT",
+    "sha256": "2526f48201aab9a75fc3dd3a8d7aa59c261b0e2d9207b4117c09a3b3cd9bcfb2",
+    "url": "https://files.pythonhosted.org/packages/18/6c/31deaac7f35779d8541a3053dbfbca682426627024b81610ef6698e8252a/hyperframe-6.2.1-py3-none-any.whl",
+    "version": "6.2.1",
+    "wheel": "hyperframe"
+  },
+  "agent-idna-3.22-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "idna-3.22-py3-none-any.whl",
+    "license": "BSD-3-Clause",
+    "sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4",
+    "url": "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl",
+    "version": "3.22",
+    "wheel": "idna"
+  },
+  "agent-importlib_metadata-8.9.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "importlib_metadata-8.9.0-py3-none-any.whl",
+    "license": "Apache-2.0",
+    "sha256": "e0f761b6ea91ced3b0844c14c9d955224d538105921f8e6754c00f6ca79fba7f",
+    "url": "https://files.pythonhosted.org/packages/7d/f9/97f2ca8bb3ec6e4b1d64f983ebe98b9a192faddff67fac3d6303a537e670/importlib_metadata-8.9.0-py3-none-any.whl",
+    "version": "8.9.0",
+    "wheel": "importlib-metadata"
+  },
+  "agent-jinja2-3.1.6-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "jinja2-3.1.6-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+    "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+    "version": "3.1.6",
+    "wheel": "jinja2"
+  },
+  "agent-jiter-0.21.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": {
+    "environment": "agent",
+    "filename": "jiter-0.21.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "license": "MIT",
+    "sha256": "3fcc29e0ed1e29888b5309ff1e36fa93214b3192dd6cc618bdc345057f198b85",
+    "url": "https://files.pythonhosted.org/packages/3d/c8/0ba82c5042dfdf1188819646dacfd8303adc17aab056076329727fba6422/jiter-0.21.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "version": "0.21.0",
+    "wheel": "jiter"
+  },
+  "agent-jsonschema-4.26.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "jsonschema-4.26.0-py3-none-any.whl",
+    "license": "MIT",
+    "sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+    "url": "https://files.pythonhosted.org/packages/69/90/f63fb5873511e014207a475e2bb4e8b2e570d655b00ac19a9a0ca0a385ee/jsonschema-4.26.0-py3-none-any.whl",
+    "version": "4.26.0",
+    "wheel": "jsonschema"
+  },
+  "agent-jsonschema_specifications-2025.9.1-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+    "license": "MIT",
+    "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+    "url": "https://files.pythonhosted.org/packages/41/45/1a4ed80516f02155c51f51e8cedb3c1902296743db0bbc66608a0db2814f/jsonschema_specifications-2025.9.1-py3-none-any.whl",
+    "version": "2025.9.1",
+    "wheel": "jsonschema-specifications"
+  },
+  "agent-litellm-1.96.2-cp310-abi3-manylinux_2_28_x86_64.whl": {
+    "environment": "agent",
+    "filename": "litellm-1.96.2-cp310-abi3-manylinux_2_28_x86_64.whl",
+    "license": "MIT",
+    "sha256": "76e9c72cb6757bb7c35cd23e3e4fc028910795910ae92491076bd50f7b61f205",
+    "url": "https://files.pythonhosted.org/packages/b5/84/993c40c116c699383741fd27da515c71b395609859148ea32720925eaeaf/litellm-1.96.2-cp310-abi3-manylinux_2_28_x86_64.whl",
+    "version": "1.96.2",
+    "wheel": "litellm"
+  },
+  "agent-markdown_it_py-4.4.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "markdown_it_py-4.4.0-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "54aabf22be5c222fb6267aa11bed4c616658c7cee1ba0dc9bd87a1e3258395ad",
+    "url": "https://files.pythonhosted.org/packages/18/9e/fe8e0e95757f448e97099819bdfcd0efeea28b85abb4944c13fa9165fe16/markdown_it_py-4.4.0-py3-none-any.whl",
+    "version": "4.4.0",
+    "wheel": "markdown-it-py"
+  },
+  "agent-markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": {
+    "environment": "agent",
+    "filename": "markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "license": "BSD-3-Clause",
+    "sha256": "8e124f974786f831d6043728e38296969d3579db8896fe004682f5758e613581",
+    "url": "https://files.pythonhosted.org/packages/4f/a7/aeedb5140afa41fc74c225e9184ab96723a6e873b6ee1c9fede7283456d8/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "version": "3.0.4",
+    "wheel": "markupsafe"
+  },
+  "agent-mcp-1.30.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "mcp-1.30.0-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "666edb5009503e1047c9d60346a756f94b261f05cc2625f23d41c728ffc484d0",
+    "url": "https://files.pythonhosted.org/packages/f5/f4/e58bc33317c92a0203664daaf00bf6f41166cc0149e5d6870a03f7cd004a/mcp-1.30.0-py3-none-any.whl",
+    "version": "1.30.0",
+    "wheel": "mcp"
+  },
+  "agent-mdurl-0.1.2-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "mdurl-0.1.2-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+    "url": "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl",
+    "version": "0.1.2",
+    "wheel": "mdurl"
+  },
+  "agent-modal-1.7.1-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "modal-1.7.1-py3-none-any.whl",
+    "license": "Apache-2.0",
+    "sha256": "12e5827e87753722bae8bd8aa21f07ca1e39cadc07e06c37cf18baadf8ee2fc6",
+    "url": "https://files.pythonhosted.org/packages/5a/fe/bcc411ecde2ce9bc21e313a30fbc6961ae74e5b72f098c9df771997933a1/modal-1.7.1-py3-none-any.whl",
+    "version": "1.7.1",
+    "wheel": "modal"
+  },
+  "agent-multidict-7.3.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": {
+    "environment": "agent",
+    "filename": "multidict-7.3.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "license": "Apache-2.0",
+    "sha256": "74345602d05f983cf0aace8a92f5bb47a33c4f3a7a5db57dbfe46850ec75b5b5",
+    "url": "https://files.pythonhosted.org/packages/33/56/f6f2a1996080f89ccd4390efc4ef9e51b4ddb3aa9b537684c42fb2f8bbb0/multidict-7.3.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "version": "7.3.0",
+    "wheel": "multidict"
+  },
+  "agent-openai-2.54.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "openai-2.54.0-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "89089789197ccdb87f173a03145ed1598d00795220c93e96cf712b1cbf5e5f2b",
+    "url": "https://files.pythonhosted.org/packages/64/a8/bb76c7356de8ad57f59d5ff993d434df0607f07f08bcc9c9a5c275e399c0/openai-2.54.0-py3-none-any.whl",
+    "version": "2.54.0",
+    "wheel": "openai"
+  },
+  "agent-opentelemetry_api-1.46.2-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "opentelemetry_api-1.46.2-py3-none-any.whl",
+    "license": "Apache-2.0",
+    "sha256": "fabde235081afc2c5a5203d5df75e15297720295c423a6258ac729b60d6ac15e",
+    "url": "https://files.pythonhosted.org/packages/df/7a/5fb1f2575720f2eede57a24fa0b30a44b12e38d3ca1ca1268a4df2b6475b/opentelemetry_api-1.46.2-py3-none-any.whl",
+    "version": "1.46.2",
+    "wheel": "opentelemetry-api"
+  },
+  "agent-packaging-26.4-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "packaging-26.4-py3-none-any.whl",
+    "license": "Apache-2.0 OR BSD-2-Clause",
+    "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+    "version": "26.4",
+    "wheel": "packaging"
+  },
+  "agent-pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": {
+    "environment": "agent",
+    "filename": "pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "license": "MIT-CMU",
+    "sha256": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca",
+    "url": "https://files.pythonhosted.org/packages/e6/99/fdf65cc539e266ab93546c261bdf98411fe165c6e4e13f9dbf597097192b/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "version": "13.0.0",
+    "wheel": "pillow"
+  },
+  "agent-propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": {
+    "environment": "agent",
+    "filename": "propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "license": "See wheel metadata",
+    "sha256": "2814ecd8e818f487bee4b0f921bc4d1c176cc5fc71ac0f072d0fa67eda4ac14b",
+    "url": "https://files.pythonhosted.org/packages/85/9f/83a07b6ec0e043c050cfdd35fb0cf1b7897b91d554d6eea293740309afe7/propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "version": "0.5.4",
+    "wheel": "propcache"
+  },
+  "agent-proto_plus-1.29.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "proto_plus-1.29.0-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "8acd070469a7aaf43f440b022ef9757c8cac1a9f866e933f59ae98669ddc6c8b",
+    "url": "https://files.pythonhosted.org/packages/b1/05/a3ef5b1161498e7b5a2a60288a9cf41b9149e94555423a43ec536737ac1a/proto_plus-1.29.0-py3-none-any.whl",
+    "version": "1.29.0",
+    "wheel": "proto-plus"
+  },
+  "agent-protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl": {
+    "environment": "agent",
+    "filename": "protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl",
+    "license": "See wheel metadata",
+    "sha256": "bd78ca54d30a0569dafd4230d20891906145c06a98343e83bf71b186fca81417",
+    "url": "https://files.pythonhosted.org/packages/75/4d/b7a3fe939b2401acba4492e7b19881c001cc3de7a2e500147cb7832b880c/protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl",
+    "version": "7.37.1",
+    "wheel": "protobuf"
+  },
+  "agent-protobuf_py-0.1.1-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "protobuf_py-0.1.1-py3-none-any.whl",
+    "license": "Apache-2.0",
+    "sha256": "efc4f50f275ed6dae10a1f30bb81ad1a75368557b3ff22a532b7a472050368f1",
+    "url": "https://files.pythonhosted.org/packages/fd/00/1b3775aca1c70e3007e06ef5996f6bb9b3a32341eb0cce3ffb6effad8dec/protobuf_py-0.1.1-py3-none-any.whl",
+    "version": "0.1.1",
+    "wheel": "protobuf-py"
+  },
+  "agent-protobuf_py_ext-0.1.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+    "environment": "agent",
+    "filename": "protobuf_py_ext-0.1.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "license": "See wheel metadata",
+    "sha256": "e7f14f00c2678bfbe7ad46f057b9f9938c1677bcf39e405e163e272c6f9814b8",
+    "url": "https://files.pythonhosted.org/packages/35/54/7c00a1a9783c3ba74f6b2f5d2f049f09037bbd489c465c09a34f32fb611b/protobuf_py_ext-0.1.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "version": "0.1.1",
+    "wheel": "protobuf-py-ext"
+  },
+  "agent-pyasn1-0.6.5-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "pyasn1-0.6.5-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "4017b0fce125096b8573b39c989fdb1a4b19cf761e683398184550fea0e66587",
+    "url": "https://files.pythonhosted.org/packages/19/1f/3eefd5c84c35cae44549ce1c7f7e58f7945b34f5a6bce07a135438522073/pyasn1-0.6.5-py3-none-any.whl",
+    "version": "0.6.5",
+    "wheel": "pyasn1"
+  },
+  "agent-pyasn1_modules-0.4.2-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "pyasn1_modules-0.4.2-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "29253a9207ce32b64c3ac6600edc75368f98473906e8fd1043bd6b5b1de2c14a",
+    "url": "https://files.pythonhosted.org/packages/47/8d/d529b5d697919ba8c11ad626e835d4039be708a35b0d22de83a269a6682c/pyasn1_modules-0.4.2-py3-none-any.whl",
+    "version": "0.4.2",
+    "wheel": "pyasn1-modules"
+  },
+  "agent-pycparser-3.12-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "pycparser-3.12-py3-none-any.whl",
+    "license": "BSD-3-Clause",
+    "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+    "url": "https://files.pythonhosted.org/packages/b6/ae/315bbeee126a769cbde43cf4908acb4b40408d8bf8bbf334dd7368d8dadf/pycparser-3.12-py3-none-any.whl",
+    "version": "3.12",
+    "wheel": "pycparser"
+  },
+  "agent-pydantic-2.14.4-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "pydantic-2.14.4-py3-none-any.whl",
+    "license": "MIT",
+    "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+    "url": "https://files.pythonhosted.org/packages/8a/8c/824a686c4ba815ddb0722f9e66272088bccd4e1ae1d2f7015375e4a4fc7f/pydantic-2.14.4-py3-none-any.whl",
+    "version": "2.14.4",
+    "wheel": "pydantic"
+  },
+  "agent-pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": {
+    "environment": "agent",
+    "filename": "pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "license": "MIT",
+    "sha256": "470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d",
+    "url": "https://files.pythonhosted.org/packages/be/5b/897bf2e3cc5f65dc01507d90323c13cab659c0432cc3c70b353e5be40f2f/pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "version": "2.50.5",
+    "wheel": "pydantic-core"
+  },
+  "agent-pydantic_settings-2.16.4-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "pydantic_settings-2.16.4-py3-none-any.whl",
+    "license": "MIT",
+    "sha256": "4847e7bee4579e8cc3c74beb22e462807270811e6aaadb4d07271a481e9daa75",
+    "url": "https://files.pythonhosted.org/packages/d3/35/b4540541f66c9bd9508e44e1147af2032a43bed1f279a696c22dfa4e0e4e/pydantic_settings-2.16.4-py3-none-any.whl",
+    "version": "2.16.4",
+    "wheel": "pydantic-settings"
+  },
+  "agent-pygments-2.21.1-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "pygments-2.21.1-py3-none-any.whl",
+    "license": "BSD-2-Clause",
+    "sha256": "25abec17e464ad42ce80606a0f2f9d9097c59868e168ec41f28620c1d74f15e6",
+    "url": "https://files.pythonhosted.org/packages/1e/69/7571ad1e4f4bc84a53d917d18e4cf0b75c2c71b2ee5baeb44637a91c47f6/pygments-2.21.1-py3-none-any.whl",
+    "version": "2.21.1",
+    "wheel": "pygments"
+  },
+  "agent-pyjwt-2.15.1-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "pyjwt-2.15.1-py3-none-any.whl",
+    "license": "MIT",
+    "sha256": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193",
+    "url": "https://files.pythonhosted.org/packages/50/ca/44de4e75f8aadc457f0634be3b542815078ded46dca30efb960edeecad6e/pyjwt-2.15.1-py3-none-any.whl",
+    "version": "2.15.1",
+    "wheel": "pyjwt"
+  },
+  "agent-pymongo-4.20.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": {
+    "environment": "agent",
+    "filename": "pymongo-4.20.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "license": "Apache-2.0",
+    "sha256": "9d87dbf0e7ce9cf1b1d3ba6afb29fb947fbeb682232d3a497a5569a5c3913e84",
+    "url": "https://files.pythonhosted.org/packages/03/0f/113c5e2f4f12d6beb964276c73fbcf0a82fcbbe46700046c0ab32d95de0a/pymongo-4.20.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "version": "4.20.3",
+    "wheel": "pymongo"
+  },
+  "agent-pyqwest-0.10.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+    "environment": "agent",
+    "filename": "pyqwest-0.10.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "license": "See wheel metadata",
+    "sha256": "6bb511c434f79c641efb5573e5795e56dc972252f4b96e52a9636d4ece5231a4",
+    "url": "https://files.pythonhosted.org/packages/9f/dd/f1a62eebf8321ace506bd94551a01431f6a45b882225455eae3ea6e8c6d1/pyqwest-0.10.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "version": "0.10.0",
+    "wheel": "pyqwest"
+  },
+  "agent-python": {
+    "sha256": "bcf13b51a5db1de95ae4e72498c0d46f14dd79a7fee55b58cb7f4166687b9093",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-unknown-linux-gnu-install_only.tar.gz"
+  },
+  "agent-python_dateutil-4.0.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "python_dateutil-4.0.0-py3-none-any.whl",
+    "license": "BSD-3-Clause",
+    "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+    "url": "https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl",
+    "version": "4.0.0",
+    "wheel": "python-dateutil"
+  },
+  "agent-python_dotenv-1.2.5-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "python_dotenv-1.2.5-py3-none-any.whl",
+    "license": "BSD-3-Clause",
+    "sha256": "073c49d7fb901a4825ab4a42bb8c4b18e1a13b7b920344888a6f40dc1f9ae300",
+    "url": "https://files.pythonhosted.org/packages/d8/a4/fcf237989bf55cbec89815d0520bc804748ff216537b905b8bc1efa902b6/python_dotenv-1.2.5-py3-none-any.whl",
+    "version": "1.2.5",
+    "wheel": "python-dotenv"
+  },
+  "agent-python_multipart-0.0.37-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "python_multipart-0.0.37-py3-none-any.whl",
+    "license": "Apache-2.0",
+    "sha256": "d5b93904aa435d764f9fe8136daf870671aeaba51655be8c1112131bfe8369cd",
+    "url": "https://files.pythonhosted.org/packages/ba/0c/7cac656d268ae5b1c7626759d5481e1235656c6dfd21db32d0c8cdd9f066/python_multipart-0.0.37-py3-none-any.whl",
+    "version": "0.0.37",
+    "wheel": "python-multipart"
+  },
+  "agent-pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": {
+    "environment": "agent",
+    "filename": "pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "license": "See wheel metadata",
+    "sha256": "16aa9de7f6e3f71936a4bd131b00fe968a35c5964ae7a2af6395c69686860426",
+    "url": "https://files.pythonhosted.org/packages/04/ab/fceba584a2f90d2a598200c932c94f1c2ce6f01290a0b0a4971097e46004/pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "version": "6.0.5",
+    "wheel": "pyyaml"
+  },
+  "agent-referencing-0.37.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "referencing-0.37.0-py3-none-any.whl",
+    "license": "MIT",
+    "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+    "url": "https://files.pythonhosted.org/packages/2c/58/ca301544e1fa93ed4f80d724bf5b194f6e4b945841c5bfd555878eea9fcb/referencing-0.37.0-py3-none-any.whl",
+    "version": "0.37.0",
+    "wheel": "referencing"
+  },
+  "agent-regex-2026.12.32-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": {
+    "environment": "agent",
+    "filename": "regex-2026.12.32-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "license": "Apache-2.0 AND CNRI-Python",
+    "sha256": "f4db3658418f57d400773c31d46668ceff2386bab083837f73ea79ec542f4f11",
+    "url": "https://files.pythonhosted.org/packages/00/a4/cb1859b77650d64b78a40c8309e81abe1987ab2a27973a1e53f8ebb6a2a4/regex-2026.12.32-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "version": "2026.12.32",
+    "wheel": "regex"
+  },
+  "agent-requests-2.34.2-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "requests-2.34.2-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+    "url": "https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl",
+    "version": "2.34.2",
+    "wheel": "requests"
+  },
+  "agent-rich-15.0.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "rich-15.0.0-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+    "url": "https://files.pythonhosted.org/packages/82/3b/64d4899d73f91ba49a8c18a8ff3f0ea8f1c1d75481760df8c68ef5235bf5/rich-15.0.0-py3-none-any.whl",
+    "version": "15.0.0",
+    "wheel": "rich"
+  },
+  "agent-rpds_py-2026.12.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": {
+    "environment": "agent",
+    "filename": "rpds_py-2026.12.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "license": "MIT",
+    "sha256": "766949b55603920e450a9f38025af80cedd35d0af0237162067d929efa82aa9f",
+    "url": "https://files.pythonhosted.org/packages/f4/ff/f2eb26d0940d816323280ec13ed352c5b85421a82250b0145e9e7d83af93/rpds_py-2026.12.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "version": "2026.12.2",
+    "wheel": "rpds-py"
+  },
+  "agent-sniffio-1.3.1-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "sniffio-1.3.1-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "2f6da418d1f1e0fddd844478f41680e794e6051915791a034ff65e5f100525a2",
+    "url": "https://files.pythonhosted.org/packages/e9/44/75a9c9421471a6c4805dbf2356f7c181a29c1879239abab1ea2cc8f38b40/sniffio-1.3.1-py3-none-any.whl",
+    "version": "1.3.1",
+    "wheel": "sniffio"
+  },
+  "agent-sse_starlette-5.0.1-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "sse_starlette-5.0.1-py3-none-any.whl",
+    "license": "BSD-3-Clause",
+    "sha256": "1304e33a72c74c4f226f8dd14a4954906689d0e634c56d9a047f53b0096e3dd3",
+    "url": "https://files.pythonhosted.org/packages/a4/e8/b412574d156627f6f5af0a42a2c4018a0559b6986f80157c6cca1e0299e7/sse_starlette-5.0.1-py3-none-any.whl",
+    "version": "5.0.1",
+    "wheel": "sse-starlette"
+  },
+  "agent-starlette-1.11.2-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "starlette-1.11.2-py3-none-any.whl",
+    "license": "BSD-3-Clause",
+    "sha256": "90b90d0111f9dee1411d613b4a57efb31e6cd8c3f506efddd5f7b15dd32e1aa1",
+    "url": "https://files.pythonhosted.org/packages/4f/c5/fe416a5a1e7666ad242bfe3fc875a3e0bc41636d0dbe55392ea6cabdda36/starlette-1.11.2-py3-none-any.whl",
+    "version": "1.11.2",
+    "wheel": "starlette"
+  },
+  "agent-synchronicity-0.12.7-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "synchronicity-0.12.7-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "75f1a4e91a6af24b6576c242d95e9f1bcf061fab90feb8d1d3a6fa54b349a77d",
+    "url": "https://files.pythonhosted.org/packages/a8/c8/fb85647116e63031344b65f16ebfcc263f30bd46c12266e70bc9a96cdc7d/synchronicity-0.12.7-py3-none-any.whl",
+    "version": "0.12.7",
+    "wheel": "synchronicity"
+  },
+  "agent-tiktoken-0.14.0-cp312-cp312-manylinux_2_28_x86_64.whl": {
+    "environment": "agent",
+    "filename": "tiktoken-0.14.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "license": "See wheel metadata",
+    "sha256": "7896eea257fe497a2b7134474d909156c6744ce8da35bce88011a960e008aa0d",
+    "url": "https://files.pythonhosted.org/packages/51/11/9976ad86980a00cdef05e730a0127a2578a1bc6d11644d8d47246de2eb26/tiktoken-0.14.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "version": "0.14.0",
+    "wheel": "tiktoken"
+  },
+  "agent-tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+    "environment": "agent",
+    "filename": "tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "license": "See wheel metadata",
+    "sha256": "376851d22bcf9d650a5c3090bb83e6cf9e895fbf0595369fa4cd43c1f69b5f87",
+    "url": "https://files.pythonhosted.org/packages/3a/40/6706b82693715581457c6d5423eaa7faae576bb0526c5738a57085eb4449/tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "version": "0.23.3",
+    "wheel": "tokenizers"
+  },
+  "agent-tqdm-4.70.2-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "tqdm-4.70.2-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "5420da0446299e28e4ffacbf567e78f76c304202c830ce2d8333284137ec592e",
+    "url": "https://files.pythonhosted.org/packages/62/3b/1be88874b4a3ba59026e1eb28bf3a1e9b56641162e86cbfd38baeb3282d9/tqdm-4.70.2-py3-none-any.whl",
+    "version": "4.70.2",
+    "wheel": "tqdm"
+  },
+  "agent-truststore-0.10.5-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "truststore-0.10.5-py3-none-any.whl",
+    "license": "MIT",
+    "sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c",
+    "url": "https://files.pythonhosted.org/packages/51/e9/3a7820be2bb0fe53b6bc9c3be26d3d1158004e4c3ab953aa6840b955b1e9/truststore-0.10.5-py3-none-any.whl",
+    "version": "0.10.5",
+    "wheel": "truststore"
+  },
+  "agent-types_certifi-2021.10.8.3-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "types_certifi-2021.10.8.3-py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "b2d1e325e69f71f7c78e5943d410e650b4707bb0ef32e4ddf3da37f54176e88a",
+    "url": "https://files.pythonhosted.org/packages/b5/63/2463d89481e811f007b0e1cd0a91e52e141b47f9de724d20db7b861dcfec/types_certifi-2021.10.8.3-py3-none-any.whl",
+    "version": "2021.10.8.3",
+    "wheel": "types-certifi"
+  },
+  "agent-typing_extensions-4.16.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+    "license": "PSF-2.0",
+    "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+    "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+    "version": "4.16.0",
+    "wheel": "typing-extensions"
+  },
+  "agent-typing_inspection-0.4.5-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "typing_inspection-0.4.5-py3-none-any.whl",
+    "license": "MIT",
+    "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+    "url": "https://files.pythonhosted.org/packages/de/0c/ea2544850a7c135e15033a5c7a8e7211136184b7ae63e2239d557c2b3019/typing_inspection-0.4.5-py3-none-any.whl",
+    "version": "0.4.5",
+    "wheel": "typing-inspection"
+  },
+  "agent-tzdata-2026.6-py2.py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "tzdata-2026.6-py2.py3-none-any.whl",
+    "license": "See wheel metadata",
+    "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+    "url": "https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl",
+    "version": "2026.6",
+    "wheel": "tzdata"
+  },
+  "agent-urllib3-2.8.1-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "urllib3-2.8.1-py3-none-any.whl",
+    "license": "MIT",
+    "sha256": "12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435",
+    "url": "https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl",
+    "version": "2.8.1",
+    "wheel": "urllib3"
+  },
+  "agent-uvicorn-0.58.0-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "uvicorn-0.58.0-py3-none-any.whl",
+    "license": "BSD-3-Clause",
+    "sha256": "438461e63406d4d7688c70cfe5b83ac9bbb3dae0554e653fe4d154c64665603e",
+    "url": "https://files.pythonhosted.org/packages/0c/91/6f86d2781c752382f77f9b7f1dbbbaafd5172e9cc7b36a9804f99a0d9007/uvicorn-0.58.0-py3-none-any.whl",
+    "version": "0.58.0",
+    "wheel": "uvicorn"
+  },
+  "agent-watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+    "environment": "agent",
+    "filename": "watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "license": "See wheel metadata",
+    "sha256": "b5768b49e426fd5b550b012c866db347cdf15c398ef98dc557b6e6b72fa74cd1",
+    "url": "https://files.pythonhosted.org/packages/8a/cf/e3ad894ed5909a7c44b0707e89bc25d19a3d78b3a7aec846119443b6ae56/watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "version": "1.3.0",
+    "wheel": "watchfiles"
+  },
+  "agent-wcmatch-11.2-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "wcmatch-11.2-py3-none-any.whl",
+    "license": "MIT",
+    "sha256": "952bab83c75c233836007a69550a3a8753cf06964c1eb3b84ff11ad5bff1c272",
+    "url": "https://files.pythonhosted.org/packages/34/96/b6cebd4bd75320743a291fed494c79f07c01b58fa9b187d12aeb5110f002/wcmatch-11.2-py3-none-any.whl",
+    "version": "11.2",
+    "wheel": "wcmatch"
+  },
+  "agent-websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl": {
+    "environment": "agent",
+    "filename": "websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+    "license": "BSD-3-Clause",
+    "sha256": "9ae1429ee9e52b139167ed0169757806a27ed7307e942e8c62037a9184e9843b",
+    "url": "https://files.pythonhosted.org/packages/cb/18/6229d6583031ca81d092a0cd887a13a57b402fb555acc323d39b45967eb7/websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+    "version": "17.4",
+    "wheel": "websockets"
+  },
+  "agent-yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": {
+    "environment": "agent",
+    "filename": "yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "license": "See wheel metadata",
+    "sha256": "c6f117789d22dce188e5754e8bc65b7e6ebf8cb73963b9fa761f672a5883769d",
+    "url": "https://files.pythonhosted.org/packages/bc/7b/ca212cbe170ac8b96e45317ecbcf9c3c3ecf0cdec98d5b088a9c4088929b/yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "version": "1.25.1",
+    "wheel": "yarl"
+  },
+  "agent-zipp-4.1.2-py3-none-any.whl": {
+    "environment": "agent",
+    "filename": "zipp-4.1.2-py3-none-any.whl",
+    "license": "MIT",
+    "sha256": "b30cb6cd253122169c47de245ca24a86bac2a5d3802ba15bf7ba6414eb9e144d",
+    "url": "https://files.pythonhosted.org/packages/b8/44/7bd2007260da11cccca29ba2d4c345f1287aa663db38ee7cefeabf6386a5/zipp-4.1.2-py3-none-any.whl",
+    "version": "4.1.2",
+    "wheel": "zipp"
+  },
+  "alsa-lib_1.2.6.1-1ubuntu1.4.debian.tar.xz": {
+    "sha256": "c35dea09eec14d469de0797cc1592fc14afc8570451c19128919dde6973dbd12",
+    "source": "alsa-lib",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/alsa-lib/alsa-lib_1.2.6.1-1ubuntu1.4.debian.tar.xz",
+    "version": "1.2.6.1-1ubuntu1.4"
+  },
+  "alsa-lib_1.2.6.1-1ubuntu1.4.dsc": {
+    "sha256": "393a069744e239b4118b059d5a5ecfdb8367bc87c553232c6abb296324504616",
+    "source": "alsa-lib",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/alsa-lib/alsa-lib_1.2.6.1-1ubuntu1.4.dsc",
+    "version": "1.2.6.1-1ubuntu1.4"
+  },
+  "alsa-lib_1.2.6.1.orig.tar.bz2": {
+    "sha256": "ad582993d52cdb5fb159a0beab60a6ac57eab0cc1bdf85dc4db6d6197f02333f",
+    "source": "alsa-lib",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/alsa-lib/alsa-lib_1.2.6.1.orig.tar.bz2",
+    "version": "1.2.6.1-1ubuntu1.4"
+  },
+  "alsa-lib_1.2.6.1.orig.tar.bz2.asc": {
+    "sha256": "6a1f4df007b3e1804c57162e9fef8f2b99c4d7ea48bd4def27d0b9b7dab7350c",
+    "source": "alsa-lib",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/alsa-lib/alsa-lib_1.2.6.1.orig.tar.bz2.asc",
+    "version": "1.2.6.1-1ubuntu1.4"
+  },
   "android-libadb.deb": {
     "files": {
       "libadb.so.0": "lib/x86_64-linux-gnu/android/libadb.so.0"
@@ -69,6 +1024,16 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-system-core/android-liblog_10.0.0+r36-9_amd64.deb",
     "version": "1:10.0.0+r36-9"
   },
+  "android-libsparse.deb": {
+    "files": {
+      "libsparse.so.0": "lib/x86_64-linux-gnu/android/libsparse.so.0"
+    },
+    "package": "android-libsparse",
+    "sha256": "5737c5866e44f28e3e030f3b8b10d7a8afff3625bab940e4ac371c3c3697ea17",
+    "source": "android-platform-system-core",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-system-core/android-libsparse_10.0.0+r36-9_amd64.deb",
+    "version": "1:10.0.0+r36-9"
+  },
   "android-platform-external-boringssl_10.0.0+r36-1.debian.tar.xz": {
     "sha256": "0e90b260e4bfe97879d7e5bd54e6f35ce38a27bbff27bf7afd1ba15d3011e089",
     "source": "android-platform-external-boringssl",
@@ -105,6 +1070,16 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-system-core/android-platform-system-core_10.0.0+r36.orig.tar.xz",
     "version": "1:10.0.0+r36-9"
   },
+  "android-sdk-libsparse-utils.deb": {
+    "files": {
+      "simg2img": "bin/simg2img"
+    },
+    "package": "android-sdk-libsparse-utils",
+    "sha256": "ffe18477c7be7e02ef0283bd8a4cbe30bf023b01a29475b98b58dfb2de8bff82",
+    "source": "android-platform-system-core",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-system-core/android-sdk-libsparse-utils_10.0.0+r36-9_amd64.deb",
+    "version": "1:10.0.0+r36-9"
+  },
   "annotated_types-0.8.0-py3-none-any.whl": {
     "license": "MIT",
     "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
@@ -134,12 +1109,84 @@
     "version": "2.4.0",
     "wheel": "arpy"
   },
+  "at-spi2-atk_2.38.0-3.debian.tar.xz": {
+    "sha256": "4209f16cfb970c97320fb9842604edf4c3ea362de29ba0b00e22543b023838f2",
+    "source": "at-spi2-atk",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/at-spi2-atk/at-spi2-atk_2.38.0-3.debian.tar.xz",
+    "version": "2.38.0-3"
+  },
+  "at-spi2-atk_2.38.0-3.dsc": {
+    "sha256": "10decc2dc684dd907314f79e231c796408c91910c6b63f8accd516cb09a79b9b",
+    "source": "at-spi2-atk",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/at-spi2-atk/at-spi2-atk_2.38.0-3.dsc",
+    "version": "2.38.0-3"
+  },
+  "at-spi2-atk_2.38.0.orig.tar.xz": {
+    "sha256": "cfa008a5af822b36ae6287f18182c40c91dd699c55faa38605881ed175ca464f",
+    "source": "at-spi2-atk",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/at-spi2-atk/at-spi2-atk_2.38.0.orig.tar.xz",
+    "version": "2.38.0-3"
+  },
+  "at-spi2-core_2.44.0-3.debian.tar.xz": {
+    "sha256": "60c996f063bb9722c729aa191b9e7a0ef51e479872544cf008d613ddb6a22c6d",
+    "source": "at-spi2-core",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/at-spi2-core/at-spi2-core_2.44.0-3.debian.tar.xz",
+    "version": "2.44.0-3"
+  },
+  "at-spi2-core_2.44.0-3.dsc": {
+    "sha256": "a1fc91ef1d34305678f7a2223810c8631ab65b87b77b767d1a1352f48a9df02b",
+    "source": "at-spi2-core",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/at-spi2-core/at-spi2-core_2.44.0-3.dsc",
+    "version": "2.44.0-3"
+  },
+  "at-spi2-core_2.44.0.orig.tar.xz": {
+    "sha256": "7eee3cf285b089060fd6b6e51b3eb2cacf752cca3a082c7f4c2c5ab841e51353",
+    "source": "at-spi2-core",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/at-spi2-core/at-spi2-core_2.44.0.orig.tar.xz",
+    "version": "2.44.0-3"
+  },
+  "atk1.0_2.36.0-3build1.debian.tar.xz": {
+    "sha256": "2122335c9ac1e98a959766838fbb4b0dfefdcda8b89ddb6a34286655e33ac646",
+    "source": "atk1.0",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/atk1.0/atk1.0_2.36.0-3build1.debian.tar.xz",
+    "version": "2.36.0-3build1"
+  },
+  "atk1.0_2.36.0-3build1.dsc": {
+    "sha256": "8ccdb950635739c256f7f986845a44fb839a70120fbc5f267d9ea785b348b73a",
+    "source": "atk1.0",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/atk1.0/atk1.0_2.36.0-3build1.dsc",
+    "version": "2.36.0-3build1"
+  },
+  "atk1.0_2.36.0.orig.tar.xz": {
+    "sha256": "fb76247e369402be23f1f5c65d38a9639c1164d934e40f6a9cf3c9e96b652788",
+    "source": "atk1.0",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/atk1.0/atk1.0_2.36.0.orig.tar.xz",
+    "version": "2.36.0-3build1"
+  },
   "attrs-26.1.0-py3-none-any.whl": {
     "license": "MIT",
     "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
     "url": "https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl",
     "version": "26.1.0",
     "wheel": "attrs"
+  },
+  "avahi_0.8-5ubuntu5.6.debian.tar.xz": {
+    "sha256": "35f537c8221dd932da15bc8c6cd93248ec408a73b8cd7e78c8d98df66fe5ab8f",
+    "source": "avahi",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/avahi/avahi_0.8-5ubuntu5.6.debian.tar.xz",
+    "version": "0.8-5ubuntu5.6"
+  },
+  "avahi_0.8-5ubuntu5.6.dsc": {
+    "sha256": "b7aee6ce8ec9be3a6d8e0cffdc4c0541a2c58a6d8f8efd5507b6045d748450e9",
+    "source": "avahi",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/avahi/avahi_0.8-5ubuntu5.6.dsc",
+    "version": "0.8-5ubuntu5.6"
+  },
+  "avahi_0.8.orig.tar.gz": {
+    "sha256": "060309d7a333d38d951bc27598c677af1796934dbd98e1024e7ad8de798fedda",
+    "source": "avahi",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/avahi/avahi_0.8.orig.tar.gz",
+    "version": "0.8-5ubuntu5.6"
   },
   "babeltrace_1.5.8-2build1.debian.tar.xz": {
     "sha256": "011606f74e42c5bfa10f69da0704bbedc3bd4722ca3074ec46212eb979fe5930",
@@ -228,6 +1275,10 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/b/binutils/binutils_2.38.orig.tar.xz",
     "version": "2.38-4ubuntu2.14"
   },
+  "binwalk-src": {
+    "sha256": "06f595719417b70a592580258ed980237892eadc198e02363201abe6ca59e49a",
+    "url": "https://codeload.github.com/ReFirmLabs/binwalk/tar.gz/refs/tags/v3.1.0"
+  },
   "bluez_5.64-0ubuntu1.6.debian.tar.xz": {
     "sha256": "a16f63e9f3f8ab8a6202a4e94f98919d06a8f5c833e08762df2b8dc9e2ac5525",
     "source": "bluez",
@@ -282,6 +1333,16 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/b/brotli/brotli_1.0.9.orig.tar.gz",
     "version": "1.0.9-2ubuntu0.1"
   },
+  "bzip2.deb": {
+    "files": {
+      "bzip2": "bin/bunzip2"
+    },
+    "package": "bzip2",
+    "sha256": "de495ecb37e8c64fc28548c81cffb4b79597b4f8ecf50c8511d8eb5a53527e65",
+    "source": "bzip2",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/b/bzip2/bzip2_1.0.8-5ubuntu0.1_amd64.deb",
+    "version": "1.0.8-5ubuntu0.1"
+  },
   "bzip2_1.0.8-5ubuntu0.1.debian.tar.bz2": {
     "sha256": "bf144c1281e08e7e6690d3cfa60c5167be49a993fa9d17c8ce4a9da3ce68607e",
     "source": "bzip2",
@@ -324,12 +1385,66 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/c/c-ares/c-ares_1.18.1.orig.tar.gz.asc",
     "version": "1.18.1-1ubuntu0.22.04.4"
   },
+  "cabextract.deb": {
+    "files": {
+      "cabextract": "bin/cabextract"
+    },
+    "package": "cabextract",
+    "sha256": "377342e564db998aaf982a46b329b616aa4a1dbcac0dad03b845cd7a5b47df58",
+    "source": "cabextract",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/c/cabextract/cabextract_1.9-3_amd64.deb",
+    "version": "1.9-3"
+  },
+  "cabextract_1.9-3.debian.tar.xz": {
+    "sha256": "766f6308323257e6bbc3fe9cb3b7117a87ca8e3b1287ac8e932c10dcb12e7178",
+    "source": "cabextract",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/c/cabextract/cabextract_1.9-3.debian.tar.xz",
+    "version": "1.9-3"
+  },
+  "cabextract_1.9-3.dsc": {
+    "sha256": "1dfb9064f0138754864d1da8d278dd5ac9a6205fa731be1c93610bd053241d5b",
+    "source": "cabextract",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/c/cabextract/cabextract_1.9-3.dsc",
+    "version": "1.9-3"
+  },
+  "cabextract_1.9.orig.tar.gz": {
+    "sha256": "1bbc793d83c73288acd7e28ce33ec04955a76c73bf6471424ff835d725fcc4c1",
+    "source": "cabextract",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/c/cabextract/cabextract_1.9.orig.tar.gz",
+    "version": "1.9-3"
+  },
+  "cairo_1.16.0-5ubuntu2.1.debian.tar.xz": {
+    "sha256": "bf29ca80c54f34affeffc7d356934c407e492304d42a5426ce144adc45083398",
+    "source": "cairo",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/c/cairo/cairo_1.16.0-5ubuntu2.1.debian.tar.xz",
+    "version": "1.16.0-5ubuntu2.1"
+  },
+  "cairo_1.16.0-5ubuntu2.1.dsc": {
+    "sha256": "695111fafc7dd5f2a8012efb628ed71c4aeae6b112ba4e7995aeafe7e4a609f8",
+    "source": "cairo",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/c/cairo/cairo_1.16.0-5ubuntu2.1.dsc",
+    "version": "1.16.0-5ubuntu2.1"
+  },
+  "cairo_1.16.0.orig.tar.xz": {
+    "sha256": "5e7b29b3f113ef870d1e3ecf8adf21f923396401604bda16d44be45e66052331",
+    "source": "cairo",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/c/cairo/cairo_1.16.0.orig.tar.xz",
+    "version": "1.16.0-5ubuntu2.1"
+  },
   "cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": {
     "license": "MIT-0",
     "sha256": "194cffa889098ced9976c3fc6340305e43f6303657d298da55366907c05c22d6",
     "url": "https://files.pythonhosted.org/packages/75/77/60bebf6f818bec84210ac5b6979ce4eeadce6fbbaabc9c7ab23e506d1ce5/cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
     "version": "2.1.1",
     "wheel": "cffi"
+  },
+  "chromium": {
+    "sha256": "d80a20197637712e6d93d28803e7dc24fff72e567571284d6c6c5a5f3bceff1c",
+    "url": "https://github.com/ungoogled-software/ungoogled-chromium-portablelinux/releases/download/159.0.8154.112-1/ungoogled-chromium-159.0.8154.112-1-x86_64_linux.tar.xz"
+  },
+  "chromium-src": {
+    "sha256": "51457796afcc8049d53bbf8fe297a8de5b4237882182d25803a9f121c47f616c",
+    "url": "https://codeload.github.com/ungoogled-software/ungoogled-chromium-portablelinux/tar.gz/refs/tags/159.0.8154.112-1"
   },
   "click-8.5.1-py3-none-any.whl": {
     "license": "BSD-3-Clause",
@@ -344,6 +1459,24 @@
     "url": "https://files.pythonhosted.org/packages/4f/87/ef344a9e616871f2519c22d6afcda79ddd5d35e9592d95eb6e677608d055/cryptography-50.0.2-cp39-abi3-manylinux_2_28_x86_64.whl",
     "version": "50.0.2",
     "wheel": "cryptography"
+  },
+  "cups_2.4.1op1-1ubuntu4.24.debian.tar.xz": {
+    "sha256": "664306aa3e392e74301b887bbc5e7f83fd75adb931c57d2726d82a89b7ef0b2d",
+    "source": "cups",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.1op1-1ubuntu4.24.debian.tar.xz",
+    "version": "2.4.1op1-1ubuntu4.24"
+  },
+  "cups_2.4.1op1-1ubuntu4.24.dsc": {
+    "sha256": "ee648e0be578878bb8a909b82164ff6064f4df8c958aff5e87a5c65c380fa888",
+    "source": "cups",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.1op1-1ubuntu4.24.dsc",
+    "version": "2.4.1op1-1ubuntu4.24"
+  },
+  "cups_2.4.1op1.orig.tar.gz": {
+    "sha256": "c7339f75f8d4f2dec50c673341a45fc06b6885bb6d4366d6bf59a4e6c10ae178",
+    "source": "cups",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.1op1.orig.tar.gz",
+    "version": "2.4.1op1-1ubuntu4.24"
   },
   "curl_7.81.0-1ubuntu1.33.debian.tar.xz": {
     "sha256": "d0c370b054adb1e0f2d4d519608a662fb5ffc334321cc7230ef8d4246c612080",
@@ -368,6 +1501,14 @@
     "source": "curl",
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_7.81.0.orig.tar.gz.asc",
     "version": "7.81.0-1ubuntu1.33"
+  },
+  "cutter": {
+    "sha256": "96a3af26feb29806d52e9b2639ce9d6917d6424ac2a5b991585a4e440e56eb40",
+    "url": "https://github.com/rizinorg/cutter/releases/download/v2.4.1/Cutter-v2.4.1-Linux-x86_64.AppImage"
+  },
+  "cutter-src": {
+    "sha256": "7cafc3cac74aa3e69b14d9d790e7ea88ab856e37573000f7403289ec410867ef",
+    "url": "https://github.com/rizinorg/cutter/releases/download/v2.4.1/Cutter-v2.4.1-src.tar.gz"
   },
   "cyrus-sasl2_2.1.27+dfsg2-3ubuntu1.4.debian.tar.xz": {
     "sha256": "73f3cee602a1a08e1d3eaf962ad97a907b59868f4a4383ada8e6a34d3397d643",
@@ -451,6 +1592,34 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/d/dconf/dconf_0.40.0.orig.tar.xz",
     "version": "0.40.0-3ubuntu0.1"
   },
+  "device-tree-compiler.deb": {
+    "files": {
+      "dtc": "bin/dtc"
+    },
+    "package": "device-tree-compiler",
+    "sha256": "57dfb282f956fed9e32b92849acbc00ed08feca868a5d21f95afaa75d254243b",
+    "source": "device-tree-compiler",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/d/device-tree-compiler/device-tree-compiler_1.6.1-1_amd64.deb",
+    "version": "1.6.1-1"
+  },
+  "device-tree-compiler_1.6.1-1.debian.tar.xz": {
+    "sha256": "f832abe7f03a0a0ef245fed8d9c1926770a19923ae35949094de69df0fc2e562",
+    "source": "device-tree-compiler",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/d/device-tree-compiler/device-tree-compiler_1.6.1-1.debian.tar.xz",
+    "version": "1.6.1-1"
+  },
+  "device-tree-compiler_1.6.1-1.dsc": {
+    "sha256": "0fb1627954a2dce2ade5d3718f72fbd5428bc14b114e6f1e3c30c13642d6a8c3",
+    "source": "device-tree-compiler",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/d/device-tree-compiler/device-tree-compiler_1.6.1-1.dsc",
+    "version": "1.6.1-1"
+  },
+  "device-tree-compiler_1.6.1.orig.tar.xz": {
+    "sha256": "65cec529893659a49a89740bb362f507a3b94fc8cd791e76a8d6a2b6f3203473",
+    "source": "device-tree-compiler",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/d/device-tree-compiler/device-tree-compiler_1.6.1.orig.tar.xz",
+    "version": "1.6.1-1"
+  },
   "dissect_cstruct-4.7-py3-none-any.whl": {
     "license": "Apache-2.0",
     "sha256": "0427621ce67baa3106df2dc63a320d0a7f5c2da88ba3faf2ef5886a1a6b458fd",
@@ -458,9 +1627,28 @@
     "version": "4.7",
     "wheel": "dissect-cstruct"
   },
+  "docker-cli": {
+    "sha256": "6813af07af22b513006ef8c5a06ce9de8e19342274fdd300999ebd11ef5501d9",
+    "url": "https://download.docker.com/linux/static/stable/x86_64/docker-29.10.2.tgz"
+  },
+  "docker-cli-src": {
+    "sha256": "484b866122bdd9a6487cba611b1dc8cd0fa1f5103555ea6fcfd313f3350b486b",
+    "url": "https://codeload.github.com/docker/cli/tar.gz/refs/tags/v29.10.2"
+  },
   "dotnet": {
     "sha256": "44eba45968ab7c657bb4eed34de8833c0e682703ab86d0748bb837f0e349f123",
     "url": "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-linux-x64.tar.gz"
+  },
+  "e2fsprogs.deb": {
+    "files": {
+      "debugfs": "sbin/debugfs",
+      "mke2fs": "sbin/mke2fs"
+    },
+    "package": "e2fsprogs",
+    "sha256": "d6623121853e5efa0418b76b39f994a1c48d869ed1e0e5c2da10d3cd08e5a33d",
+    "source": "e2fsprogs",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/e/e2fsprogs/e2fsprogs_1.46.5-2ubuntu1.2_amd64.deb",
+    "version": "1.46.5-2ubuntu1.2"
   },
   "e2fsprogs_1.46.5-2ubuntu1.2.debian.tar.xz": {
     "sha256": "b04fad2b12787628497127e6fab76de11c54229e08a406eba126df13f5224fdf",
@@ -546,12 +1734,116 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/f/file/file_5.41.orig.tar.gz.asc",
     "version": "1:5.41-3ubuntu0.1"
   },
+  "fontconfig_2.13.1-4.2ubuntu5.debian.tar.xz": {
+    "sha256": "15ade6954950577f355a55abcebe59f58e13df3dc616419af34ca0c19bbae0bd",
+    "source": "fontconfig",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/f/fontconfig/fontconfig_2.13.1-4.2ubuntu5.debian.tar.xz",
+    "version": "2.13.1-4.2ubuntu5"
+  },
+  "fontconfig_2.13.1-4.2ubuntu5.dsc": {
+    "sha256": "c5c3098474374f20d79e3a8c00dd849f75388af0c99b6f7ec3dfc724886c4cdd",
+    "source": "fontconfig",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/f/fontconfig/fontconfig_2.13.1-4.2ubuntu5.dsc",
+    "version": "2.13.1-4.2ubuntu5"
+  },
+  "fontconfig_2.13.1.orig.tar.bz2": {
+    "sha256": "f655dd2a986d7aa97e052261b36aa67b0a64989496361eca8d604e6414006741",
+    "source": "fontconfig",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/f/fontconfig/fontconfig_2.13.1.orig.tar.bz2",
+    "version": "2.13.1-4.2ubuntu5"
+  },
+  "freetype_2.11.1+dfsg-1ubuntu0.4.debian.tar.xz": {
+    "sha256": "16671da9ac041f3e25fc4b88d8f3a4dbae59dbd1e2565f358362ca62424f67df",
+    "source": "freetype",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/f/freetype/freetype_2.11.1+dfsg-1ubuntu0.4.debian.tar.xz",
+    "version": "2.11.1+dfsg-1ubuntu0.4"
+  },
+  "freetype_2.11.1+dfsg-1ubuntu0.4.dsc": {
+    "sha256": "502ed7709166f21aea8ffc3b7799fa72138ebdf9c2f0719b103db30f35e4f325",
+    "source": "freetype",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/f/freetype/freetype_2.11.1+dfsg-1ubuntu0.4.dsc",
+    "version": "2.11.1+dfsg-1ubuntu0.4"
+  },
+  "freetype_2.11.1+dfsg.orig-ft2demos.tar.xz": {
+    "sha256": "c60620d49d0f16d95586eb868c01b129569409e6cfdcb87a78e0482a12604672",
+    "source": "freetype",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/f/freetype/freetype_2.11.1+dfsg.orig-ft2demos.tar.xz",
+    "version": "2.11.1+dfsg-1ubuntu0.4"
+  },
+  "freetype_2.11.1+dfsg.orig-ft2demos.tar.xz.asc": {
+    "sha256": "d911a95830c50efcf60398e51db4ec307bbf4d24168377b515aded0611e977c0",
+    "source": "freetype",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/f/freetype/freetype_2.11.1+dfsg.orig-ft2demos.tar.xz.asc",
+    "version": "2.11.1+dfsg-1ubuntu0.4"
+  },
+  "freetype_2.11.1+dfsg.orig-ft2docs.tar.xz": {
+    "sha256": "755e29908093c19138a38775784b0accf7e838ffa28a25b8722b3dfe651d80fa",
+    "source": "freetype",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/f/freetype/freetype_2.11.1+dfsg.orig-ft2docs.tar.xz",
+    "version": "2.11.1+dfsg-1ubuntu0.4"
+  },
+  "freetype_2.11.1+dfsg.orig-ft2docs.tar.xz.asc": {
+    "sha256": "67cbc2f192460dc4d46129e7debe55b40a9fa6e224ffeed70b4cf397ebaccab5",
+    "source": "freetype",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/f/freetype/freetype_2.11.1+dfsg.orig-ft2docs.tar.xz.asc",
+    "version": "2.11.1+dfsg-1ubuntu0.4"
+  },
+  "freetype_2.11.1+dfsg.orig.tar.xz": {
+    "sha256": "ef93541237834445eb7ff355e7d4139d48844f9c977a485dea1316df54994473",
+    "source": "freetype",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/f/freetype/freetype_2.11.1+dfsg.orig.tar.xz",
+    "version": "2.11.1+dfsg-1ubuntu0.4"
+  },
+  "fribidi_1.0.8-2ubuntu3.1.debian.tar.xz": {
+    "sha256": "c4a0185e8b55a2520eb98575acdfbb7d42b36a1ad2b22f1c2f308a20ee3466f9",
+    "source": "fribidi",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/f/fribidi/fribidi_1.0.8-2ubuntu3.1.debian.tar.xz",
+    "version": "1.0.8-2ubuntu3.1"
+  },
+  "fribidi_1.0.8-2ubuntu3.1.dsc": {
+    "sha256": "585c32773194a19ab4e64e37e86c2d9627ba1235c496fe07544f8b8f80233160",
+    "source": "fribidi",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/f/fribidi/fribidi_1.0.8-2ubuntu3.1.dsc",
+    "version": "1.0.8-2ubuntu3.1"
+  },
+  "fribidi_1.0.8.orig.tar.bz2": {
+    "sha256": "94c7b68d86ad2a9613b4dcffe7bbeb03523d63b5b37918bdf2e4ef34195c1e6c",
+    "source": "fribidi",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/f/fribidi/fribidi_1.0.8.orig.tar.bz2",
+    "version": "1.0.8-2ubuntu3.1"
+  },
   "fs-2.4.16-py2.py3-none-any.whl": {
     "license": "See wheel metadata",
     "sha256": "660064febbccda264ae0b6bace80a8d1be9e089e0a5eb2427b7d517f9a91545c",
     "url": "https://files.pythonhosted.org/packages/b9/5c/a3d95dc1ec6cdeb032d789b552ecc76effa3557ea9186e1566df6aac18df/fs-2.4.16-py2.py3-none-any.whl",
     "version": "2.4.16",
     "wheel": "fs"
+  },
+  "gcc-12-base.deb": {
+    "files": {},
+    "package": "gcc-12-base",
+    "sha256": "9635868a03bc5bf8bd575f0b4563ea2e1203a2e325c30cfe8abe6eef1c9dcd7a",
+    "source": "gcc-12",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12-base_12.3.0-1ubuntu1~22.04.5_amd64.deb",
+    "version": "12.3.0-1ubuntu1~22.04.5"
+  },
+  "gcc-12_12.3.0-1ubuntu1~22.04.5.debian.tar.xz": {
+    "sha256": "e5546d52d169d77e5238ad0ca52b89c21a37dec7d82f937995ebe6e48c8b9331",
+    "source": "gcc-12",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0-1ubuntu1~22.04.5.debian.tar.xz",
+    "version": "12.3.0-1ubuntu1~22.04.5"
+  },
+  "gcc-12_12.3.0-1ubuntu1~22.04.5.dsc": {
+    "sha256": "b8bc4f46ece0c6b97a74e2cec54f11c4afdcd79c15cc13e60d7755467b8251b3",
+    "source": "gcc-12",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0-1ubuntu1~22.04.5.dsc",
+    "version": "12.3.0-1ubuntu1~22.04.5"
+  },
+  "gcc-12_12.3.0.orig.tar.gz": {
+    "sha256": "62b0fc89b6d41f9df2470d0fb4995f6ff5885f910518a2c6a44a6888ea5a9ea1",
+    "source": "gcc-12",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0.orig.tar.gz",
+    "version": "12.3.0-1ubuntu1~22.04.5"
   },
   "gdb.deb": {
     "files": {
@@ -625,6 +1917,30 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gmp/gmp_6.2.1+dfsg.orig.tar.xz",
     "version": "2:6.2.1+dfsg-3ubuntu1"
   },
+  "gnustep-base_1.28.0-4build1.debian.tar.xz": {
+    "sha256": "337fd392a1d842a9a0194b9d45918687c059bca05be33238f5e1ad16fef0e27f",
+    "source": "gnustep-base",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/g/gnustep-base/gnustep-base_1.28.0-4build1.debian.tar.xz",
+    "version": "1.28.0-4build1"
+  },
+  "gnustep-base_1.28.0-4build1.dsc": {
+    "sha256": "fa4c38fdfc03786c311b772b78666e2cb6786f79973adeefe5564c308bac089e",
+    "source": "gnustep-base",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/g/gnustep-base/gnustep-base_1.28.0-4build1.dsc",
+    "version": "1.28.0-4build1"
+  },
+  "gnustep-base_1.28.0.orig.tar.gz": {
+    "sha256": "c7d7c6e64ac5f5d0a4d5c4369170fc24ed503209e91935eb0e2979d1601039ed",
+    "source": "gnustep-base",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/g/gnustep-base/gnustep-base_1.28.0.orig.tar.gz",
+    "version": "1.28.0-4build1"
+  },
+  "gnustep-base_1.28.0.orig.tar.gz.asc": {
+    "sha256": "e51a47c832edfd166da1d1ed961730865755004a84acd82ecd4b7761c03ea6fc",
+    "source": "gnustep-base",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/g/gnustep-base/gnustep-base_1.28.0.orig.tar.gz.asc",
+    "version": "1.28.0-4build1"
+  },
   "gnutls28_3.7.3-4ubuntu1.9.debian.tar.xz": {
     "sha256": "dab5939b10476b56358262432f40191a5ecee941d1cda16f9ec1dd3e3ceb6314",
     "source": "gnutls28",
@@ -648,6 +1964,42 @@
     "source": "gnutls28",
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gnutls28/gnutls28_3.7.3.orig.tar.xz.asc",
     "version": "3.7.3-4ubuntu1.9"
+  },
+  "graphite2_1.3.14-1ubuntu0.1.debian.tar.xz": {
+    "sha256": "2a573bb291d53438aae7db6655e68f8544f885dc3530a1cbee8a4f7313515407",
+    "source": "graphite2",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/graphite2/graphite2_1.3.14-1ubuntu0.1.debian.tar.xz",
+    "version": "1.3.14-1ubuntu0.1"
+  },
+  "graphite2_1.3.14-1ubuntu0.1.dsc": {
+    "sha256": "fa3ded8974494bcfcec90b83cf581de1341100b83f20217f30a819e522f7c199",
+    "source": "graphite2",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/graphite2/graphite2_1.3.14-1ubuntu0.1.dsc",
+    "version": "1.3.14-1ubuntu0.1"
+  },
+  "graphite2_1.3.14.orig.tar.gz": {
+    "sha256": "7a3b342c5681921ce2e0c2496509d30b5b078399d5a7bd2358f95166d57d91df",
+    "source": "graphite2",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/graphite2/graphite2_1.3.14.orig.tar.gz",
+    "version": "1.3.14-1ubuntu0.1"
+  },
+  "harfbuzz_2.7.4-1ubuntu3.2.debian.tar.xz": {
+    "sha256": "39c75dcef97ae5b6d60fbdf2228ee040f5f7dd6fad4e18c06901cf708a1ca1cd",
+    "source": "harfbuzz",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/h/harfbuzz/harfbuzz_2.7.4-1ubuntu3.2.debian.tar.xz",
+    "version": "2.7.4-1ubuntu3.2"
+  },
+  "harfbuzz_2.7.4-1ubuntu3.2.dsc": {
+    "sha256": "6c75d24d8abd1fd901b9ffe8d4943c0837d96badd67c7c7672d5e619fc758d79",
+    "source": "harfbuzz",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/h/harfbuzz/harfbuzz_2.7.4-1ubuntu3.2.dsc",
+    "version": "2.7.4-1ubuntu3.2"
+  },
+  "harfbuzz_2.7.4.orig.tar.xz": {
+    "sha256": "6ad11d653347bd25d8317589df4e431a2de372c0cf9be3543368e07ec23bb8e7",
+    "source": "harfbuzz",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/h/harfbuzz/harfbuzz_2.7.4.orig.tar.xz",
+    "version": "2.7.4-1ubuntu3.2"
   },
   "hidapi_0.11.2-1.debian.tar.xz": {
     "sha256": "d48bc0b59f97ab9d283fc688ab30733a980a055d3f17cbe8fd4f6612f2c180e5",
@@ -810,12 +2162,76 @@
     "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
     "url": "https://raw.githubusercontent.com/Noelo-Lab/kuna/v1.1000/LICENSE"
   },
+  "kuna-notice": {
+    "sha256": "a23de4e1bd5fe3c89e74e7b3c2343b132b4461a7e25b39fda5116d3b669b35b1",
+    "url": "https://raw.githubusercontent.com/Noelo-Lab/kuna/v1.1000/NOTICE"
+  },
   "lark-1.3.1-py3-none-any.whl": {
     "license": "See wheel metadata",
     "sha256": "c629b661023a014c37da873b4ff58a817398d12635d3bbb2c5a03be7fe5d1e12",
     "url": "https://files.pythonhosted.org/packages/82/3d/14ce75ef66813643812f3093ab17e46d3a206942ce7376d31ec2d36229e7/lark-1.3.1-py3-none-any.whl",
     "version": "1.3.1",
     "wheel": "lark"
+  },
+  "libasound2.deb": {
+    "files": {
+      "libasound.so.2": "lib/x86_64-linux-gnu/libasound.so.2.0.0"
+    },
+    "package": "libasound2",
+    "sha256": "8301ed750f1e58952be1147fc8b3f86a0d491d28e49136a6dda0a0bde3f993af",
+    "source": "alsa-lib",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/alsa-lib/libasound2_1.2.6.1-1ubuntu1.4_amd64.deb",
+    "version": "1.2.6.1-1ubuntu1.4"
+  },
+  "libatk-bridge2.0-0.deb": {
+    "files": {
+      "libatk-bridge-2.0.so.0": "lib/x86_64-linux-gnu/libatk-bridge-2.0.so.0.0.0"
+    },
+    "package": "libatk-bridge2.0-0",
+    "sha256": "98924a5b376da9c075663ea61721fb0d91a55be3473c4643286491247f229b48",
+    "source": "at-spi2-atk",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/at-spi2-atk/libatk-bridge2.0-0_2.38.0-3_amd64.deb",
+    "version": "2.38.0-3"
+  },
+  "libatk1.0-0.deb": {
+    "files": {
+      "libatk-1.0.so.0": "lib/x86_64-linux-gnu/libatk-1.0.so.0.23609.1"
+    },
+    "package": "libatk1.0-0",
+    "sha256": "598b522b64a20c9a3ea44fa816b539976c39d41bf2bccd104fed49954638f0f9",
+    "source": "atk1.0",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/atk1.0/libatk1.0-0_2.36.0-3build1_amd64.deb",
+    "version": "2.36.0-3build1"
+  },
+  "libatspi2.0-0.deb": {
+    "files": {
+      "libatspi.so.0": "lib/x86_64-linux-gnu/libatspi.so.0.0.1"
+    },
+    "package": "libatspi2.0-0",
+    "sha256": "93b243e9d8fb3de9ba78251cf3dec2c6b66836ea7329ae4026981ce8dda62de4",
+    "source": "at-spi2-core",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/at-spi2-core/libatspi2.0-0_2.44.0-3_amd64.deb",
+    "version": "2.44.0-3"
+  },
+  "libavahi-client3.deb": {
+    "files": {
+      "libavahi-client.so.3": "lib/x86_64-linux-gnu/libavahi-client.so.3.2.9"
+    },
+    "package": "libavahi-client3",
+    "sha256": "8e37ae1e9b89f0190ab0086159f1847b0bd48aba32eba230944dd66d4d98c0a6",
+    "source": "avahi",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/avahi/libavahi-client3_0.8-5ubuntu5.6_amd64.deb",
+    "version": "0.8-5ubuntu5.6"
+  },
+  "libavahi-common3.deb": {
+    "files": {
+      "libavahi-common.so.3": "lib/x86_64-linux-gnu/libavahi-common.so.3.5.4"
+    },
+    "package": "libavahi-common3",
+    "sha256": "409769bf767fa0aa6cb19eff87056181dddb51713f2926d82684919571ca9894",
+    "source": "avahi",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/avahi/libavahi-common3_0.8-5ubuntu5.6_amd64.deb",
+    "version": "0.8-5ubuntu5.6"
   },
   "libbabeltrace1.deb": {
     "files": {
@@ -934,6 +2350,16 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/c/c-ares/libc-ares2_1.18.1-1ubuntu0.22.04.4_amd64.deb",
     "version": "1.18.1-1ubuntu0.22.04.4"
   },
+  "libcairo2.deb": {
+    "files": {
+      "libcairo.so.2": "lib/x86_64-linux-gnu/libcairo.so.2.11600.0"
+    },
+    "package": "libcairo2",
+    "sha256": "096c5309b8fb37aeb32636f13c58309005ef4aa73aaa4c4299c2e824c1fbd359",
+    "source": "cairo",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/c/cairo/libcairo2_1.16.0-5ubuntu2.1_amd64.deb",
+    "version": "1.16.0-5ubuntu2.1"
+  },
   "libcap2.deb": {
     "files": {
       "libcap.so.2": "lib/x86_64-linux-gnu/libcap.so.2.44"
@@ -992,6 +2418,16 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/b/binutils/libctf0_2.38-4ubuntu2.14_amd64.deb",
     "version": "2.38-4ubuntu2.14"
   },
+  "libcups2.deb": {
+    "files": {
+      "libcups.so.2": "lib/x86_64-linux-gnu/libcups.so.2"
+    },
+    "package": "libcups2",
+    "sha256": "a62b3ef0425265cc4bd1dde68de7ba593a7155c59ec5e21cd3ac9344166394ff",
+    "source": "cups",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/c/cups/libcups2_2.4.1op1-1ubuntu4.24_amd64.deb",
+    "version": "2.4.1op1-1ubuntu4.24"
+  },
   "libcurl3-gnutls.deb": {
     "files": {
       "libcurl-gnutls.so.4": "lib/x86_64-linux-gnu/libcurl-gnutls.so.4.7.0"
@@ -1001,6 +2437,34 @@
     "source": "curl",
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/c/curl/libcurl3-gnutls_7.81.0-1ubuntu1.33_amd64.deb",
     "version": "7.81.0-1ubuntu1.33"
+  },
+  "libdatrie1.deb": {
+    "files": {
+      "libdatrie.so.1": "lib/x86_64-linux-gnu/libdatrie.so.1.4.0"
+    },
+    "package": "libdatrie1",
+    "sha256": "7203107da01abcaf8f88db41e4ccc949285e20326edacdfe59ebb321a16026a0",
+    "source": "libdatrie",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libd/libdatrie/libdatrie1_0.2.13-2_amd64.deb",
+    "version": "0.2.13-2"
+  },
+  "libdatrie_0.2.13-2.debian.tar.xz": {
+    "sha256": "3f341eb067c5365345e0a416a3c835a8e785c3220aca27c8fb2a01499d0214e9",
+    "source": "libdatrie",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libd/libdatrie/libdatrie_0.2.13-2.debian.tar.xz",
+    "version": "0.2.13-2"
+  },
+  "libdatrie_0.2.13-2.dsc": {
+    "sha256": "d359689deccfa654ab844d6e955fff5e826d9a5dc9a74408d1b6a095f78ab0e5",
+    "source": "libdatrie",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libd/libdatrie/libdatrie_0.2.13-2.dsc",
+    "version": "0.2.13-2"
+  },
+  "libdatrie_0.2.13.orig.tar.xz": {
+    "sha256": "12231bb2be2581a7f0fb9904092d24b0ed2a271a16835071ed97bed65267f4be",
+    "source": "libdatrie",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libd/libdatrie/libdatrie_0.2.13.orig.tar.xz",
+    "version": "0.2.13-2"
   },
   "libdb5.3.deb": {
     "files": {
@@ -1042,6 +2506,50 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/e/elfutils/libdebuginfod1_0.186-1ubuntu0.2_amd64.deb",
     "version": "0.186-1ubuntu0.2"
   },
+  "libdrm2.deb": {
+    "files": {
+      "libdrm.so.2": "lib/x86_64-linux-gnu/libdrm.so.2.4.0"
+    },
+    "package": "libdrm2",
+    "sha256": "555925f1caedfd98d89bae3bc11b4fe3401c2c4817dbbafcab25e1144582e946",
+    "source": "libdrm",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libd/libdrm/libdrm2_2.4.113-2~ubuntu0.22.04.1_amd64.deb",
+    "version": "2.4.113-2~ubuntu0.22.04.1"
+  },
+  "libdrm_2.4.113-2~ubuntu0.22.04.1.debian.tar.xz": {
+    "sha256": "cb1ee404ce432906c306a5a2fa8bcadcae42bf1adc91c434dfd7d1e26aa272c0",
+    "source": "libdrm",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libd/libdrm/libdrm_2.4.113-2~ubuntu0.22.04.1.debian.tar.xz",
+    "version": "2.4.113-2~ubuntu0.22.04.1"
+  },
+  "libdrm_2.4.113-2~ubuntu0.22.04.1.dsc": {
+    "sha256": "51aca908b4884d500158077ff66ee0aabbdd1b1ada5271321b25d425eabd1c3e",
+    "source": "libdrm",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libd/libdrm/libdrm_2.4.113-2~ubuntu0.22.04.1.dsc",
+    "version": "2.4.113-2~ubuntu0.22.04.1"
+  },
+  "libdrm_2.4.113.orig.tar.xz": {
+    "sha256": "7fd7eb2967f63beb4606f22d50e277d993480d05ef75dd88a9bd8e677323e5e1",
+    "source": "libdrm",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libd/libdrm/libdrm_2.4.113.orig.tar.xz",
+    "version": "2.4.113-2~ubuntu0.22.04.1"
+  },
+  "libdrm_2.4.113.orig.tar.xz.asc": {
+    "sha256": "105067ab75c6b05fd2d202fda83e35864e6ff21cd565302ba2228aa498c13289",
+    "source": "libdrm",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libd/libdrm/libdrm_2.4.113.orig.tar.xz.asc",
+    "version": "2.4.113-2~ubuntu0.22.04.1"
+  },
+  "libegl1.deb": {
+    "files": {
+      "libEGL.so.1": "lib/x86_64-linux-gnu/libEGL.so.1.1.0"
+    },
+    "package": "libegl1",
+    "sha256": "4a35c0e925e15a076e7ce11d7c76f8ecb16615fc347c2c09afa4c205a7ca8ec4",
+    "source": "libglvnd",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libg/libglvnd/libegl1_1.4.0-1_amd64.deb",
+    "version": "1.4.0-1"
+  },
   "libelf1.deb": {
     "files": {
       "libelf.so.1": "lib/x86_64-linux-gnu/libelf-0.186.so"
@@ -1061,6 +2569,17 @@
     "source": "expat",
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/e/expat/libexpat1_2.4.7-1ubuntu0.14_amd64.deb",
     "version": "2.4.7-1ubuntu0.14"
+  },
+  "libext2fs2.deb": {
+    "files": {
+      "libe2p.so.2": "lib/x86_64-linux-gnu/libe2p.so.2.3",
+      "libext2fs.so.2": "lib/x86_64-linux-gnu/libext2fs.so.2.4"
+    },
+    "package": "libext2fs2",
+    "sha256": "4883114ed51508d27e06030d78ac8348e01c92d50fcf1069bb5582786ff82633",
+    "source": "e2fsprogs",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/e/e2fsprogs/libext2fs2_1.46.5-2ubuntu1.2_amd64.deb",
+    "version": "1.46.5-2ubuntu1.2"
   },
   "libffi8.deb": {
     "files": {
@@ -1089,6 +2608,36 @@
     "source": "libffi",
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/libf/libffi/libffi_3.4.2.orig.tar.gz",
     "version": "3.4.2-4"
+  },
+  "libfontconfig1.deb": {
+    "files": {
+      "libfontconfig.so.1": "lib/x86_64-linux-gnu/libfontconfig.so.1.12.0"
+    },
+    "package": "libfontconfig1",
+    "sha256": "6be0c141aed23d9eb801658d248fd667bea2b8a9ccab4db7b596a69ffe3393fd",
+    "source": "fontconfig",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/f/fontconfig/libfontconfig1_2.13.1-4.2ubuntu5_amd64.deb",
+    "version": "2.13.1-4.2ubuntu5"
+  },
+  "libfreetype6.deb": {
+    "files": {
+      "libfreetype.so.6": "lib/x86_64-linux-gnu/libfreetype.so.6.18.1"
+    },
+    "package": "libfreetype6",
+    "sha256": "3728210ef44a7a51b3824d5c499f6fbd428584a42a65aee15794a4264c8c173a",
+    "source": "freetype",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/f/freetype/libfreetype6_2.11.1+dfsg-1ubuntu0.4_amd64.deb",
+    "version": "2.11.1+dfsg-1ubuntu0.4"
+  },
+  "libfribidi0.deb": {
+    "files": {
+      "libfribidi.so.0": "lib/x86_64-linux-gnu/libfribidi.so.0.4.0"
+    },
+    "package": "libfribidi0",
+    "sha256": "75d7d833d35a0eef11501c542bd31c0b52fc937be0fcc08384674455439223a1",
+    "source": "fribidi",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/f/fribidi/libfribidi0_1.0.8-2ubuntu3.1_amd64.deb",
+    "version": "1.0.8-2ubuntu3.1"
   },
   "libftdi1-2.deb": {
     "files": {
@@ -1124,6 +2673,16 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/libf/libftdi1/libftdi1_1.5.orig.tar.bz2.asc",
     "version": "1.5-5build3"
   },
+  "libgbm1.deb": {
+    "files": {
+      "libgbm.so.1": "lib/x86_64-linux-gnu/libgbm.so.1.0.0"
+    },
+    "package": "libgbm1",
+    "sha256": "10d37ffd63f8f98fc9a1ad5b32abc7a9da760f4ed85c806d98f10a61c17f8ef5",
+    "source": "mesa",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/m/mesa/libgbm1_23.2.1-1ubuntu3.1~22.04.4_amd64.deb",
+    "version": "23.2.1-1ubuntu3.1~22.04.4"
+  },
   "libgcrypt20.deb": {
     "files": {
       "libgcrypt.so.20": "lib/x86_64-linux-gnu/libgcrypt.so.20.3.4"
@@ -1158,6 +2717,16 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/libg/libgcrypt20/libgcrypt20_1.9.4.orig.tar.bz2.asc",
     "version": "1.9.4-3ubuntu3.3"
   },
+  "libgl1.deb": {
+    "files": {
+      "libGL.so.1": "lib/x86_64-linux-gnu/libGL.so.1.7.0"
+    },
+    "package": "libgl1",
+    "sha256": "4fb2bbff94bb1a59bbdb40041e7a8ab58db2a003a151f4055357af03f0b78666",
+    "source": "libglvnd",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libg/libglvnd/libgl1_1.4.0-1_amd64.deb",
+    "version": "1.4.0-1"
+  },
   "libglib2.0-0.deb": {
     "files": {
       "libgio-2.0.so.0": "lib/x86_64-linux-gnu/libgio-2.0.so.0.7200.4",
@@ -1171,6 +2740,44 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/glib2.0/libglib2.0-0_2.72.4-0ubuntu2.11_amd64.deb",
     "version": "2.72.4-0ubuntu2.11"
   },
+  "libglvnd0.deb": {
+    "files": {
+      "libGLdispatch.so.0": "lib/x86_64-linux-gnu/libGLdispatch.so.0.0.0"
+    },
+    "package": "libglvnd0",
+    "sha256": "6956d8be93b160b439a043141a061adfd54561d877423a956ace84d2fb3bfb4e",
+    "source": "libglvnd",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libg/libglvnd/libglvnd0_1.4.0-1_amd64.deb",
+    "version": "1.4.0-1"
+  },
+  "libglvnd_1.4.0-1.debian.tar.xz": {
+    "sha256": "65ded904d2d49ebbf4581a60e1a5bcb62c4808d712dc9d3929b4f8cbd29028a6",
+    "source": "libglvnd",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libg/libglvnd/libglvnd_1.4.0-1.debian.tar.xz",
+    "version": "1.4.0-1"
+  },
+  "libglvnd_1.4.0-1.dsc": {
+    "sha256": "d239731baa53b2e505fbd115d2895835aafc6be4d73add7e8cc47129f86a16b8",
+    "source": "libglvnd",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libg/libglvnd/libglvnd_1.4.0-1.dsc",
+    "version": "1.4.0-1"
+  },
+  "libglvnd_1.4.0.orig.tar.gz": {
+    "sha256": "1eb5c2be8d213ad5d31cfb4efbb331d42f3d9f5617c885ce7e89f572ec2bb4b8",
+    "source": "libglvnd",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libg/libglvnd/libglvnd_1.4.0.orig.tar.gz",
+    "version": "1.4.0-1"
+  },
+  "libglx0.deb": {
+    "files": {
+      "libGLX.so.0": "lib/x86_64-linux-gnu/libGLX.so.0.0.0"
+    },
+    "package": "libglx0",
+    "sha256": "950068e8a3ad3905058d21a8c870c37989e48c0a537a7c57231c277af19f5395",
+    "source": "libglvnd",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libg/libglvnd/libglx0_1.4.0-1_amd64.deb",
+    "version": "1.4.0-1"
+  },
   "libgmp10.deb": {
     "files": {
       "libgmp.so.10": "lib/x86_64-linux-gnu/libgmp.so.10.4.1"
@@ -1180,6 +2787,16 @@
     "source": "gmp",
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gmp/libgmp10_6.2.1+dfsg-3ubuntu1_amd64.deb",
     "version": "2:6.2.1+dfsg-3ubuntu1"
+  },
+  "libgnustep-base1.28.deb": {
+    "files": {
+      "libgnustep-base.so.1.28": "lib/libgnustep-base.so.1.28.0"
+    },
+    "package": "libgnustep-base1.28",
+    "sha256": "5ce87e6087c7cd02235d66e11a9671d67e03baf4e1190324fdc5e9cf3e3ea33d",
+    "source": "gnustep-base",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/g/gnustep-base/libgnustep-base1.28_1.28.0-4build1_amd64.deb",
+    "version": "1.28.0-4build1"
   },
   "libgnutls30.deb": {
     "files": {
@@ -1225,6 +2842,16 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/libg/libgpg-error/libgpg-error_1.43.orig.tar.bz2.asc",
     "version": "1.43-3"
   },
+  "libgraphite2-3.deb": {
+    "files": {
+      "libgraphite2.so.3": "lib/x86_64-linux-gnu/libgraphite2.so.3.2.1"
+    },
+    "package": "libgraphite2-3",
+    "sha256": "fefc2bc510b80a7a2a8570352be4f0bf9e2d36d122d2c8316cfa008103a2a7e5",
+    "source": "graphite2",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/graphite2/libgraphite2-3_1.3.14-1ubuntu0.1_amd64.deb",
+    "version": "1.3.14-1ubuntu0.1"
+  },
   "libgssapi-krb5-2.deb": {
     "files": {
       "libgssapi_krb5.so.2": "lib/x86_64-linux-gnu/libgssapi_krb5.so.2.2"
@@ -1234,6 +2861,16 @@
     "source": "krb5",
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/k/krb5/libgssapi-krb5-2_1.19.2-2ubuntu0.13_amd64.deb",
     "version": "1.19.2-2ubuntu0.13"
+  },
+  "libharfbuzz0b.deb": {
+    "files": {
+      "libharfbuzz.so.0": "lib/x86_64-linux-gnu/libharfbuzz.so.0.20704.0"
+    },
+    "package": "libharfbuzz0b",
+    "sha256": "e895a3c842c60296549d09c2ffafb4098b853e501e28dc8de710b90357007616",
+    "source": "harfbuzz",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/h/harfbuzz/libharfbuzz0b_2.7.4-1ubuntu3.2_amd64.deb",
+    "version": "2.7.4-1ubuntu3.2"
   },
   "libhidapi-hidraw0.deb": {
     "files": {
@@ -1254,6 +2891,34 @@
     "source": "nettle",
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/n/nettle/libhogweed6_3.7.3-1build2_amd64.deb",
     "version": "3.7.3-1build2"
+  },
+  "libice6.deb": {
+    "files": {
+      "libICE.so.6": "lib/x86_64-linux-gnu/libICE.so.6.3.0"
+    },
+    "package": "libice6",
+    "sha256": "eea6d52d12ad610d70b0f70c825ed3c560dafb09f4c272e3c6b0b493d984d13f",
+    "source": "libice",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libi/libice/libice6_1.0.10-1build2_amd64.deb",
+    "version": "2:1.0.10-1build2"
+  },
+  "libice_1.0.10-1build2.diff.gz": {
+    "sha256": "49351597a9dadcd80b44d5855465cd549cc53bf6112f0b673f4d20b648187a78",
+    "source": "libice",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libi/libice/libice_1.0.10-1build2.diff.gz",
+    "version": "2:1.0.10-1build2"
+  },
+  "libice_1.0.10-1build2.dsc": {
+    "sha256": "fc406e9659864cf7772c32a166d0f784373495a0c6109adafbc16fd0f317a236",
+    "source": "libice",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libi/libice/libice_1.0.10-1build2.dsc",
+    "version": "2:1.0.10-1build2"
+  },
+  "libice_1.0.10.orig.tar.gz": {
+    "sha256": "1116bc64c772fd127a0d0c0ffa2833479905e3d3d8197740b3abd5f292f22d2d",
+    "source": "libice",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libi/libice/libice_1.0.10.orig.tar.gz",
+    "version": "2:1.0.10-1build2"
   },
   "libicu70.deb": {
     "files": {
@@ -1430,6 +3095,16 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xz-utils/liblzma5_5.2.5-2ubuntu1.2_amd64.deb",
     "version": "5.2.5-2ubuntu1.2"
   },
+  "liblzo2-2.deb": {
+    "files": {
+      "liblzo2.so.2": "lib/x86_64-linux-gnu/liblzo2.so.2.0.0"
+    },
+    "package": "liblzo2-2",
+    "sha256": "98f621d5eb3052a2468473dc3f00ac3ee451a62b85d85480575f694a5205117d",
+    "source": "lzo2",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/l/lzo2/liblzo2-2_2.10-2build3_amd64.deb",
+    "version": "2.10-2build3"
+  },
   "libmagic-mgc.deb": {
     "files": {},
     "package": "libmagic-mgc",
@@ -1511,6 +3186,34 @@
     "source": "mpfr4",
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/m/mpfr4/libmpfr6_4.1.0-3build3_amd64.deb",
     "version": "4.1.0-3build3"
+  },
+  "libmspack0.deb": {
+    "files": {
+      "libmspack.so.0": "lib/x86_64-linux-gnu/libmspack.so.0.1.0"
+    },
+    "package": "libmspack0",
+    "sha256": "f76bd518192649782eee0744b9419eefcd9c4c2c826f8a65759737593ae44cb0",
+    "source": "libmspack",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libm/libmspack/libmspack0_0.10.1-2ubuntu0.1_amd64.deb",
+    "version": "0.10.1-2ubuntu0.1"
+  },
+  "libmspack_0.10.1-2ubuntu0.1.debian.tar.xz": {
+    "sha256": "a7e44dcb28a2edeaa2084bb112a9360afd6fb7a6b5f982020fc93e7f48e1ae6e",
+    "source": "libmspack",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libm/libmspack/libmspack_0.10.1-2ubuntu0.1.debian.tar.xz",
+    "version": "0.10.1-2ubuntu0.1"
+  },
+  "libmspack_0.10.1-2ubuntu0.1.dsc": {
+    "sha256": "4b8ad61b8d1df7e83cbe85f9259762d9225afba6a91be521b2c9ae5beb7e2a53",
+    "source": "libmspack",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libm/libmspack/libmspack_0.10.1-2ubuntu0.1.dsc",
+    "version": "0.10.1-2ubuntu0.1"
+  },
+  "libmspack_0.10.1.orig.tar.xz": {
+    "sha256": "850c57442b850bf1bc0fc4ea8880903ebf2bed063c3c80782ee4626fbcb0e67d",
+    "source": "libmspack",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libm/libmspack/libmspack_0.10.1.orig.tar.xz",
+    "version": "0.10.1-2ubuntu0.1"
   },
   "libncursesw6.deb": {
     "files": {
@@ -1625,6 +3328,54 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/libn/libnsl/libnsl_1.3.0.orig.tar.xz",
     "version": "1.3.0-2build2"
   },
+  "libnspr4.deb": {
+    "files": {
+      "libnspr4.so": "lib/x86_64-linux-gnu/libnspr4.so",
+      "libplc4.so": "lib/x86_64-linux-gnu/libplc4.so",
+      "libplds4.so": "lib/x86_64-linux-gnu/libplds4.so"
+    },
+    "package": "libnspr4",
+    "sha256": "b3c96e4a61675c87f8d9655109346748847d859abc95f20493159d06b5aa30ef",
+    "source": "nspr",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/n/nspr/libnspr4_4.35-0ubuntu0.22.04.1_amd64.deb",
+    "version": "2:4.35-0ubuntu0.22.04.1"
+  },
+  "libnss3.deb": {
+    "files": {
+      "libfreeblpriv3.so": "lib/x86_64-linux-gnu/nss/libfreeblpriv3.so",
+      "libnss3.so": "lib/x86_64-linux-gnu/libnss3.so",
+      "libnssckbi.so": "lib/x86_64-linux-gnu/nss/libnssckbi.so",
+      "libnssutil3.so": "lib/x86_64-linux-gnu/libnssutil3.so",
+      "libsmime3.so": "lib/x86_64-linux-gnu/libsmime3.so",
+      "libsoftokn3.so": "lib/x86_64-linux-gnu/nss/libsoftokn3.so",
+      "libssl3.so": "lib/x86_64-linux-gnu/libssl3.so"
+    },
+    "package": "libnss3",
+    "sha256": "75f3879ab9969a930b5bf4b9229345d57e2ebe310ad8ce58c9d91393d823b236",
+    "source": "nss",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/n/nss/libnss3_3.98-0ubuntu0.22.04.5_amd64.deb",
+    "version": "2:3.98-0ubuntu0.22.04.5"
+  },
+  "libobjc4.deb": {
+    "files": {
+      "libobjc.so.4": "lib/x86_64-linux-gnu/libobjc.so.4.0.0"
+    },
+    "package": "libobjc4",
+    "sha256": "e6fd3d0f96eb422e188e4d2c73bbb0fcafc0f1eb1be40fbd8e985c4744140db9",
+    "source": "gcc-12",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/g/gcc-12/libobjc4_12.3.0-1ubuntu1~22.04.5_amd64.deb",
+    "version": "12.3.0-1ubuntu1~22.04.5"
+  },
+  "libopengl0.deb": {
+    "files": {
+      "libOpenGL.so.0": "lib/x86_64-linux-gnu/libOpenGL.so.0.0.0"
+    },
+    "package": "libopengl0",
+    "sha256": "486473b82c475d8137d2a061adb22fbcd1d681936e9d85a3ca7f8b4b83e2ccde",
+    "source": "libglvnd",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libg/libglvnd/libopengl0_1.4.0-1_amd64.deb",
+    "version": "1.4.0-1"
+  },
   "libp11-kit0.deb": {
     "files": {
       "libp11-kit.so.0": "lib/x86_64-linux-gnu/libp11-kit.so.0.3.0"
@@ -1634,6 +3385,16 @@
     "source": "p11-kit",
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/p/p11-kit/libp11-kit0_0.24.0-6ubuntu0.1_amd64.deb",
     "version": "0.24.0-6ubuntu0.1"
+  },
+  "libpango-1.0-0.deb": {
+    "files": {
+      "libpango-1.0.so.0": "lib/x86_64-linux-gnu/libpango-1.0.so.0.5000.6"
+    },
+    "package": "libpango-1.0-0",
+    "sha256": "b96ec830cb891617efd81ea60e9055ba8c54149c4fccbf6a949b0cda3244e7b0",
+    "source": "pango1.0",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/p/pango1.0/libpango-1.0-0_1.50.6+ds-2ubuntu1.1_amd64.deb",
+    "version": "1.50.6+ds-2ubuntu1.1"
   },
   "libpcap0.8.deb": {
     "files": {
@@ -1688,6 +3449,44 @@
     "source": "pcre3",
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/p/pcre3/libpcre3_8.39-13ubuntu0.22.04.1_amd64.deb",
     "version": "2:8.39-13ubuntu0.22.04.1"
+  },
+  "libpixman-1-0.deb": {
+    "files": {
+      "libpixman-1.so.0": "lib/x86_64-linux-gnu/libpixman-1.so.0.40.0"
+    },
+    "package": "libpixman-1-0",
+    "sha256": "ebcd65ac9bff8412e07d9d54f754d832169de71f1744bdb2ca10744bb5554e73",
+    "source": "pixman",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/p/pixman/libpixman-1-0_0.40.0-1ubuntu0.22.04.1_amd64.deb",
+    "version": "0.40.0-1ubuntu0.22.04.1"
+  },
+  "libpng1.6_1.6.37-3ubuntu0.7.debian.tar.xz": {
+    "sha256": "f92774b9bd5037b7e40755ee96223abc3244c64f8de09d66430dddc60e6e5f45",
+    "source": "libpng1.6",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libp/libpng1.6/libpng1.6_1.6.37-3ubuntu0.7.debian.tar.xz",
+    "version": "1.6.37-3ubuntu0.7"
+  },
+  "libpng1.6_1.6.37-3ubuntu0.7.dsc": {
+    "sha256": "99d52ac4ad74f8b5f61964bc2d50e287db814862727da2b396654e7197201368",
+    "source": "libpng1.6",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libp/libpng1.6/libpng1.6_1.6.37-3ubuntu0.7.dsc",
+    "version": "1.6.37-3ubuntu0.7"
+  },
+  "libpng1.6_1.6.37.orig.tar.gz": {
+    "sha256": "ca74a0dace179a8422187671aee97dd3892b53e168627145271cad5b5ac81307",
+    "source": "libpng1.6",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libp/libpng1.6/libpng1.6_1.6.37.orig.tar.gz",
+    "version": "1.6.37-3ubuntu0.7"
+  },
+  "libpng16-16.deb": {
+    "files": {
+      "libpng16.so.16": "lib/x86_64-linux-gnu/libpng16.so.16.37.0"
+    },
+    "package": "libpng16-16",
+    "sha256": "f0e18c46205e6b1bf9eb20ed97037c128f03cf27c1ff818f442a9cc173f8a002",
+    "source": "libpng1.6",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libp/libpng1.6/libpng16-16_1.6.37-3ubuntu0.7_amd64.deb",
+    "version": "1.6.37-3ubuntu0.7"
   },
   "libprocps8.deb": {
     "files": {
@@ -1895,6 +3694,34 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/universe/libs/libsigrokdecode/libsigrokdecode_0.5.3.orig.tar.gz",
     "version": "0.5.3-2ubuntu1"
   },
+  "libsm6.deb": {
+    "files": {
+      "libSM.so.6": "lib/x86_64-linux-gnu/libSM.so.6.0.1"
+    },
+    "package": "libsm6",
+    "sha256": "e652e286a79d9e8e15189d79b290bdce20aca83651f3dfed1b9b7dc0bbf0702f",
+    "source": "libsm",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libs/libsm/libsm6_1.2.3-1build2_amd64.deb",
+    "version": "2:1.2.3-1build2"
+  },
+  "libsm_1.2.3-1build2.diff.gz": {
+    "sha256": "b9eb691f1e3318f2ed9ed9fe41b6a7a9a3211f0ce841db9758dc26ef7d235121",
+    "source": "libsm",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libs/libsm/libsm_1.2.3-1build2.diff.gz",
+    "version": "2:1.2.3-1build2"
+  },
+  "libsm_1.2.3-1build2.dsc": {
+    "sha256": "4a2858b92120d7613865c4bcc072eb61004a4f1c721ee22df3a8629e089cdbb2",
+    "source": "libsm",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libs/libsm/libsm_1.2.3-1build2.dsc",
+    "version": "2:1.2.3-1build2"
+  },
+  "libsm_1.2.3.orig.tar.gz": {
+    "sha256": "1e92408417cb6c6c477a8a6104291001a40b3bb56a4a60608fdd9cd2c5a0f320",
+    "source": "libsm",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libs/libsm/libsm_1.2.3.orig.tar.gz",
+    "version": "2:1.2.3-1build2"
+  },
   "libsmartcols1.deb": {
     "files": {
       "libsmartcols.so.1": "lib/x86_64-linux-gnu/libsmartcols.so.1.1.0"
@@ -1962,6 +3789,16 @@
     "source": "sqlite3",
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/libsqlite3-0_3.37.2-2ubuntu0.13_amd64.deb",
     "version": "3.37.2-2ubuntu0.13"
+  },
+  "libss2.deb": {
+    "files": {
+      "libss.so.2": "lib/x86_64-linux-gnu/libss.so.2.0"
+    },
+    "package": "libss2",
+    "sha256": "d66e527ac392d885bc2f8b2db602f07476e387a451bbcfe3539b1d1f9e9f9402",
+    "source": "e2fsprogs",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/e/e2fsprogs/libss2_1.46.5-2ubuntu1.2_amd64.deb",
+    "version": "1.46.5-2ubuntu1.2"
   },
   "libssh-4.deb": {
     "files": {
@@ -2051,6 +3888,34 @@
     "source": "libtasn1-6",
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/libt/libtasn1-6/libtasn1-6_4.18.0.orig.tar.gz.asc",
     "version": "4.18.0-4ubuntu0.2"
+  },
+  "libthai0.deb": {
+    "files": {
+      "libthai.so.0": "lib/x86_64-linux-gnu/libthai.so.0.3.1"
+    },
+    "package": "libthai0",
+    "sha256": "cf035ace18e725828442635a90109a05958a2f0941eaddeac863cd0145e47f73",
+    "source": "libthai",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libt/libthai/libthai0_0.1.29-1build1_amd64.deb",
+    "version": "0.1.29-1build1"
+  },
+  "libthai_0.1.29-1build1.debian.tar.xz": {
+    "sha256": "6aede1220d716f4291b8e9ee60383b4ff3c09c2abe17982443d977c557426866",
+    "source": "libthai",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libt/libthai/libthai_0.1.29-1build1.debian.tar.xz",
+    "version": "0.1.29-1build1"
+  },
+  "libthai_0.1.29-1build1.dsc": {
+    "sha256": "1f021fa685c211d68aa2dc8b568d045480ebb40b5ca5b52181ab50000c01cfe3",
+    "source": "libthai",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libt/libthai/libthai_0.1.29-1build1.dsc",
+    "version": "0.1.29-1build1"
+  },
+  "libthai_0.1.29.orig.tar.xz": {
+    "sha256": "fc80cc7dcb50e11302b417cebd24f2d30a8b987292e77e003267b9100d0f4bcd",
+    "source": "libthai",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libt/libthai/libthai_0.1.29.orig.tar.xz",
+    "version": "0.1.29-1build1"
   },
   "libtinfo6.deb": {
     "files": {
@@ -2166,6 +4031,26 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/u/util-linux/libuuid1_2.37.2-4ubuntu3.6_amd64.deb",
     "version": "2.37.2-4ubuntu3.6"
   },
+  "libwavpack1.deb": {
+    "files": {
+      "libwavpack.so.1": "lib/x86_64-linux-gnu/libwavpack.so.1.2.3"
+    },
+    "package": "libwavpack1",
+    "sha256": "a69ff5deb6e05ce49bd5b31e9c181ec0ca34f4cede28d55dee00a4253e9fa4a8",
+    "source": "wavpack",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/w/wavpack/libwavpack1_5.4.0-1ubuntu0.1_amd64.deb",
+    "version": "5.4.0-1ubuntu0.1"
+  },
+  "libwayland-server0.deb": {
+    "files": {
+      "libwayland-server.so.0": "lib/x86_64-linux-gnu/libwayland-server.so.0.20.0"
+    },
+    "package": "libwayland-server0",
+    "sha256": "b5d514dc17edac6b93ba2476d90806337ca4afcc914952a7e78af2e5cd0c4a7b",
+    "source": "wayland",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/w/wayland/libwayland-server0_1.20.0-1ubuntu0.1_amd64.deb",
+    "version": "1.20.0-1ubuntu0.1"
+  },
   "libwireshark-data.deb": {
     "files": {},
     "package": "libwireshark-data",
@@ -2212,6 +4097,16 @@
     "sha256": "6fcad3c4020a87caad67cc4141a82372ed474c050e6eeb9d434594590760430e",
     "source": "libx11",
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libx11/libx11-6_1.7.5-1ubuntu0.4_amd64.deb",
+    "version": "2:1.7.5-1ubuntu0.4"
+  },
+  "libx11-xcb1.deb": {
+    "files": {
+      "libX11-xcb.so.1": "lib/x86_64-linux-gnu/libX11-xcb.so.1.0.0"
+    },
+    "package": "libx11-xcb1",
+    "sha256": "00260321d5b74fb472e830f5a5feeb521f43917948f1511a5bfb2ffead06e1ae",
+    "source": "libx11",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libx11/libx11-xcb1_1.7.5-1ubuntu0.4_amd64.deb",
     "version": "2:1.7.5-1ubuntu0.4"
   },
   "libx11_1.7.5-1ubuntu0.4.diff.gz": {
@@ -2272,6 +4167,146 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxau/libxau_1.0.9.orig.tar.gz.asc",
     "version": "1:1.0.9-1build5"
   },
+  "libxcb-cursor0.deb": {
+    "files": {
+      "libxcb-cursor.so.0": "lib/x86_64-linux-gnu/libxcb-cursor.so.0.0.0"
+    },
+    "package": "libxcb-cursor0",
+    "sha256": "c9b5d1ad4af57397b1bd77e0a92750e34419def134c0282a0836ae9efc07cf64",
+    "source": "xcb-util-cursor",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/x/xcb-util-cursor/libxcb-cursor0_0.1.1-4ubuntu1_amd64.deb",
+    "version": "0.1.1-4ubuntu1"
+  },
+  "libxcb-icccm4.deb": {
+    "files": {
+      "libxcb-icccm.so.4": "lib/x86_64-linux-gnu/libxcb-icccm.so.4.0.0"
+    },
+    "package": "libxcb-icccm4",
+    "sha256": "4dfe14a0ce681b823b740dabb3de84b3ce0958c9a404af61823b11f64047b0ef",
+    "source": "xcb-util-wm",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util-wm/libxcb-icccm4_0.4.1-1.1build2_amd64.deb",
+    "version": "0.4.1-1.1build2"
+  },
+  "libxcb-image0.deb": {
+    "files": {
+      "libxcb-image.so.0": "lib/x86_64-linux-gnu/libxcb-image.so.0.0.0"
+    },
+    "package": "libxcb-image0",
+    "sha256": "b52babc3b4f2aa5241cac3a7888ce3b37d25a7f18867cae180e8cd11ec945cb9",
+    "source": "xcb-util-image",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util-image/libxcb-image0_0.4.0-2_amd64.deb",
+    "version": "0.4.0-2"
+  },
+  "libxcb-keysyms1.deb": {
+    "files": {
+      "libxcb-keysyms.so.1": "lib/x86_64-linux-gnu/libxcb-keysyms.so.1.0.0"
+    },
+    "package": "libxcb-keysyms1",
+    "sha256": "1d62f96a793cc1aa0df860de3f7d83edea2fa461d97e2b3d4d7f7e7a10e55f42",
+    "source": "xcb-util-keysyms",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util-keysyms/libxcb-keysyms1_0.4.0-1build3_amd64.deb",
+    "version": "0.4.0-1build3"
+  },
+  "libxcb-randr0.deb": {
+    "files": {
+      "libxcb-randr.so.0": "lib/x86_64-linux-gnu/libxcb-randr.so.0.1.0"
+    },
+    "package": "libxcb-randr0",
+    "sha256": "39dc0f73fa3bd43f3f7755cb7d12bfd1cd59dd8966f747d66fba47dfc8652f62",
+    "source": "libxcb",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcb/libxcb-randr0_1.14-3ubuntu3_amd64.deb",
+    "version": "1.14-3ubuntu3"
+  },
+  "libxcb-render-util0.deb": {
+    "files": {
+      "libxcb-render-util.so.0": "lib/x86_64-linux-gnu/libxcb-render-util.so.0.0.0"
+    },
+    "package": "libxcb-render-util0",
+    "sha256": "f87659a2369430ed2acb1cdae54a06fa9d60727a6545594e213173ddb4377727",
+    "source": "xcb-util-renderutil",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util-renderutil/libxcb-render-util0_0.3.9-1build3_amd64.deb",
+    "version": "0.3.9-1build3"
+  },
+  "libxcb-render0.deb": {
+    "files": {
+      "libxcb-render.so.0": "lib/x86_64-linux-gnu/libxcb-render.so.0.0.0"
+    },
+    "package": "libxcb-render0",
+    "sha256": "26d331ed6e1219485dbd6a35b7c9cf552e1470f41bf2158b44a1331405f05250",
+    "source": "libxcb",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcb/libxcb-render0_1.14-3ubuntu3_amd64.deb",
+    "version": "1.14-3ubuntu3"
+  },
+  "libxcb-shape0.deb": {
+    "files": {
+      "libxcb-shape.so.0": "lib/x86_64-linux-gnu/libxcb-shape.so.0.0.0"
+    },
+    "package": "libxcb-shape0",
+    "sha256": "71666977d7aa11877d7af663231cabf4bde60b033947b83358522c6f43873b3d",
+    "source": "libxcb",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcb/libxcb-shape0_1.14-3ubuntu3_amd64.deb",
+    "version": "1.14-3ubuntu3"
+  },
+  "libxcb-shm0.deb": {
+    "files": {
+      "libxcb-shm.so.0": "lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0"
+    },
+    "package": "libxcb-shm0",
+    "sha256": "6d86c9ea2666276c862e64e8a1daa6cb1dd3e4da5ad9165eeb2507311c8a09bd",
+    "source": "libxcb",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcb/libxcb-shm0_1.14-3ubuntu3_amd64.deb",
+    "version": "1.14-3ubuntu3"
+  },
+  "libxcb-sync1.deb": {
+    "files": {
+      "libxcb-sync.so.1": "lib/x86_64-linux-gnu/libxcb-sync.so.1.0.0"
+    },
+    "package": "libxcb-sync1",
+    "sha256": "81281149575a3e2cfee5629150bd5a7e52b2c16ed0d6c86b96108b520ab154b8",
+    "source": "libxcb",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcb/libxcb-sync1_1.14-3ubuntu3_amd64.deb",
+    "version": "1.14-3ubuntu3"
+  },
+  "libxcb-util1.deb": {
+    "files": {
+      "libxcb-util.so.1": "lib/x86_64-linux-gnu/libxcb-util.so.1.0.0"
+    },
+    "package": "libxcb-util1",
+    "sha256": "237d51a378b93c1669ff193084ebeb6422fe1e2ea96c2e9a0099eac40992a345",
+    "source": "xcb-util",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util/libxcb-util1_0.4.0-1build2_amd64.deb",
+    "version": "0.4.0-1build2"
+  },
+  "libxcb-xfixes0.deb": {
+    "files": {
+      "libxcb-xfixes.so.0": "lib/x86_64-linux-gnu/libxcb-xfixes.so.0.0.0"
+    },
+    "package": "libxcb-xfixes0",
+    "sha256": "c5fdfad628e4ccdc663fcb391d72a2510a8788dc680c070c76cea3e501791756",
+    "source": "libxcb",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcb/libxcb-xfixes0_1.14-3ubuntu3_amd64.deb",
+    "version": "1.14-3ubuntu3"
+  },
+  "libxcb-xinerama0.deb": {
+    "files": {
+      "libxcb-xinerama.so.0": "lib/x86_64-linux-gnu/libxcb-xinerama.so.0.0.0"
+    },
+    "package": "libxcb-xinerama0",
+    "sha256": "0d7d1ef5223fc37167efb6278492eca57bd5ebf7fd0c60b5cbd8af1962a7d79d",
+    "source": "libxcb",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcb/libxcb-xinerama0_1.14-3ubuntu3_amd64.deb",
+    "version": "1.14-3ubuntu3"
+  },
+  "libxcb-xkb1.deb": {
+    "files": {
+      "libxcb-xkb.so.1": "lib/x86_64-linux-gnu/libxcb-xkb.so.1.0.0"
+    },
+    "package": "libxcb-xkb1",
+    "sha256": "4cf69af3ff6a60b63f9f6ea6e7d27471114c6bcbcf3f981f7b88f361029e5eb8",
+    "source": "libxcb",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcb/libxcb-xkb1_1.14-3ubuntu3_amd64.deb",
+    "version": "1.14-3ubuntu3"
+  },
   "libxcb1.deb": {
     "files": {
       "libxcb.so.1": "lib/x86_64-linux-gnu/libxcb.so.1.1.0"
@@ -2300,6 +4335,34 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcb/libxcb_1.14.orig.tar.gz",
     "version": "1.14-3ubuntu3"
   },
+  "libxcomposite1.deb": {
+    "files": {
+      "libXcomposite.so.1": "lib/x86_64-linux-gnu/libXcomposite.so.1.0.0"
+    },
+    "package": "libxcomposite1",
+    "sha256": "1e3d7e7b53149f6fff92e1fbf4203b61301ca4e251b2949a34bf788dd999621f",
+    "source": "libxcomposite",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcomposite/libxcomposite1_0.4.5-1build2_amd64.deb",
+    "version": "1:0.4.5-1build2"
+  },
+  "libxcomposite_0.4.5-1build2.diff.gz": {
+    "sha256": "c3a90d54f1ae62644620f4ca627d2eff8aae873a742fc03703b23cbdcc72b11f",
+    "source": "libxcomposite",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcomposite/libxcomposite_0.4.5-1build2.diff.gz",
+    "version": "1:0.4.5-1build2"
+  },
+  "libxcomposite_0.4.5-1build2.dsc": {
+    "sha256": "3aa647834419c277fd6ed4f147bd7d45dd27d5792cc873d7e3e24e001c6bc454",
+    "source": "libxcomposite",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcomposite/libxcomposite_0.4.5-1build2.dsc",
+    "version": "1:0.4.5-1build2"
+  },
+  "libxcomposite_0.4.5.orig.tar.gz": {
+    "sha256": "581c7fc0f41a99af38b1c36b9be64bc13ef3f60091cd3f01105bbc7c01617d6c",
+    "source": "libxcomposite",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcomposite/libxcomposite_0.4.5.orig.tar.gz",
+    "version": "1:0.4.5-1build2"
+  },
   "libxcrypt_4.4.27-1.debian.tar.xz": {
     "sha256": "92565f123e1e3bd5ebc53bc6b50dda46dc30e952fd02bb5b081bf9c113b733e8",
     "source": "libxcrypt",
@@ -2317,6 +4380,62 @@
     "source": "libxcrypt",
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcrypt/libxcrypt_4.4.27.orig.tar.xz",
     "version": "1:4.4.27-1"
+  },
+  "libxcursor1.deb": {
+    "files": {
+      "libXcursor.so.1": "lib/x86_64-linux-gnu/libXcursor.so.1.0.2"
+    },
+    "package": "libxcursor1",
+    "sha256": "4ea5fa73bc989f5b8cbeecfdb650e142920859837279d0a64891cb80aff9dfc8",
+    "source": "libxcursor",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcursor/libxcursor1_1.2.0-2build4_amd64.deb",
+    "version": "1:1.2.0-2build4"
+  },
+  "libxcursor_1.2.0-2build4.debian.tar.xz": {
+    "sha256": "43324de8c31d3171dddff36d9851ed98a6855207edd3a42669db0c3222c6cb39",
+    "source": "libxcursor",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcursor/libxcursor_1.2.0-2build4.debian.tar.xz",
+    "version": "1:1.2.0-2build4"
+  },
+  "libxcursor_1.2.0-2build4.dsc": {
+    "sha256": "7b6034e80109880f1b9e4cd8f2500b896362ef9e7dfc42a4bd79888e5a73628a",
+    "source": "libxcursor",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcursor/libxcursor_1.2.0-2build4.dsc",
+    "version": "1:1.2.0-2build4"
+  },
+  "libxcursor_1.2.0.orig.tar.gz": {
+    "sha256": "ad5b2574fccaa4c3fa67b9874fbed863d29ad230c784e9a08b20692418f6a1f8",
+    "source": "libxcursor",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcursor/libxcursor_1.2.0.orig.tar.gz",
+    "version": "1:1.2.0-2build4"
+  },
+  "libxdamage1.deb": {
+    "files": {
+      "libXdamage.so.1": "lib/x86_64-linux-gnu/libXdamage.so.1.1.0"
+    },
+    "package": "libxdamage1",
+    "sha256": "a705af86334b9c219e5f50e21e5bc51bfbf8b8189ca88d4fcafff734de81a503",
+    "source": "libxdamage",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxdamage/libxdamage1_1.1.5-2build2_amd64.deb",
+    "version": "1:1.1.5-2build2"
+  },
+  "libxdamage_1.1.5-2build2.debian.tar.xz": {
+    "sha256": "0f4579b386bb5a4f7a06ac5fad32ca1542d5dc064af2fedc666c21aa5a2a7b83",
+    "source": "libxdamage",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxdamage/libxdamage_1.1.5-2build2.debian.tar.xz",
+    "version": "1:1.1.5-2build2"
+  },
+  "libxdamage_1.1.5-2build2.dsc": {
+    "sha256": "ad5237d02bbec58be007d1a9b4f771bec5694ccbdf8801941299c05d9ab9d2f5",
+    "source": "libxdamage",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxdamage/libxdamage_1.1.5-2build2.dsc",
+    "version": "1:1.1.5-2build2"
+  },
+  "libxdamage_1.1.5.orig.tar.gz": {
+    "sha256": "630ec53abb8c2d6dac5cd9f06c1f73ffb4a3167f8118fdebd77afd639dbc2019",
+    "source": "libxdamage",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxdamage/libxdamage_1.1.5.orig.tar.gz",
+    "version": "1:1.1.5-2build2"
   },
   "libxdmcp6.deb": {
     "files": {
@@ -2346,6 +4465,134 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxdmcp/libxdmcp_1.1.3.orig.tar.gz",
     "version": "1:1.1.3-0ubuntu5"
   },
+  "libxext6.deb": {
+    "files": {
+      "libXext.so.6": "lib/x86_64-linux-gnu/libXext.so.6.4.0"
+    },
+    "package": "libxext6",
+    "sha256": "875ec849749511dff61c8cc5a775f6f93427b9c3f392fdcec6925f14428e89cd",
+    "source": "libxext",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxext/libxext6_1.3.4-1build1_amd64.deb",
+    "version": "2:1.3.4-1build1"
+  },
+  "libxext_1.3.4-1build1.diff.gz": {
+    "sha256": "0efc1abad5202351c44a469fc91cc0eea3836e302884d9f6b2a29436f94d7498",
+    "source": "libxext",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxext/libxext_1.3.4-1build1.diff.gz",
+    "version": "2:1.3.4-1build1"
+  },
+  "libxext_1.3.4-1build1.dsc": {
+    "sha256": "0b0d4395cbcbbdb5aa60677524b9dea7fbcbb9b32d03a892095a1c666fd65f4a",
+    "source": "libxext",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxext/libxext_1.3.4-1build1.dsc",
+    "version": "2:1.3.4-1build1"
+  },
+  "libxext_1.3.4.orig.tar.gz": {
+    "sha256": "8ef0789f282826661ff40a8eef22430378516ac580167da35cc948be9041aac1",
+    "source": "libxext",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxext/libxext_1.3.4.orig.tar.gz",
+    "version": "2:1.3.4-1build1"
+  },
+  "libxfixes3.deb": {
+    "files": {
+      "libXfixes.so.3": "lib/x86_64-linux-gnu/libXfixes.so.3.1.0"
+    },
+    "package": "libxfixes3",
+    "sha256": "f627555440060edf19801d77d369c99547cf47123fe4e30c5bdb8b664f0b4467",
+    "source": "libxfixes",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxfixes/libxfixes3_6.0.0-1_amd64.deb",
+    "version": "1:6.0.0-1"
+  },
+  "libxfixes_6.0.0-1.diff.gz": {
+    "sha256": "55ea9197ba72c33de59a396437f24b8ccdf387832fad200768931f6276dccb93",
+    "source": "libxfixes",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxfixes/libxfixes_6.0.0-1.diff.gz",
+    "version": "1:6.0.0-1"
+  },
+  "libxfixes_6.0.0-1.dsc": {
+    "sha256": "b202607cf98f13ed33c7c5e23f9b82aa010527114a70488e283710b875741edf",
+    "source": "libxfixes",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxfixes/libxfixes_6.0.0-1.dsc",
+    "version": "1:6.0.0-1"
+  },
+  "libxfixes_6.0.0.orig.tar.gz": {
+    "sha256": "82045da5625350838390c9440598b90d69c882c324ca92f73af9f0e992cb57c7",
+    "source": "libxfixes",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxfixes/libxfixes_6.0.0.orig.tar.gz",
+    "version": "1:6.0.0-1"
+  },
+  "libxfixes_6.0.0.orig.tar.gz.asc": {
+    "sha256": "e5598f42aa32140936c7772ab4d99ba35ecb859c29adc1703bb51440e7a54928",
+    "source": "libxfixes",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxfixes/libxfixes_6.0.0.orig.tar.gz.asc",
+    "version": "1:6.0.0-1"
+  },
+  "libxi6.deb": {
+    "files": {
+      "libXi.so.6": "lib/x86_64-linux-gnu/libXi.so.6.1.0"
+    },
+    "package": "libxi6",
+    "sha256": "201fc6c6d8fa44d024ba5114731baa76f10753e97f0414012364db8b337a59fb",
+    "source": "libxi",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxi/libxi6_1.8-1ubuntu0.2_amd64.deb",
+    "version": "2:1.8-1ubuntu0.2"
+  },
+  "libxi_1.8-1ubuntu0.2.diff.gz": {
+    "sha256": "ed8b9549b5248c76500f8c3520a367aad43cdd3316f4bb54356b2625ef8f22f5",
+    "source": "libxi",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxi/libxi_1.8-1ubuntu0.2.diff.gz",
+    "version": "2:1.8-1ubuntu0.2"
+  },
+  "libxi_1.8-1ubuntu0.2.dsc": {
+    "sha256": "34127d0c174d8872e8f230c9be6e1c06a6cf73c4165b170223228ac7ae574439",
+    "source": "libxi",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxi/libxi_1.8-1ubuntu0.2.dsc",
+    "version": "2:1.8-1ubuntu0.2"
+  },
+  "libxi_1.8.orig.tar.gz": {
+    "sha256": "c80fd200a1190e4406bb4cc6958839d9651638cb47fa546a595d4bebcd3b9e2d",
+    "source": "libxi",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxi/libxi_1.8.orig.tar.gz",
+    "version": "2:1.8-1ubuntu0.2"
+  },
+  "libxkbcommon-x11-0.deb": {
+    "files": {
+      "libxkbcommon-x11.so.0": "lib/x86_64-linux-gnu/libxkbcommon-x11.so.0.0.0"
+    },
+    "package": "libxkbcommon-x11-0",
+    "sha256": "e29c40fab6e0f055218aee4c7e60cd61ea82283229d7ac7ac02e226e92a5b0d5",
+    "source": "libxkbcommon",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxkbcommon/libxkbcommon-x11-0_1.4.0-1_amd64.deb",
+    "version": "1.4.0-1"
+  },
+  "libxkbcommon0.deb": {
+    "files": {
+      "libxkbcommon.so.0": "lib/x86_64-linux-gnu/libxkbcommon.so.0.0.0"
+    },
+    "package": "libxkbcommon0",
+    "sha256": "a0470edb237d52b71ad41f755c043164abed01423585ed5ea19525b3baaf84f7",
+    "source": "libxkbcommon",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxkbcommon/libxkbcommon0_1.4.0-1_amd64.deb",
+    "version": "1.4.0-1"
+  },
+  "libxkbcommon_1.4.0-1.debian.tar.xz": {
+    "sha256": "401ae56e00755d1159c8dd0495dabdf39fa1108fa0cfb234f033f3452bf0c5d4",
+    "source": "libxkbcommon",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxkbcommon/libxkbcommon_1.4.0-1.debian.tar.xz",
+    "version": "1.4.0-1"
+  },
+  "libxkbcommon_1.4.0-1.dsc": {
+    "sha256": "d3bf81d0ca57558675733bb6f0388592ef61705de204c91a6c0056fe673523b2",
+    "source": "libxkbcommon",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxkbcommon/libxkbcommon_1.4.0-1.dsc",
+    "version": "1.4.0-1"
+  },
+  "libxkbcommon_1.4.0.orig.tar.xz": {
+    "sha256": "106cec5263f9100a7e79b5f7220f889bc78e7d7ffc55d2b6fdb1efefb8024031",
+    "source": "libxkbcommon",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxkbcommon/libxkbcommon_1.4.0.orig.tar.xz",
+    "version": "1.4.0-1"
+  },
   "libxml2.deb": {
     "files": {
       "libxml2.so.2": "lib/x86_64-linux-gnu/libxml2.so.2.9.13"
@@ -2374,6 +4621,96 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxml2/libxml2_2.9.13+dfsg.orig.tar.xz",
     "version": "2.9.13+dfsg-1ubuntu0.14"
   },
+  "libxrandr2.deb": {
+    "files": {
+      "libXrandr.so.2": "lib/x86_64-linux-gnu/libXrandr.so.2.2.0"
+    },
+    "package": "libxrandr2",
+    "sha256": "5fbce1f1ec150c715fd83eeef5626363580218db09cedc8ac888b172476b0c82",
+    "source": "libxrandr",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxrandr/libxrandr2_1.5.2-1build1_amd64.deb",
+    "version": "2:1.5.2-1build1"
+  },
+  "libxrandr_1.5.2-1build1.diff.gz": {
+    "sha256": "4f25a8166fd07cba3ff4af6b6f65f7afedaa45ab926bbd7319044e4d5cd7a791",
+    "source": "libxrandr",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxrandr/libxrandr_1.5.2-1build1.diff.gz",
+    "version": "2:1.5.2-1build1"
+  },
+  "libxrandr_1.5.2-1build1.dsc": {
+    "sha256": "835d990e0f8adbdcf4ec8850133fb6c863e5123c91f90b9bcb1e266c8f0ed1a0",
+    "source": "libxrandr",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxrandr/libxrandr_1.5.2-1build1.dsc",
+    "version": "2:1.5.2-1build1"
+  },
+  "libxrandr_1.5.2.orig.tar.gz": {
+    "sha256": "3f10813ab355e7a09f17e147d61b0ce090d898a5ea5b5519acd0ef68675dcf8e",
+    "source": "libxrandr",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxrandr/libxrandr_1.5.2.orig.tar.gz",
+    "version": "2:1.5.2-1build1"
+  },
+  "libxrender1.deb": {
+    "files": {
+      "libXrender.so.1": "lib/x86_64-linux-gnu/libXrender.so.1.3.0"
+    },
+    "package": "libxrender1",
+    "sha256": "ce28aa1271c0c7cfd8e86c73b38a4e9d5267f146679498baa1f8a2b0afaae6ab",
+    "source": "libxrender",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxrender/libxrender1_0.9.10-1ubuntu0.22.04.1_amd64.deb",
+    "version": "1:0.9.10-1ubuntu0.22.04.1"
+  },
+  "libxrender_0.9.10-1ubuntu0.22.04.1.diff.gz": {
+    "sha256": "d8b8253b9b4cbe87864dea3bf54ad91a1573868fb4b3de3164be79dc70be3c82",
+    "source": "libxrender",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxrender/libxrender_0.9.10-1ubuntu0.22.04.1.diff.gz",
+    "version": "1:0.9.10-1ubuntu0.22.04.1"
+  },
+  "libxrender_0.9.10-1ubuntu0.22.04.1.dsc": {
+    "sha256": "7113049265f2a07ed860806df6ed6aba416cebb88a509d3bcae49a52f81c7044",
+    "source": "libxrender",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxrender/libxrender_0.9.10-1ubuntu0.22.04.1.dsc",
+    "version": "1:0.9.10-1ubuntu0.22.04.1"
+  },
+  "libxrender_0.9.10.orig.tar.gz": {
+    "sha256": "770527cce42500790433df84ec3521e8bf095dfe5079454a92236494ab296adf",
+    "source": "libxrender",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxrender/libxrender_0.9.10.orig.tar.gz",
+    "version": "1:0.9.10-1ubuntu0.22.04.1"
+  },
+  "libxslt1.1.deb": {
+    "files": {
+      "libxslt.so.1": "lib/x86_64-linux-gnu/libxslt.so.1.1.34"
+    },
+    "package": "libxslt1.1",
+    "sha256": "5e50bc83e9365942cf63272d8a45ce71170aaf4a1a4e3c4b30f591f6194d77ef",
+    "source": "libxslt",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxslt/libxslt1.1_1.1.34-4ubuntu0.22.04.5_amd64.deb",
+    "version": "1.1.34-4ubuntu0.22.04.5"
+  },
+  "libxslt_1.1.34-4ubuntu0.22.04.5.debian.tar.xz": {
+    "sha256": "76d7caee2003cc8a22efa91f08355eb862a61e084230f3af1174a19f5d4c766a",
+    "source": "libxslt",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxslt/libxslt_1.1.34-4ubuntu0.22.04.5.debian.tar.xz",
+    "version": "1.1.34-4ubuntu0.22.04.5"
+  },
+  "libxslt_1.1.34-4ubuntu0.22.04.5.dsc": {
+    "sha256": "03d304f3e4a3ea6c651054f96df1de69f7b8c77cb5f45d8b1e9204f77a80b675",
+    "source": "libxslt",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxslt/libxslt_1.1.34-4ubuntu0.22.04.5.dsc",
+    "version": "1.1.34-4ubuntu0.22.04.5"
+  },
+  "libxslt_1.1.34.orig.tar.gz": {
+    "sha256": "98b1bd46d6792925ad2dfe9a87452ea2adebf69dcb9919ffd55bf926a7f93f7f",
+    "source": "libxslt",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxslt/libxslt_1.1.34.orig.tar.gz",
+    "version": "1.1.34-4ubuntu0.22.04.5"
+  },
+  "libxslt_1.1.34.orig.tar.gz.asc": {
+    "sha256": "673d1477552bdd5b0cc665704e77ca70e6be5d2f257e6a5a341c846719d747cf",
+    "source": "libxslt",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxslt/libxslt_1.1.34.orig.tar.gz.asc",
+    "version": "1.1.34-4ubuntu0.22.04.5"
+  },
   "libxxhash0.deb": {
     "files": {
       "libxxhash.so.0": "lib/x86_64-linux-gnu/libxxhash.so.0.8.1"
@@ -2383,6 +4720,34 @@
     "source": "xxhash",
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xxhash/libxxhash0_0.8.1-1_amd64.deb",
     "version": "0.8.1-1"
+  },
+  "libyaml-0-2.deb": {
+    "files": {
+      "libyaml-0.so.2": "lib/x86_64-linux-gnu/libyaml-0.so.2.0.6"
+    },
+    "package": "libyaml-0-2",
+    "sha256": "b137d89a463b671383b6eaec404a494c8bd630a4adb79fc059c3aa48af170dcb",
+    "source": "libyaml",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/liby/libyaml/libyaml-0-2_0.2.2-1build2_amd64.deb",
+    "version": "0.2.2-1build2"
+  },
+  "libyaml_0.2.2-1build2.debian.tar.xz": {
+    "sha256": "ff6e1e630dc8620d6cabfd9f6dd78826ee13261c925626f9ff36941604387680",
+    "source": "libyaml",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/liby/libyaml/libyaml_0.2.2-1build2.debian.tar.xz",
+    "version": "0.2.2-1build2"
+  },
+  "libyaml_0.2.2-1build2.dsc": {
+    "sha256": "69924ec5e8d7bc2b4a0e5d530c437af0b069b40a65527c6e587723f34da93d40",
+    "source": "libyaml",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/liby/libyaml/libyaml_0.2.2-1build2.dsc",
+    "version": "0.2.2-1build2"
+  },
+  "libyaml_0.2.2.orig.tar.gz": {
+    "sha256": "689ef3ebdecfa81f3789ccd2481acc81fc0f22f3f5c947eed95c4c0802e356b8",
+    "source": "libyaml",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/liby/libyaml/libyaml_0.2.2.orig.tar.gz",
+    "version": "0.2.2-1build2"
   },
   "libyara8.deb": {
     "files": {
@@ -2482,6 +4847,16 @@
     "version": "4.4.5",
     "wheel": "lz4"
   },
+  "lz4.deb": {
+    "files": {
+      "lz4": "bin/lz4"
+    },
+    "package": "lz4",
+    "sha256": "4d1ead8ba32f4bb6583f1e006cccbbf7c98f76aba37f61b5d5bcc13b4426be29",
+    "source": "lz4",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/l/lz4/lz4_1.9.3-2build2_amd64.deb",
+    "version": "1.9.3-2build2"
+  },
   "lz4_1.9.3-2build2.debian.tar.xz": {
     "sha256": "46e79943d637f60be3a8c1e5edaba8890599e0fdcc2a58462e4eb194f1e56352",
     "source": "lz4",
@@ -2507,9 +4882,83 @@
     "version": "0.2.6",
     "wheel": "lzallright"
   },
+  "lziprecover.deb": {
+    "files": {
+      "lziprecover": "bin/lzip.lziprecover"
+    },
+    "package": "lziprecover",
+    "sha256": "5442d9020aedd97df092182b7e0eebb1674353f4d9d97fa47c57d45609675b22",
+    "source": "lziprecover",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/l/lziprecover/lziprecover_1.23-1_amd64.deb",
+    "version": "1.23-1"
+  },
+  "lziprecover_1.23-1.debian.tar.xz": {
+    "sha256": "045cefbaf61e83d00568d57ff916f7da617a15a0c304ebec7a6f5438f8dd5937",
+    "source": "lziprecover",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/l/lziprecover/lziprecover_1.23-1.debian.tar.xz",
+    "version": "1.23-1"
+  },
+  "lziprecover_1.23-1.dsc": {
+    "sha256": "616d099bbf30c866a90a8e5dd29d854751c15fdc3b0a3ee9fdc40bc07c39dc70",
+    "source": "lziprecover",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/l/lziprecover/lziprecover_1.23-1.dsc",
+    "version": "1.23-1"
+  },
+  "lziprecover_1.23.orig.tar.xz": {
+    "sha256": "49d332a028d11596f268fe449184b0434a045600ef79c7749ff51af5701e0b68",
+    "source": "lziprecover",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/l/lziprecover/lziprecover_1.23.orig.tar.xz",
+    "version": "1.23-1"
+  },
   "lzma": {
     "sha256": "e77a0bd21b0993ca12ca86086249ae6b9556a14dfcdd396a13f83e49912935ab",
     "url": "https://registry.npmjs.org/@napi-rs/lzma-linux-x64-gnu/-/lzma-linux-x64-gnu-1.5.3.tgz"
+  },
+  "lzo2_2.10-2build3.debian.tar.xz": {
+    "sha256": "1cba624c726c06c86bf793f8ee74df86babe7d87ab241b4cc22c00336d0b84b2",
+    "source": "lzo2",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/l/lzo2/lzo2_2.10-2build3.debian.tar.xz",
+    "version": "2.10-2build3"
+  },
+  "lzo2_2.10-2build3.dsc": {
+    "sha256": "2fcc08dbae1659cbc0650ec2ffff91a67680d3a73409467b2ce822bd373a876f",
+    "source": "lzo2",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/l/lzo2/lzo2_2.10-2build3.dsc",
+    "version": "2.10-2build3"
+  },
+  "lzo2_2.10.orig.tar.gz": {
+    "sha256": "c0f892943208266f9b6543b3ae308fab6284c5c90e627931446fb49b4221a072",
+    "source": "lzo2",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/l/lzo2/lzo2_2.10.orig.tar.gz",
+    "version": "2.10-2build3"
+  },
+  "lzop.deb": {
+    "files": {
+      "lzop": "bin/lzop"
+    },
+    "package": "lzop",
+    "sha256": "0467c35167c1e442187168a9c31159853bf80cb5de24a6bea852a84654098cdf",
+    "source": "lzop",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/l/lzop/lzop_1.04-2build2_amd64.deb",
+    "version": "1.04-2build2"
+  },
+  "lzop_1.04-2build2.debian.tar.xz": {
+    "sha256": "f99d95f8ba1b0ba1da53dc1895e1984264606b2918241cb4de47f97f0ca4ab97",
+    "source": "lzop",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/l/lzop/lzop_1.04-2build2.debian.tar.xz",
+    "version": "1.04-2build2"
+  },
+  "lzop_1.04-2build2.dsc": {
+    "sha256": "ade5b79f498e08a0e708533710e0f724fe1381f1e9a8fb431a5c01eb42e682d1",
+    "source": "lzop",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/l/lzop/lzop_1.04-2build2.dsc",
+    "version": "1.04-2build2"
+  },
+  "lzop_1.04.orig.tar.gz": {
+    "sha256": "7e72b62a8a60aff5200a047eea0773a8fb205caf7acbe1774d95147f305a2f41",
+    "source": "lzop",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/l/lzop/lzop_1.04.orig.tar.gz",
+    "version": "1.04-2build2"
   },
   "markdown-3.10.3-py3-none-any.whl": {
     "license": "BSD-3-Clause",
@@ -2531,6 +4980,24 @@
     "url": "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl",
     "version": "0.1.2",
     "wheel": "mdurl"
+  },
+  "mesa_23.2.1-1ubuntu3.1~22.04.4.diff.gz": {
+    "sha256": "a870171e601fc9bf99751ce315bacf68a0d57fe4f386a22626111be5dac572c0",
+    "source": "mesa",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/m/mesa/mesa_23.2.1-1ubuntu3.1~22.04.4.diff.gz",
+    "version": "23.2.1-1ubuntu3.1~22.04.4"
+  },
+  "mesa_23.2.1-1ubuntu3.1~22.04.4.dsc": {
+    "sha256": "b59a9239b335cf6096a799bb5aecf5d664762882f9ada30d79ed893dbda259df",
+    "source": "mesa",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/m/mesa/mesa_23.2.1-1ubuntu3.1~22.04.4.dsc",
+    "version": "23.2.1-1ubuntu3.1~22.04.4"
+  },
+  "mesa_23.2.1.orig.tar.gz": {
+    "sha256": "c1458ab511b87d60644b2c46d67f7d9d5c0e3db691db6aae11762b1cc5b43ca0",
+    "source": "mesa",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/m/mesa/mesa_23.2.1.orig.tar.gz",
+    "version": "23.2.1-1ubuntu3.1~22.04.4"
   },
   "mitmdump": {
     "sha256": "f7b4237f5702f6cd21357fe6e4680a7e905f8f9b816b872230d018ea696c34d5",
@@ -2662,6 +5129,42 @@
     "sha256": "6c172a9ab6718f7b801fb5a7bd486af2ee5e32758086a04b84fcce2aa77095e6",
     "url": "https://nodejs.org/dist/v24.22.1/node-v24.22.1-linux-x64.tar.xz"
   },
+  "nspr_4.35-0ubuntu0.22.04.1.debian.tar.xz": {
+    "sha256": "ca95603d43cdef386939b16bcdeecc43084c484afd7a7fec0cbb76aef6115ab1",
+    "source": "nspr",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/n/nspr/nspr_4.35-0ubuntu0.22.04.1.debian.tar.xz",
+    "version": "2:4.35-0ubuntu0.22.04.1"
+  },
+  "nspr_4.35-0ubuntu0.22.04.1.dsc": {
+    "sha256": "5f08dc54402d4344c1645d065850d601dc63922358f5b5acafc35d57a42a7287",
+    "source": "nspr",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/n/nspr/nspr_4.35-0ubuntu0.22.04.1.dsc",
+    "version": "2:4.35-0ubuntu0.22.04.1"
+  },
+  "nspr_4.35.orig.tar.gz": {
+    "sha256": "7ea3297ea5969b5d25a5dd8d47f2443cda88e9ee746301f6e1e1426f8a6abc8f",
+    "source": "nspr",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/n/nspr/nspr_4.35.orig.tar.gz",
+    "version": "2:4.35-0ubuntu0.22.04.1"
+  },
+  "nss_3.98-0ubuntu0.22.04.5.debian.tar.xz": {
+    "sha256": "478a701d771141d8529232cea72344e1d47a37c875a998e8544ae26fc8cc3b78",
+    "source": "nss",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/n/nss/nss_3.98-0ubuntu0.22.04.5.debian.tar.xz",
+    "version": "2:3.98-0ubuntu0.22.04.5"
+  },
+  "nss_3.98-0ubuntu0.22.04.5.dsc": {
+    "sha256": "0eb8720621d107ae7f11ab5b7e32313a92e5c3cb5842439b5ae83d48491d147d",
+    "source": "nss",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/n/nss/nss_3.98-0ubuntu0.22.04.5.dsc",
+    "version": "2:3.98-0ubuntu0.22.04.5"
+  },
+  "nss_3.98.orig.tar.gz": {
+    "sha256": "f549cc33d35c0601674bfacf7c6ad683c187595eb4125b423238d3e9aa4209ce",
+    "source": "nss",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/n/nss/nss_3.98.orig.tar.gz",
+    "version": "2:3.98-0ubuntu0.22.04.5"
+  },
   "openldap_2.5.20+dfsg-0ubuntu0.22.04.1.debian.tar.xz": {
     "sha256": "0b4bcc1c310064bc60c7521d9097ff0dcb80156a72aab4010c6437ee9600c57d",
     "source": "openldap",
@@ -2722,6 +5225,89 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/p/p11-kit/p11-kit_0.24.0.orig.tar.xz.asc",
     "version": "0.24.0-6ubuntu0.1"
   },
+  "p7zip-full.deb": {
+    "files": {
+      "7z": "lib/p7zip/7z",
+      "7z.so": "lib/p7zip/7z.so"
+    },
+    "package": "p7zip-full",
+    "sha256": "8d84ac7b0fd3ca45a80c52a88ad2a44de8b680d3c0db22e11cf265d862c287bf",
+    "source": "p7zip",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/p/p7zip/p7zip-full_16.02+dfsg-8_amd64.deb",
+    "version": "16.02+dfsg-8"
+  },
+  "p7zip.deb": {
+    "files": {},
+    "package": "p7zip",
+    "sha256": "37c809e01934f3d7cc1607ec242d7adca2a59147a147004c680f070ec845d5bd",
+    "source": "p7zip",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/p/p7zip/p7zip_16.02+dfsg-8_amd64.deb",
+    "version": "16.02+dfsg-8"
+  },
+  "p7zip_16.02+dfsg-8.debian.tar.xz": {
+    "sha256": "01217dca1667af0de48935a51dc46aad442e6ebcac799d714101b7edf9651eb5",
+    "source": "p7zip",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/p/p7zip/p7zip_16.02+dfsg-8.debian.tar.xz",
+    "version": "16.02+dfsg-8"
+  },
+  "p7zip_16.02+dfsg-8.dsc": {
+    "sha256": "b65fe78ab1ed27c26dc5fb0e51ba3df655a9059eb2a7fbd272946af9c4ef7914",
+    "source": "p7zip",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/p/p7zip/p7zip_16.02+dfsg-8.dsc",
+    "version": "16.02+dfsg-8"
+  },
+  "p7zip_16.02+dfsg.orig.tar.xz": {
+    "sha256": "50adee7a4259e3492d8b68dfd12bda0ed27e615193a16f10af296f23dc831b14",
+    "source": "p7zip",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/p/p7zip/p7zip_16.02+dfsg.orig.tar.xz",
+    "version": "16.02+dfsg-8"
+  },
+  "pango1.0_1.50.6+ds-2ubuntu1.1.debian.tar.xz": {
+    "sha256": "10dfd674efdc630efaa9a72c64e36f81157f270d744c648a4dc0c1d9a0f44670",
+    "source": "pango1.0",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/p/pango1.0/pango1.0_1.50.6+ds-2ubuntu1.1.debian.tar.xz",
+    "version": "1.50.6+ds-2ubuntu1.1"
+  },
+  "pango1.0_1.50.6+ds-2ubuntu1.1.dsc": {
+    "sha256": "09a3561a2c0ef1b5c853f7092616669a6dd7eadd61c18ad4bf30912f071b7568",
+    "source": "pango1.0",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/p/pango1.0/pango1.0_1.50.6+ds-2ubuntu1.1.dsc",
+    "version": "1.50.6+ds-2ubuntu1.1"
+  },
+  "pango1.0_1.50.6+ds.orig.tar.xz": {
+    "sha256": "70f0323d6270ee12e8ae14a2959b7227088e3146801d09309558bebb1f2f9df7",
+    "source": "pango1.0",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/p/pango1.0/pango1.0_1.50.6+ds.orig.tar.xz",
+    "version": "1.50.6+ds-2ubuntu1.1"
+  },
+  "partclone.deb": {
+    "files": {
+      "partclone.restore": "sbin/partclone.restore"
+    },
+    "package": "partclone",
+    "sha256": "95321ef2e603310ecd466aeded67100d5816b34756ee85888013d497ba70db0b",
+    "source": "partclone",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/p/partclone/partclone_0.3.17+dfsg-1build2_amd64.deb",
+    "version": "0.3.17+dfsg-1build2"
+  },
+  "partclone_0.3.17+dfsg-1build2.debian.tar.xz": {
+    "sha256": "81c96d283bfe38df98cf51a80e455091fb49e1b78ca2bc26dcc68432f7ae4e14",
+    "source": "partclone",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/p/partclone/partclone_0.3.17+dfsg-1build2.debian.tar.xz",
+    "version": "0.3.17+dfsg-1build2"
+  },
+  "partclone_0.3.17+dfsg-1build2.dsc": {
+    "sha256": "12471459251ed33c63c862ff21076cbb082c8f0e7e1be643f5abf8846efca400",
+    "source": "partclone",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/p/partclone/partclone_0.3.17+dfsg-1build2.dsc",
+    "version": "0.3.17+dfsg-1build2"
+  },
+  "partclone_0.3.17+dfsg.orig.tar.xz": {
+    "sha256": "a05b16673a265c592a0d1e45a3f282d50e15f1c6b45191daddd31e23a842d2c5",
+    "source": "partclone",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/p/partclone/partclone_0.3.17+dfsg.orig.tar.xz",
+    "version": "0.3.17+dfsg-1build2"
+  },
   "pcre2_10.39-3ubuntu0.2.diff.gz": {
     "sha256": "f9556f6ed5c4c9b883079d81014872d0d12f3149c8f4f90ed24d13c57968ab4c",
     "source": "pcre2",
@@ -2757,6 +5343,24 @@
     "source": "pcre3",
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/p/pcre3/pcre3_8.39.orig.tar.bz2",
     "version": "2:8.39-13ubuntu0.22.04.1"
+  },
+  "pixman_0.40.0-1ubuntu0.22.04.1.diff.gz": {
+    "sha256": "687d499fdc3cc752d308e5dfdb38048df6a238cdd4b341b504ec6dd45a0763e7",
+    "source": "pixman",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/p/pixman/pixman_0.40.0-1ubuntu0.22.04.1.diff.gz",
+    "version": "0.40.0-1ubuntu0.22.04.1"
+  },
+  "pixman_0.40.0-1ubuntu0.22.04.1.dsc": {
+    "sha256": "83b2ae547a01139e41a50a104a16186defaa2a627c632e247d45637177f1a90e",
+    "source": "pixman",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/p/pixman/pixman_0.40.0-1ubuntu0.22.04.1.dsc",
+    "version": "0.40.0-1ubuntu0.22.04.1"
+  },
+  "pixman_0.40.0.orig.tar.gz": {
+    "sha256": "6d200dec3740d9ec4ec8d1180e25779c00bc749f94278c8b9021f5534db223fc",
+    "source": "pixman",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/p/pixman/pixman_0.40.0.orig.tar.gz",
+    "version": "0.40.0-1ubuntu0.22.04.1"
   },
   "plotext-5.3.2-py3-none-any.whl": {
     "license": "See wheel metadata",
@@ -2848,6 +5452,798 @@
     "url": "https://files.pythonhosted.org/packages/e3/f6/804a6de37f4a9ab300dfb1542245240c925da9862125adfad9b8fecc8352/pyperscan-0.3.0-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
     "version": "0.3.0",
     "wheel": "pyperscan"
+  },
+  "pypi-a2a_sdk-0.3.26.tar.gz": {
+    "sdist": "a2a-sdk",
+    "sha256": "44068e2d037afbb07ab899267439e9bc7eaa7ac2af94f1e8b239933c993ad52d",
+    "url": "https://files.pythonhosted.org/packages/be/97/a6840e01795b182ce751ca165430d46459927cde9bfab838087cbb24aef7/a2a_sdk-0.3.26.tar.gz",
+    "version": "0.3.26"
+  },
+  "pypi-agentenv_framework-0.9.1485.tar.gz": {
+    "sdist": "agentenv-framework",
+    "sha256": "0bca4fa22c3622ee42040007b1a7057bd2975c605928d96ecce3754be79631f5",
+    "url": "https://files.pythonhosted.org/packages/e8/6a/b95e52f65fa4f67e9b07c0179ad2544472bd60d713270707cbf0d1cb2fbe/agentenv_framework-0.9.1485.tar.gz",
+    "version": "0.9.1485"
+  },
+  "pypi-agentenv_framework_protocol-0.1.500.tar.gz": {
+    "sdist": "agentenv-framework-protocol",
+    "sha256": "65fecfd812fc5f1c012579fbbfad4208698ab4f0de16bba950f766268736c73a",
+    "url": "https://files.pythonhosted.org/packages/d1/b0/ea15861c3508c1b7bdde35238f676d8b8e0309e9424d61cf410f7571febb/agentenv_framework_protocol-0.1.500.tar.gz",
+    "version": "0.1.500"
+  },
+  "pypi-aiohappyeyeballs-2.7.1.tar.gz": {
+    "sdist": "aiohappyeyeballs",
+    "sha256": "065665c041c42a5938ed220bdcd7230f22527fbec085e1853d2402c8a3615d9d",
+    "url": "https://files.pythonhosted.org/packages/ce/f4/eec0465c2f67b2664688d0240b3212d5196fd89e741df67ddb81f8d35658/aiohappyeyeballs-2.7.1.tar.gz",
+    "version": "2.7.1"
+  },
+  "pypi-aiohttp-3.14.5.tar.gz": {
+    "sdist": "aiohttp",
+    "sha256": "5558a7f5a05af9ecf744af91e5baefc436f93c9333e656c27ec253f9a6bbe178",
+    "url": "https://files.pythonhosted.org/packages/6c/4c/bdccd81e9ee225b69c60e7766c9a5b05364f118f4d383713b89a682d772d/aiohttp-3.14.5.tar.gz",
+    "version": "3.14.5"
+  },
+  "pypi-aiosignal-1.4.0.tar.gz": {
+    "sdist": "aiosignal",
+    "sha256": "f47eecd9468083c2029cc99945502cb7708b082c232f9aca65da147157b251c7",
+    "url": "https://files.pythonhosted.org/packages/61/62/06741b579156360248d1ec624842ad0edf697050bbaf7c3e46394e106ad1/aiosignal-1.4.0.tar.gz",
+    "version": "1.4.0"
+  },
+  "pypi-annotated_doc-0.0.7.tar.gz": {
+    "sdist": "annotated-doc",
+    "sha256": "0a30ef8f5322a4173720ae6712dc9a5e58f5a19868f3f167b4b5778db066c2b5",
+    "url": "https://files.pythonhosted.org/packages/0b/7d/bdbf3062e5dae31da8b3de1e3269110beb93d268df4a7f6d22b167c6cee0/annotated_doc-0.0.7.tar.gz",
+    "version": "0.0.7"
+  },
+  "pypi-annotated_types-0.8.0.tar.gz": {
+    "sdist": "annotated-types",
+    "sha256": "13b2beaad985e05e2d6407ee4c4f35590b11f8d693a258a561055cac8f64cab7",
+    "url": "https://files.pythonhosted.org/packages/5f/56/a8120250d128bed162cd73c76d45f6ef9991f3e068f62a8ee060afa3104a/annotated_types-0.8.0.tar.gz",
+    "version": "0.8.0"
+  },
+  "pypi-annotated_types-0.9.0.tar.gz": {
+    "sdist": "annotated-types",
+    "sha256": "11f17b0eb9a5cfd57c449c85cc6e642cd0f741ed77b0f9edd66b90d1b693aeb4",
+    "url": "https://files.pythonhosted.org/packages/e6/03/54b10bdbc876e04212438dcc5701ed3f5baa5c4ad0ab0af981ffb2479754/annotated_types-0.9.0.tar.gz",
+    "version": "0.9.0"
+  },
+  "pypi-anyio-4.17.0.tar.gz": {
+    "sdist": "anyio",
+    "sha256": "2515199c94f945303809de7ec0437b677bee5d6e3900542e3b2d3c437aa39a87",
+    "url": "https://files.pythonhosted.org/packages/ce/19/fa55962e25ecd5e897310590262162001f34e4e3b2f411864d1da59e66e1/anyio-4.17.0.tar.gz",
+    "version": "4.17.0"
+  },
+  "pypi-appdirs-1.4.4.tar.gz": {
+    "sdist": "appdirs",
+    "sha256": "7d5d0167b2b1ba821647616af46a749d1c653740dd0d2415100fe26e27afdf41",
+    "url": "https://files.pythonhosted.org/packages/d7/d8/05696357e0311f5b5c316d7b95f46c669dd9c15aaeecbb48c7d0aeb88c40/appdirs-1.4.4.tar.gz",
+    "version": "1.4.4"
+  },
+  "pypi-arpy-2.4.0.tar.gz": {
+    "sdist": "arpy",
+    "sha256": "e2ce13869a2df98b420adeaf7429b63796e8c000969d2dfe471854c0be3d9a54",
+    "url": "https://files.pythonhosted.org/packages/40/9d/1febb3091ab01710abb1628194f3c0f5d97f7e5c97f3fbcdaf55e30bdd4b/arpy-2.4.0.tar.gz",
+    "version": "2.4.0"
+  },
+  "pypi-attrs-26.1.0.tar.gz": {
+    "sdist": "attrs",
+    "sha256": "d03ceb89cb322a8fd706d4fb91940737b6642aa36998fe130a9bc96c985eff32",
+    "url": "https://files.pythonhosted.org/packages/9a/8e/82a0fe20a541c03148528be8cac2408564a6c9a0cc7e9171802bc1d26985/attrs-26.1.0.tar.gz",
+    "version": "26.1.0"
+  },
+  "pypi-av-19.1.0.tar.gz": {
+    "sdist": "av",
+    "sha256": "ad3b5d28670c1fe1ea8d4754f723ed9a05748fc882ff1af41455c9c76e6262b8",
+    "url": "https://files.pythonhosted.org/packages/63/8f/2fde0455ca6da60fbb9a6f0e0d6b90f969ebd017207ffe83f4b5991513aa/av-19.1.0.tar.gz",
+    "version": "19.1.0"
+  },
+  "pypi-backports_zstd-1.9.0.tar.gz": {
+    "sdist": "backports-zstd",
+    "sha256": "18d072683dbfb748642acb90a42a115d67486892828ef39601d1ccd35e7bbe66",
+    "url": "https://files.pythonhosted.org/packages/8e/e5/241430e573ebe55e03d2d1405b2c9e61a79ced7a0220046f870f25c039b8/backports_zstd-1.9.0.tar.gz",
+    "version": "1.9.0"
+  },
+  "pypi-bracex-3.4.tar.gz": {
+    "sdist": "bracex",
+    "sha256": "97b698bd66691da354db9b8886070376ca7d42b104de2b520c67d251eeffbff8",
+    "url": "https://files.pythonhosted.org/packages/e5/26/46723beea0b22496e0f7aa45652d931ee6fcbe4b50b48b9ce5a5eeb30914/bracex-3.4.tar.gz",
+    "version": "3.4"
+  },
+  "pypi-cbor2-6.4.0.tar.gz": {
+    "sdist": "cbor2",
+    "sha256": "40201870aff8f1e75cff17d5ea28c3aad48bc2c593ccbb1efb2870d7951af919",
+    "url": "https://files.pythonhosted.org/packages/73/60/881ff272e0d3fb91f15291eb9a9791dc7ff80402d083d45ab68b27768221/cbor2-6.4.0.tar.gz",
+    "version": "6.4.0"
+  },
+  "pypi-certifi-2026.11.20.tar.gz": {
+    "sdist": "certifi",
+    "sha256": "af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e",
+    "url": "https://files.pythonhosted.org/packages/51/33/4cd27639502f010084bcef7a2036391dd637439901341ce1a530f36f6e51/certifi-2026.11.20.tar.gz",
+    "version": "2026.11.20"
+  },
+  "pypi-cffi-2.1.1.tar.gz": {
+    "sdist": "cffi",
+    "sha256": "dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be",
+    "url": "https://files.pythonhosted.org/packages/9e/ef/008a1939e372c06329a3fce4279c02f328488f3526744906eeec3da7ad5f/cffi-2.1.1.tar.gz",
+    "version": "2.1.1"
+  },
+  "pypi-charset_normalizer-3.5.3.tar.gz": {
+    "sdist": "charset-normalizer",
+    "sha256": "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff",
+    "url": "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz",
+    "version": "3.5.3"
+  },
+  "pypi-click-8.5.1.tar.gz": {
+    "sdist": "click",
+    "sha256": "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4",
+    "url": "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz",
+    "version": "8.5.1"
+  },
+  "pypi-connectrpc-0.11.1.tar.gz": {
+    "sdist": "connectrpc",
+    "sha256": "18277f7838847b4271ca38d40c7d2387b5a2ea6a29f240689c19e1ec84aaff66",
+    "url": "https://files.pythonhosted.org/packages/8b/b5/63e14ab9d4d4cc58818562db4120a35fa7454e3035633da41bdc6b712abd/connectrpc-0.11.1.tar.gz",
+    "version": "0.11.1"
+  },
+  "pypi-cryptography-50.0.2.tar.gz": {
+    "sdist": "cryptography",
+    "sha256": "7b46165bb56eb4704e2eaaf86f3c940d19154535d9b0ca7d6d590b04060e00d5",
+    "url": "https://files.pythonhosted.org/packages/9d/af/182eb91b0df3fe75c4d9f26fe70684569566745f6ba7e5c9c73a862c5252/cryptography-50.0.2.tar.gz",
+    "version": "50.0.2"
+  },
+  "pypi-cryptography-51.0.1.tar.gz": {
+    "sdist": "cryptography",
+    "sha256": "1f763c5bcb70bd3edcf94ba085ea576de3e1f8ca77703b7c06838a67762d7483",
+    "url": "https://files.pythonhosted.org/packages/e5/a7/3c9b78fd33e9c264b88fb9233dba784eb3516c892386b404f93e4cb5c68b/cryptography-51.0.1.tar.gz",
+    "version": "51.0.1"
+  },
+  "pypi-dissect_cstruct-4.7.tar.gz": {
+    "sdist": "dissect-cstruct",
+    "sha256": "4bf821a381312b9b2fdefea307f7e33548158d39d7d154f1b3007472c51a1fc4",
+    "url": "https://files.pythonhosted.org/packages/57/fe/17aa5abfc62017918e11c8f40d1f936cd9d84a4b72b0a5e99c1c75b26c64/dissect_cstruct-4.7.tar.gz",
+    "version": "4.7"
+  },
+  "pypi-distro-1.9.0.tar.gz": {
+    "sdist": "distro",
+    "sha256": "2fa77c6fd8940f116ee1d6b94a2f90b13b5ea8d019b98bc8bafdcabcdd9bdbed",
+    "url": "https://files.pythonhosted.org/packages/fc/f8/98eea607f65de6527f8a2e8885fc8015d3e6f5775df186e443e0964a11c3/distro-1.9.0.tar.gz",
+    "version": "1.9.0"
+  },
+  "pypi-dnspython-2.9.2.tar.gz": {
+    "sdist": "dnspython",
+    "sha256": "8d4d39a513e649d634004ce4d39ade2352efcea472a0247535a5c2d18a9d7ba9",
+    "url": "https://files.pythonhosted.org/packages/76/49/900383b471c645a3c397f47b3211d1fcecb3a540c98f683494cdf86b33de/dnspython-2.9.2.tar.gz",
+    "version": "2.9.2"
+  },
+  "pypi-dockerfile-parse-2.0.1.tar.gz": {
+    "sdist": "dockerfile-parse",
+    "sha256": "3184ccdc513221983e503ac00e1aa504a2aa8f84e5de673c46b0b6eee99ec7bc",
+    "url": "https://files.pythonhosted.org/packages/92/df/929ee0b5d2c8bd8d713c45e71b94ab57c7e11e322130724d54f469b2cd48/dockerfile-parse-2.0.1.tar.gz",
+    "version": "2.0.1"
+  },
+  "pypi-e2b-2.46.4.tar.gz": {
+    "sdist": "e2b",
+    "sha256": "777d35beb00194b401a6c4ac2498aa836628839649f17aae86e85920382c8f6c",
+    "url": "https://files.pythonhosted.org/packages/7d/04/3e7d3ca8abaeffcfc41d36b9d6fe3aa055cecf3b56234e051991de848b2d/e2b-2.46.4.tar.gz",
+    "version": "2.46.4"
+  },
+  "pypi-fastapi-0.170.7.tar.gz": {
+    "sdist": "fastapi",
+    "sha256": "c11e6777b6a4ea8ce7e5b0c7d726f1a4094a6338dd8199f541639053e8f69f93",
+    "url": "https://files.pythonhosted.org/packages/c3/31/de524802da09362eaabda1399df94193a42a979301bd19b5ecf011fc65e7/fastapi-0.170.7.tar.gz",
+    "version": "0.170.7"
+  },
+  "pypi-fastuuid-0.14.0.tar.gz": {
+    "sdist": "fastuuid",
+    "sha256": "178947fc2f995b38497a74172adee64fdeb8b7ec18f2a5934d037641ba265d26",
+    "url": "https://files.pythonhosted.org/packages/c3/7d/d9daedf0f2ebcacd20d599928f8913e9d2aea1d56d2d355a93bfa2b611d7/fastuuid-0.14.0.tar.gz",
+    "version": "0.14.0"
+  },
+  "pypi-filelock-4.7.0.tar.gz": {
+    "sdist": "filelock",
+    "sha256": "e8bd243a446fc6d5b72beaf66ea9c8fe861b9c9282cd22866c41e9899182c076",
+    "url": "https://files.pythonhosted.org/packages/fd/31/6a97257d2f6c287adae314ac5cdaf20fd89d700497daacbb16b9fa415b73/filelock-4.7.0.tar.gz",
+    "version": "4.7.0"
+  },
+  "pypi-frozenlist-1.8.0.tar.gz": {
+    "sdist": "frozenlist",
+    "sha256": "3ede829ed8d842f6cd48fc7081d7a41001a56f1f38603f9d49bf3020d59a31ad",
+    "url": "https://files.pythonhosted.org/packages/2d/f5/c831fac6cc817d26fd54c7eaccd04ef7e0288806943f7cc5bbf69f3ac1f0/frozenlist-1.8.0.tar.gz",
+    "version": "1.8.0"
+  },
+  "pypi-fs-2.4.16.tar.gz": {
+    "sdist": "fs",
+    "sha256": "ae97c7d51213f4b70b6a958292530289090de3a7e15841e108fbe144f069d313",
+    "url": "https://files.pythonhosted.org/packages/5d/a9/af5bfd5a92592c16cdae5c04f68187a309be8a146b528eac3c6e30edbad2/fs-2.4.16.tar.gz",
+    "version": "2.4.16"
+  },
+  "pypi-fsspec-2026.9.0.tar.gz": {
+    "sdist": "fsspec",
+    "sha256": "0f08147951c8cb31d844c3547d631053b127863b60be04cf06e121333ee0e2fe",
+    "url": "https://files.pythonhosted.org/packages/77/cd/9be253869fc42e764de7f3dedd6969af7d44ff9c3375214a3442a6f3fc08/fsspec-2026.9.0.tar.gz",
+    "version": "2026.9.0"
+  },
+  "pypi-google_api_core-2.46.2.tar.gz": {
+    "sdist": "google-api-core",
+    "sha256": "5904871e1779d85dbf44768ec8f3927c736816bc4a18ad824e2aa18e9e91623f",
+    "url": "https://files.pythonhosted.org/packages/32/28/cf3f3082e69cb8aaa230a67fd0c346e9147ae362584497ac971b6799f646/google_api_core-2.46.2.tar.gz",
+    "version": "2.46.2"
+  },
+  "pypi-google_auth-2.63.7.tar.gz": {
+    "sdist": "google-auth",
+    "sha256": "98b2b03bdd951e643512e34d3da528c1a7af85d4d2fead61512c3f5a89a3b944",
+    "url": "https://files.pythonhosted.org/packages/26/2b/92aed12f9db3d91370db1d0b6245f13a98154a1606080fdf97c6cdca41dc/google_auth-2.63.7.tar.gz",
+    "version": "2.63.7"
+  },
+  "pypi-googleapis_common_protos-1.76.0.tar.gz": {
+    "sdist": "googleapis-common-protos",
+    "sha256": "71db0e44a1d4c2dd024ebad44ca67129cc1e2892e4861df466764749d5ef8642",
+    "url": "https://files.pythonhosted.org/packages/62/b6/bc095b23a3e0d978e75c8c18cabe4c11f791837410670e4486f0d539bfba/googleapis_common_protos-1.76.0.tar.gz",
+    "version": "1.76.0"
+  },
+  "pypi-grpclib-0.4.9.tar.gz": {
+    "sdist": "grpclib",
+    "sha256": "cc589c330fa81004c6400a52a566407574498cb5b055fa927013361e21466c46",
+    "url": "https://files.pythonhosted.org/packages/5b/28/5a2c299ec82a876a252c5919aa895a6f1d1d35c96417c5ce4a4660dc3a80/grpclib-0.4.9.tar.gz",
+    "version": "0.4.9"
+  },
+  "pypi-h11-0.16.0.tar.gz": {
+    "sdist": "h11",
+    "sha256": "4e35b956cf45792e4caa5885e69fba00bdbc6ffafbfa020300e549b208ee5ff1",
+    "url": "https://files.pythonhosted.org/packages/01/ee/02a2c011bdab74c6fb3c75474d40b3052059d95df7e73351460c8588d963/h11-0.16.0.tar.gz",
+    "version": "0.16.0"
+  },
+  "pypi-h2-4.4.1.tar.gz": {
+    "sdist": "h2",
+    "sha256": "4e866ffb1a869ae14dd9b5e6beb5c24a13da0495ad72b65925ded182521c1516",
+    "url": "https://files.pythonhosted.org/packages/e7/85/7c366e69d84c17bb778fe41419e1fbcce3033d5b7ce29bbffff0a98b859f/h2-4.4.1.tar.gz",
+    "version": "4.4.1"
+  },
+  "pypi-hf_xet-1.8.2.tar.gz": {
+    "sdist": "hf-xet",
+    "sha256": "bc5440eace7757dd6353bc93e55f8b22e3c3903f26373440fb70032758f0887f",
+    "url": "https://files.pythonhosted.org/packages/57/16/670f8c1f11c6ffe28390804cb8e0164fb1db17b263e4a898633b21ef8d8b/hf_xet-1.8.2.tar.gz",
+    "version": "1.8.2"
+  },
+  "pypi-hpack-4.2.0.tar.gz": {
+    "sdist": "hpack",
+    "sha256": "0895cfa3b5531fc65fe439c05eb65144f123bf7a394fcaa56aa423548d8e45c0",
+    "url": "https://files.pythonhosted.org/packages/26/5b/fcabf6028144a8723726318b07a32c2f3314acdff6265743cf08a344b18e/hpack-4.2.0.tar.gz",
+    "version": "4.2.0"
+  },
+  "pypi-httpcore-1.0.9.tar.gz": {
+    "sdist": "httpcore",
+    "sha256": "6e34463af53fd2ab5d807f399a9b45ea31c3dfa2276f15a2c3f00afff6e176e8",
+    "url": "https://files.pythonhosted.org/packages/06/94/82699a10bca87a5556c9c59b5963f2d039dbd239f25bc2a63907a05a14cb/httpcore-1.0.9.tar.gz",
+    "version": "1.0.9"
+  },
+  "pypi-httpcore2-2.18.4.tar.gz": {
+    "sdist": "httpcore2",
+    "sha256": "f8f285fb4c43aa6225502cedc15e12f0f92f1e1db336299f0e2992df9a925458",
+    "url": "https://files.pythonhosted.org/packages/ee/c4/98a56d2345696b70ce89f794e630dffbeb5629e2aa0387f6ee8974c52f0b/httpcore2-2.18.4.tar.gz",
+    "version": "2.18.4"
+  },
+  "pypi-httpx-0.29.0.tar.gz": {
+    "sdist": "httpx",
+    "sha256": "700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593",
+    "url": "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz",
+    "version": "0.29.0"
+  },
+  "pypi-httpx2-2.18.4.tar.gz": {
+    "sdist": "httpx2",
+    "sha256": "7004a5b106745b48a99065df79d62b7718a5ae8808e50ed2dfc11b0609972e19",
+    "url": "https://files.pythonhosted.org/packages/11/98/fa05686ed01cbdae6f85d6bc92448f8c432821096a525763716713825c5a/httpx2-2.18.4.tar.gz",
+    "version": "2.18.4"
+  },
+  "pypi-httpx_sse-0.4.3.tar.gz": {
+    "sdist": "httpx-sse",
+    "sha256": "9b1ed0127459a66014aec3c56bebd93da3c1bc8bb6618c8082039a44889a755d",
+    "url": "https://files.pythonhosted.org/packages/0f/4c/751061ffa58615a32c31b2d82e8482be8dd4a89154f003147acee90f2be9/httpx_sse-0.4.3.tar.gz",
+    "version": "0.4.3"
+  },
+  "pypi-huggingface_hub-2.9.0.tar.gz": {
+    "sdist": "huggingface-hub",
+    "sha256": "08e97630ce5248b617c0a686a3be71763c64a2722e985866a8100efccb8ea68e",
+    "url": "https://files.pythonhosted.org/packages/35/cd/354955ee4d70891dbca64a31c77fdf0b22cb7eed2e19598f657a3f885562/huggingface_hub-2.9.0.tar.gz",
+    "version": "2.9.0"
+  },
+  "pypi-hyperframe-6.2.1.tar.gz": {
+    "sdist": "hyperframe",
+    "sha256": "658cb6ca4f0e58c48650f696e47f77cb4245c717f0ecb26b07eb6adabdc6f12f",
+    "url": "https://files.pythonhosted.org/packages/e1/6c/ff793f5b8bc5e8548f83a26ef776df7490610cd7a6d0678319b3d6aa4e7b/hyperframe-6.2.1.tar.gz",
+    "version": "6.2.1"
+  },
+  "pypi-idna-3.22.tar.gz": {
+    "sdist": "idna",
+    "sha256": "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed",
+    "url": "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz",
+    "version": "3.22"
+  },
+  "pypi-importlib_metadata-8.9.0.tar.gz": {
+    "sdist": "importlib-metadata",
+    "sha256": "58850626cef4bd2df100378b0f2aea9724a7b92f10770d547725b047078f99ee",
+    "url": "https://files.pythonhosted.org/packages/e7/72/c600ae4f68c28fc19f9c31b9403053e5dbb8cace2e6842c7b7c3e4d42fe9/importlib_metadata-8.9.0.tar.gz",
+    "version": "8.9.0"
+  },
+  "pypi-jefferson-0.4.8.tar.gz": {
+    "sdist": "jefferson",
+    "sha256": "269edb74a9c89b69415a8ece852b193a9565251ec9f92f8b4ccf70082ec2ce71",
+    "url": "https://files.pythonhosted.org/packages/f5/4e/4ed99ac8d89090fae572188e59a4114d337076bfac5928992c3531002790/jefferson-0.4.8.tar.gz",
+    "version": "0.4.8"
+  },
+  "pypi-jinja2-3.1.6.tar.gz": {
+    "sdist": "jinja2",
+    "sha256": "0137fb05990d35f1275a587e9aee6d56da821fc83491a0fb838183be43f66d6d",
+    "url": "https://files.pythonhosted.org/packages/df/bf/f7da0350254c0ed7c72f3e33cef02e048281fec7ecec5f032d4aac52226b/jinja2-3.1.6.tar.gz",
+    "version": "3.1.6"
+  },
+  "pypi-jiter-0.21.0.tar.gz": {
+    "sdist": "jiter",
+    "sha256": "7c16b3907517644790b72a5c1616096caf355a018ef4431273b15493ce0b1eb8",
+    "url": "https://files.pythonhosted.org/packages/9a/20/8c1f26cf52b727ffa85be9d914f43ddc99c9480a92730590e558968ce637/jiter-0.21.0.tar.gz",
+    "version": "0.21.0"
+  },
+  "pypi-jsonschema-4.26.0.tar.gz": {
+    "sdist": "jsonschema",
+    "sha256": "0c26707e2efad8aa1bfc5b7ce170f3fccc2e4918ff85989ba9ffa9facb2be326",
+    "url": "https://files.pythonhosted.org/packages/b3/fc/e067678238fa451312d4c62bf6e6cf5ec56375422aee02f9cb5f909b3047/jsonschema-4.26.0.tar.gz",
+    "version": "4.26.0"
+  },
+  "pypi-jsonschema_specifications-2025.9.1.tar.gz": {
+    "sdist": "jsonschema-specifications",
+    "sha256": "b540987f239e745613c7a9176f3edb72b832a4ac465cf02712288397832b5e8d",
+    "url": "https://files.pythonhosted.org/packages/19/74/a633ee74eb36c44aa6d1095e7cc5569bebf04342ee146178e2d36600708b/jsonschema_specifications-2025.9.1.tar.gz",
+    "version": "2025.9.1"
+  },
+  "pypi-lark-1.3.1.tar.gz": {
+    "sdist": "lark",
+    "sha256": "b426a7a6d6d53189d318f2b6236ab5d6429eaf09259f1ca33eb716eed10d2905",
+    "url": "https://files.pythonhosted.org/packages/da/34/28fff3ab31ccff1fd4f6c7c7b0ceb2b6968d8ea4950663eadcb5720591a0/lark-1.3.1.tar.gz",
+    "version": "1.3.1"
+  },
+  "pypi-lief-1.0.0.tar.gz": {
+    "sdist": "lief",
+    "sha256": "811b2354f48fa08c49b106eafc9c1b26006371dc24d3d04bfdd9939863df6e6a",
+    "url": "https://files.pythonhosted.org/packages/0e/05/30df8a9af4f9b183b5e89373626cf019bd98f46fe52728ab74cacd31d76a/lief-1.0.0.tar.gz",
+    "version": "1.0.0"
+  },
+  "pypi-litellm-1.96.2.tar.gz": {
+    "sdist": "litellm",
+    "sha256": "80d477ae092b05ce023b5084542cb3cb75999b52b1dd2e4d834fb348effc9399",
+    "url": "https://files.pythonhosted.org/packages/79/fe/d03be8a6be6914fabacef29457a2b3d02128c52c448cc6f3019b8e63488b/litellm-1.96.2.tar.gz",
+    "version": "1.96.2"
+  },
+  "pypi-lz4-4.4.5.tar.gz": {
+    "sdist": "lz4",
+    "sha256": "5f0b9e53c1e82e88c10d7c180069363980136b9d7a8306c4dca4f760d60c39f0",
+    "url": "https://files.pythonhosted.org/packages/57/51/f1b86d93029f418033dddf9b9f79c8d2641e7454080478ee2aab5123173e/lz4-4.4.5.tar.gz",
+    "version": "4.4.5"
+  },
+  "pypi-lzallright-0.2.6.tar.gz": {
+    "sdist": "lzallright",
+    "sha256": "15917d4e5aadf601b58da0bbf034c5715853fffe843a3ee4b5040ae0e5d954ad",
+    "url": "https://files.pythonhosted.org/packages/4a/dd/866cdb8684b7421413be88c007f3dffd801147cf2087d2f9a1597e32d709/lzallright-0.2.6.tar.gz",
+    "version": "0.2.6"
+  },
+  "pypi-markdown-3.10.3.tar.gz": {
+    "sdist": "markdown",
+    "sha256": "3589362618f743188b4d955b874402bc814f4f83f544dc207719f4baa7d9c45f",
+    "url": "https://files.pythonhosted.org/packages/29/6f/da4c6aea59b3001f2e8c0ec7497475aadaf3b021c10cab5b2858f0f32b26/markdown-3.10.3.tar.gz",
+    "version": "3.10.3"
+  },
+  "pypi-markdown_it_py-4.4.0.tar.gz": {
+    "sdist": "markdown-it-py",
+    "sha256": "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503",
+    "url": "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz",
+    "version": "4.4.0"
+  },
+  "pypi-markupsafe-3.0.4.tar.gz": {
+    "sdist": "markupsafe",
+    "sha256": "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6",
+    "url": "https://files.pythonhosted.org/packages/38/9b/e422a865e1d5d57d0e509b4e0bf1c1a70a7f6382c29a5aa428df994c8bc8/markupsafe-3.0.4.tar.gz",
+    "version": "3.0.4"
+  },
+  "pypi-mcp-1.30.0.tar.gz": {
+    "sdist": "mcp",
+    "sha256": "445414625fce5c295faa505bb11bacece661ab6f4028d57c935db57820b7a3e4",
+    "url": "https://files.pythonhosted.org/packages/ba/93/0142dc84a666daf8ad51a34268f34c12fd6fda4f3810c4be2504eecc8212/mcp-1.30.0.tar.gz",
+    "version": "1.30.0"
+  },
+  "pypi-mdurl-0.1.2.tar.gz": {
+    "sdist": "mdurl",
+    "sha256": "bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba",
+    "url": "https://files.pythonhosted.org/packages/d6/54/cfe61301667036ec958cb99bd3efefba235e65cdeb9c84d24a8293ba1d90/mdurl-0.1.2.tar.gz",
+    "version": "0.1.2"
+  },
+  "pypi-modal-1.7.1.tar.gz": {
+    "sdist": "modal",
+    "sha256": "2d696c92fba64c2fc4becc3bd22a7dcd984751723d1dc3574d81e1b46298856d",
+    "url": "https://files.pythonhosted.org/packages/61/5e/2bbf74d55f5c08e38209000b4104863dde3c179c640b4e2f907aa02a9b54/modal-1.7.1.tar.gz",
+    "version": "1.7.1"
+  },
+  "pypi-multidict-7.3.0.tar.gz": {
+    "sdist": "multidict",
+    "sha256": "585b872616cf8b13fb406ade703174f8adc7787e947e2819ce7558cb6e56ae1c",
+    "url": "https://files.pythonhosted.org/packages/92/4d/3739e382b5af9b00f9a28e139931dcdb435e846627799766888ade5ffffa/multidict-7.3.0.tar.gz",
+    "version": "7.3.0"
+  },
+  "pypi-openai-2.54.0.tar.gz": {
+    "sdist": "openai",
+    "sha256": "e3e6f8bc1ba30ddf381ace1a14340eed381cb984a1a59bd0f34b5be3b5d49cfa",
+    "url": "https://files.pythonhosted.org/packages/50/9a/8c75e8c8a5b407a0586faeb2afac91674ff955c191ecc1d6d3b6669f6788/openai-2.54.0.tar.gz",
+    "version": "2.54.0"
+  },
+  "pypi-opentelemetry_api-1.46.2.tar.gz": {
+    "sdist": "opentelemetry-api",
+    "sha256": "8d740299afccbd592fce4e3b37cb48f5f4719ed1ace5415b6e5db9654725ad16",
+    "url": "https://files.pythonhosted.org/packages/ce/34/4c10355ecd42186c1b6585ec1bb8515e7ea2b62aa271664feb60f723e9e1/opentelemetry_api-1.46.2.tar.gz",
+    "version": "1.46.2"
+  },
+  "pypi-packaging-26.4.tar.gz": {
+    "sdist": "packaging",
+    "sha256": "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a",
+    "url": "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz",
+    "version": "26.4"
+  },
+  "pypi-pillow-13.0.0.tar.gz": {
+    "sdist": "pillow",
+    "sha256": "cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510",
+    "url": "https://files.pythonhosted.org/packages/ce/a4/9cc30690a394a8305e8be4c9036aa16d0dfddadd09079860b582f562496d/pillow-13.0.0.tar.gz",
+    "version": "13.0.0"
+  },
+  "pypi-plotext-5.3.2.tar.gz": {
+    "sdist": "plotext",
+    "sha256": "52d1e932e67c177bf357a3f0fe6ce14d1a96f7f7d5679d7b455b929df517068e",
+    "url": "https://files.pythonhosted.org/packages/c9/d7/f75f397af966fe252d0d34ffd3cae765317fce2134f925f95e7d6725d1ce/plotext-5.3.2.tar.gz",
+    "version": "5.3.2"
+  },
+  "pypi-pluggy-1.7.0.tar.gz": {
+    "sdist": "pluggy",
+    "sha256": "d1eaa46ebb595891b860ab086b4d09c8588af65ebd4361b8e8f4bb8920b90ba8",
+    "url": "https://files.pythonhosted.org/packages/bf/db/7fc19e6f2dc92a966727031389fc2e08b558f0f25eb7403c1119ad4713cd/pluggy-1.7.0.tar.gz",
+    "version": "1.7.0"
+  },
+  "pypi-propcache-0.5.4.tar.gz": {
+    "sdist": "propcache",
+    "sha256": "ff6b113f50bc066a698db5d944d2c6dc7507168dd3341e255a8892fd0715a558",
+    "url": "https://files.pythonhosted.org/packages/b3/9a/9fbf4e4ec0c2d7f1c32519fff782ef467859b8faa9fbc5331a96f6395d43/propcache-0.5.4.tar.gz",
+    "version": "0.5.4"
+  },
+  "pypi-proto_plus-1.29.0.tar.gz": {
+    "sdist": "proto-plus",
+    "sha256": "cfb4e62ad7e13dd18f346cabbda00cab39930d36a05791fd81ddb074d6ee884f",
+    "url": "https://files.pythonhosted.org/packages/46/70/783e33ffbb4466cc154a94f79b869b92a451e2bd45605054e68ff68b7af6/proto_plus-1.29.0.tar.gz",
+    "version": "1.29.0"
+  },
+  "pypi-protobuf-7.37.1.tar.gz": {
+    "sdist": "protobuf",
+    "sha256": "31850dc4fd9169be656bcf8f02821cf58f952e50470e5d528490e07d0cdf6019",
+    "url": "https://files.pythonhosted.org/packages/09/7c/fce343fae4aba7b09f027d29c98eb005dc464f7ba12eb3b6b43187c3a178/protobuf-7.37.1.tar.gz",
+    "version": "7.37.1"
+  },
+  "pypi-protobuf_py-0.1.1.tar.gz": {
+    "sdist": "protobuf-py",
+    "sha256": "6bd08ac4d8f1661965bbe2685429d79043704cdd1ee720a7a89617331742240b",
+    "url": "https://files.pythonhosted.org/packages/72/ed/02fd902d9c51b7ff53dfc9a745eb11490722edfd30073af889e171f07b8e/protobuf_py-0.1.1.tar.gz",
+    "version": "0.1.1"
+  },
+  "pypi-protobuf_py_ext-0.1.1.tar.gz": {
+    "sdist": "protobuf-py-ext",
+    "sha256": "e85bfdfdb3ed50634db8ccc7429dd9286520109489c735463971a418707b4fef",
+    "url": "https://files.pythonhosted.org/packages/2f/05/6dc9ccff1e8159eb9a144e6d3c4acfd2211cd4fcd20c34fe9155d17d6a7f/protobuf_py_ext-0.1.1.tar.gz",
+    "version": "0.1.1"
+  },
+  "pypi-pyasn1-0.6.5.tar.gz": {
+    "sdist": "pyasn1",
+    "sha256": "6b11616a6bcf3a40e635f082bb232fa57b5e0dd7f517bd7ddd69ec3794508a47",
+    "url": "https://files.pythonhosted.org/packages/88/7e/3c0da41061a2021cac7cd524fd57092adbe5b515e8bf9005702e366802e2/pyasn1-0.6.5.tar.gz",
+    "version": "0.6.5"
+  },
+  "pypi-pyasn1_modules-0.4.2.tar.gz": {
+    "sdist": "pyasn1-modules",
+    "sha256": "677091de870a80aae844b1ca6134f54652fa2c8c5a52aa396440ac3106e941e6",
+    "url": "https://files.pythonhosted.org/packages/e9/e6/78ebbb10a8c8e4b61a59249394a4a594c1a7af95593dc933a349c8d00964/pyasn1_modules-0.4.2.tar.gz",
+    "version": "0.4.2"
+  },
+  "pypi-pycparser-3.11.tar.gz": {
+    "sdist": "pycparser",
+    "sha256": "d875f09c3507d00e1aba0eecc6dcadc1352f30fff09dc6bff2f1c2935e97c2bc",
+    "url": "https://files.pythonhosted.org/packages/da/a8/c5fdbeee588bb8ada9458774f43adf1bdd30bd59157055142183e769a024/pycparser-3.11.tar.gz",
+    "version": "3.11"
+  },
+  "pypi-pycparser-3.12.tar.gz": {
+    "sdist": "pycparser",
+    "sha256": "f03387877eab82ce01bbdfd0ba7252ee55a90b1c708d5129e2ce915475cf1db6",
+    "url": "https://files.pythonhosted.org/packages/cb/27/eeb9f307bf07060f3d9f9aa0fb8c15b01bdfded0a941e4b2719c7f94cacd/pycparser-3.12.tar.gz",
+    "version": "3.12"
+  },
+  "pypi-pydantic-2.14.4.tar.gz": {
+    "sdist": "pydantic",
+    "sha256": "7c19f1d46f8accf55a4617a6116e1ade64840870f397b846a2c53fb9019414ba",
+    "url": "https://files.pythonhosted.org/packages/8e/25/3ec212432a6031b65f043eaca9c820ddf87c0d0aa330023e64f79fcb5db6/pydantic-2.14.4.tar.gz",
+    "version": "2.14.4"
+  },
+  "pypi-pydantic_core-2.50.5.tar.gz": {
+    "sdist": "pydantic-core",
+    "sha256": "1e740886083ff95530d694e6a3f09ed914bcf92a496d16acd307c6c3484fc36d",
+    "url": "https://files.pythonhosted.org/packages/fb/63/0ceb815a7762576027ce388544c573d440574f95afb1302a2496b96db548/pydantic_core-2.50.5.tar.gz",
+    "version": "2.50.5"
+  },
+  "pypi-pydantic_settings-2.16.4.tar.gz": {
+    "sdist": "pydantic-settings",
+    "sha256": "673acf91cd87e608bdebb9fe45796ba643714357299f9484642d5601b145b508",
+    "url": "https://files.pythonhosted.org/packages/5b/4f/bc9ffaa137ad0f0b0391632531e089cb0a6cfc879d7ef3185cfc00af60ab/pydantic_settings-2.16.4.tar.gz",
+    "version": "2.16.4"
+  },
+  "pypi-pyfatfs-1.1.0.tar.gz": {
+    "sdist": "pyfatfs",
+    "sha256": "9725ccd0a4da1c09c27358abbf10f08c043ac84210af576803e087f51a2b30e0",
+    "url": "https://files.pythonhosted.org/packages/44/3f/d08f1dbc44a7eef9c7fb355b83423fbd15bb3e487c250479a2c179cb39bf/pyfatfs-1.1.0.tar.gz",
+    "version": "1.1.0"
+  },
+  "pypi-pygments-2.21.1.tar.gz": {
+    "sdist": "pygments",
+    "sha256": "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d",
+    "url": "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz",
+    "version": "2.21.1"
+  },
+  "pypi-pyjwt-2.15.1.tar.gz": {
+    "sdist": "pyjwt",
+    "sha256": "4f259e80cdfb6b3fc18a7de51fd1ef9ec79652f25019bae68975ca2468a34df8",
+    "url": "https://files.pythonhosted.org/packages/43/ea/5194e52748b0da83d71e082d75496eaec6e58f419f5e184786ded517e6a9/pyjwt-2.15.1.tar.gz",
+    "version": "2.15.1"
+  },
+  "pypi-pymdown_extensions-12.3.tar.gz": {
+    "sdist": "pymdown-extensions",
+    "sha256": "a7f2a4e0bc60c6e6babfa7922cfb3b01cd640eb00fb208f3c582e12bae00ea67",
+    "url": "https://files.pythonhosted.org/packages/f3/fe/ac50ee24a80a1b344e643f6fb626063cc7041b978cd1dd9a7f9963ae1cd1/pymdown_extensions-12.3.tar.gz",
+    "version": "12.3"
+  },
+  "pypi-pymongo-4.20.3.tar.gz": {
+    "sdist": "pymongo",
+    "sha256": "2dc2e0ac5a1ee464889d22673c63942dcd5bc41ce231c7d5e29208efcc9ea450",
+    "url": "https://files.pythonhosted.org/packages/be/de/2cde950d9805ed66f6e9b1b21e7a99659759b0ed76bf7860f2b0c0dc6515/pymongo-4.20.3.tar.gz",
+    "version": "4.20.3"
+  },
+  "pypi-pyperscan-0.3.0.tar.gz": {
+    "sdist": "pyperscan",
+    "sha256": "a77215265381be7e12878f577cd1c3babbdc57006af9c6f1372df70b4992cbd6",
+    "url": "https://files.pythonhosted.org/packages/aa/62/d86a46a53443ca8d0d76183de5123abbde46da2a42d53e2368cd025518a3/pyperscan-0.3.0.tar.gz",
+    "version": "0.3.0"
+  },
+  "pypi-pyqwest-0.10.0.tar.gz": {
+    "sdist": "pyqwest",
+    "sha256": "6c1a693be17d57d2c2eca4085e32c2809c53090c16719a907c90ebcf1f40dc01",
+    "url": "https://files.pythonhosted.org/packages/07/ee/0ff9facfa9e7a4f6df2a770d4eaf1ad0f74165da7e8c28e888461f07604c/pyqwest-0.10.0.tar.gz",
+    "version": "0.10.0"
+  },
+  "pypi-python-magic-0.4.27.tar.gz": {
+    "sdist": "python-magic",
+    "sha256": "c1ba14b08e4a5f5c31a302b7721239695b2f0f058d125bd5ce1ee36b9d9d3c3b",
+    "url": "https://files.pythonhosted.org/packages/da/db/0b3e28ac047452d079d375ec6798bf76a036a08182dbb39ed38116a49130/python-magic-0.4.27.tar.gz",
+    "version": "0.4.27"
+  },
+  "pypi-python_dateutil-4.0.0.tar.gz": {
+    "sdist": "python-dateutil",
+    "sha256": "d7295ff14fdc0f92f662100bfb6c551d160ca090f2939f1ec5b9794265c03f06",
+    "url": "https://files.pythonhosted.org/packages/18/39/b3927f3616f6223832f9b760e4208e8a7c7e1dea2b4d9ad7d32a5d214c3a/python_dateutil-4.0.0.tar.gz",
+    "version": "4.0.0"
+  },
+  "pypi-python_dotenv-1.2.5.tar.gz": {
+    "sdist": "python-dotenv",
+    "sha256": "1167a9181eac99aaee333b23145ef2c9c4f616bb079738aa7f4ccd2bbcaac245",
+    "url": "https://files.pythonhosted.org/packages/82/6c/4ad2b1fd498588b670e69dede1e18e9e12674789105b7bf0e373abbd06f2/python_dotenv-1.2.5.tar.gz",
+    "version": "1.2.5"
+  },
+  "pypi-python_multipart-0.0.37.tar.gz": {
+    "sdist": "python-multipart",
+    "sha256": "fb853e2f2e160cd6139a296c638bb656ab78c5fd37ae07b73e50801b7d936808",
+    "url": "https://files.pythonhosted.org/packages/fa/17/7e96d50b03f937bdd5702269da3c680d4fcd483f29d7caa6a38696332743/python_multipart-0.0.37.tar.gz",
+    "version": "0.0.37"
+  },
+  "pypi-pyyaml-6.0.5.tar.gz": {
+    "sdist": "pyyaml",
+    "sha256": "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4",
+    "url": "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz",
+    "version": "6.0.5"
+  },
+  "pypi-pyzstd-0.19.1.tar.gz": {
+    "sdist": "pyzstd",
+    "sha256": "36723d3c915b3981de9198d0a2c82b2f5fe3eaa36e4d8d586937830a8afc7d72",
+    "url": "https://files.pythonhosted.org/packages/4c/66/59fed71d0d2065e02974b40296f836a237c364c8bbe07295f2d0dc33c278/pyzstd-0.19.1.tar.gz",
+    "version": "0.19.1"
+  },
+  "pypi-rarfile-4.5.tar.gz": {
+    "sdist": "rarfile",
+    "sha256": "7425d0afa180f0092db903abb1526a130b36858980aad90b3694f48e41420155",
+    "url": "https://files.pythonhosted.org/packages/b2/eb/33ea5625de4e84144069ea021a282ea3c44ff7bd341b740bcadff028bea7/rarfile-4.5.tar.gz",
+    "version": "4.5"
+  },
+  "pypi-referencing-0.37.0.tar.gz": {
+    "sdist": "referencing",
+    "sha256": "44aefc3142c5b842538163acb373e24cce6632bd54bdb01b21ad5863489f50d8",
+    "url": "https://files.pythonhosted.org/packages/22/f5/df4e9027acead3ecc63e50fe1e36aca1523e1719559c499951bb4b53188f/referencing-0.37.0.tar.gz",
+    "version": "0.37.0"
+  },
+  "pypi-regex-2026.12.32.tar.gz": {
+    "sdist": "regex",
+    "sha256": "cfbc5e9c225da35b048d3db929e2ab554489b734e481310fe60df1b56b91ab86",
+    "url": "https://files.pythonhosted.org/packages/8a/28/dc7ff121ba8bd1735a0f812d084a2dc39fcb58c4b1b5ddb485b7c5b52a8a/regex-2026.12.32.tar.gz",
+    "version": "2026.12.32"
+  },
+  "pypi-requests-2.34.2.tar.gz": {
+    "sdist": "requests",
+    "sha256": "f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed",
+    "url": "https://files.pythonhosted.org/packages/ac/c3/e2a2b89f2d3e2179abd6d00ebd70bff6273f37fb3e0cc209f48b39d00cbf/requests-2.34.2.tar.gz",
+    "version": "2.34.2"
+  },
+  "pypi-rich-15.0.0.tar.gz": {
+    "sdist": "rich",
+    "sha256": "edd07a4824c6b40189fb7ac9bc4c52536e9780fbbfbddf6f1e2502c31b068c36",
+    "url": "https://files.pythonhosted.org/packages/c0/8f/0722ca900cc807c13a6a0c696dacf35430f72e0ec571c4275d2371fca3e9/rich-15.0.0.tar.gz",
+    "version": "15.0.0"
+  },
+  "pypi-rpds_py-2026.12.2.tar.gz": {
+    "sdist": "rpds-py",
+    "sha256": "25ef24f80492d603a231817ccbbb31c89807cc871b4cc092f326eb16d2682f81",
+    "url": "https://files.pythonhosted.org/packages/df/04/a77c9b884034402146cfca306ee4d350f2d42551f21a4b8a31a51755f740/rpds_py-2026.12.2.tar.gz",
+    "version": "2026.12.2"
+  },
+  "pypi-setuptools-80.10.2.tar.gz": {
+    "sdist": "setuptools",
+    "sha256": "8b0e9d10c784bf7d262c4e5ec5d4ec94127ce206e8738f29a437945fbc219b70",
+    "url": "https://files.pythonhosted.org/packages/76/95/faf61eb8363f26aa7e1d762267a8d602a1b26d4f3a1e758e92cb3cb8b054/setuptools-80.10.2.tar.gz",
+    "version": "80.10.2"
+  },
+  "pypi-six-1.17.0.tar.gz": {
+    "sdist": "six",
+    "sha256": "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81",
+    "url": "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz",
+    "version": "1.17.0"
+  },
+  "pypi-sniffio-1.3.1.tar.gz": {
+    "sdist": "sniffio",
+    "sha256": "f4324edc670a0f49750a81b895f35c3adb843cca46f0530f79fc1babb23789dc",
+    "url": "https://files.pythonhosted.org/packages/a2/87/a6771e1546d97e7e041b6ae58d80074f81b7d5121207425c964ddf5cfdbd/sniffio-1.3.1.tar.gz",
+    "version": "1.3.1"
+  },
+  "pypi-sse_starlette-5.0.1.tar.gz": {
+    "sdist": "sse-starlette",
+    "sha256": "78e5b6f2924cc1a2879421048b418fad44e67ed3a099f27154a2ba3628976990",
+    "url": "https://files.pythonhosted.org/packages/36/52/46ebdd901cbd91ff03a000a10ab632d2b97a57aff59c712e981f23f24ee8/sse_starlette-5.0.1.tar.gz",
+    "version": "5.0.1"
+  },
+  "pypi-starlette-1.11.2.tar.gz": {
+    "sdist": "starlette",
+    "sha256": "1b1fea89bb142be4c71d5f5570ad4f113a418c5909c5bb351a69a041a4cd89dc",
+    "url": "https://files.pythonhosted.org/packages/91/87/250059077b15ef8892c054aa12a5cf4c7dc9e546c5d91bc07ccfb04c6e56/starlette-1.11.2.tar.gz",
+    "version": "1.11.2"
+  },
+  "pypi-structlog-26.1.0.tar.gz": {
+    "sdist": "structlog",
+    "sha256": "f63a716cbd1b1291cf7661de7794b455acfa4c43c5bcf1630e6ad5ddc1adb3b7",
+    "url": "https://files.pythonhosted.org/packages/5e/89/b4a0bcfdf4f71a3dea31379f095929613d7e4528a0996bca6aa964cd0dca/structlog-26.1.0.tar.gz",
+    "version": "26.1.0"
+  },
+  "pypi-synchronicity-0.12.7.tar.gz": {
+    "sdist": "synchronicity",
+    "sha256": "6d86ba0fb797cc3cb7637f97cf9472a3ed20e50e85130b44c3292b43e2389b90",
+    "url": "https://files.pythonhosted.org/packages/f2/0d/68d6a97dead45e2704cd431df2ed5f92c9bdea620239d6129b16becc7508/synchronicity-0.12.7.tar.gz",
+    "version": "0.12.7"
+  },
+  "pypi-tiktoken-0.14.0.tar.gz": {
+    "sdist": "tiktoken",
+    "sha256": "231dec90efcdccf1b565a1416107736f1e09b1a08fe736ef9d6363e626d03874",
+    "url": "https://files.pythonhosted.org/packages/66/62/167a842aa0429d45f5e797354fd4343a96f6043d67d0513c675c7b8d36e6/tiktoken-0.14.0.tar.gz",
+    "version": "0.14.0"
+  },
+  "pypi-tokenizers-0.23.3.tar.gz": {
+    "sdist": "tokenizers",
+    "sha256": "cded33237c77caeef62944d32aa9a7ef42bdce2b3497e18d137e072a8c4be438",
+    "url": "https://files.pythonhosted.org/packages/e0/7c/2cabb2174e772636683008f2c5621949b645da7d303c596589e84516a184/tokenizers-0.23.3.tar.gz",
+    "version": "0.23.3"
+  },
+  "pypi-tqdm-4.70.2.tar.gz": {
+    "sdist": "tqdm",
+    "sha256": "ade66c02b42aad5b97ae4ac56d6a3811e1bba404be081ae325e95d510f39079c",
+    "url": "https://files.pythonhosted.org/packages/68/5d/76f17d96e65e5f163a14e16be5e52e6b86aab549c9fd36a016e731256081/tqdm-4.70.2.tar.gz",
+    "version": "4.70.2"
+  },
+  "pypi-treelib-1.8.0.tar.gz": {
+    "sdist": "treelib",
+    "sha256": "e1be2c6b66ffbfae85079fc4c76fb4909946d01d915ee29ff6795de53aed5d55",
+    "url": "https://files.pythonhosted.org/packages/7a/31/145bdbee73d7ee4ac4e879c37faa196a32208b288ca4f308c1ad8db3f010/treelib-1.8.0.tar.gz",
+    "version": "1.8.0"
+  },
+  "pypi-truststore-0.10.5.tar.gz": {
+    "sdist": "truststore",
+    "sha256": "30d36967ccaded5cbb38d602c433f53600036c79d502f4533a49b60a03bbefcd",
+    "url": "https://files.pythonhosted.org/packages/ee/9f/c5201d42a484c061e528825fc8e2d565f5abd50a4ced6fb7d29c4ec99b2b/truststore-0.10.5.tar.gz",
+    "version": "0.10.5"
+  },
+  "pypi-types-certifi-2021.10.8.3.tar.gz": {
+    "sdist": "types-certifi",
+    "sha256": "72cf7798d165bc0b76e1c10dd1ea3097c7063c42c21d664523b928e88b554a4f",
+    "url": "https://files.pythonhosted.org/packages/52/68/943c3aeaf14624712a0357c4a67814dba5cea36d194f5c764dad7959a00c/types-certifi-2021.10.8.3.tar.gz",
+    "version": "2021.10.8.3"
+  },
+  "pypi-typing_extensions-4.16.0.tar.gz": {
+    "sdist": "typing-extensions",
+    "sha256": "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5",
+    "url": "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz",
+    "version": "4.16.0"
+  },
+  "pypi-typing_inspection-0.4.5.tar.gz": {
+    "sdist": "typing-inspection",
+    "sha256": "7f16c411e7930dc79596d42ab44672a3fe5f60eb34b781a1647e7872363120c7",
+    "url": "https://files.pythonhosted.org/packages/ff/50/0195198eb1d75bab716bb0a813abea4cc394bfa17a92a189f021a34859af/typing_inspection-0.4.5.tar.gz",
+    "version": "0.4.5"
+  },
+  "pypi-tzdata-2026.6.tar.gz": {
+    "sdist": "tzdata",
+    "sha256": "85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d",
+    "url": "https://files.pythonhosted.org/packages/7a/29/6a1391d31cd00ff9e927215a224a880e1e84e826b64ba80a499e51c074d8/tzdata-2026.6.tar.gz",
+    "version": "2026.6"
+  },
+  "pypi-ubi_reader-0.8.16.tar.gz": {
+    "sdist": "ubi-reader",
+    "sha256": "d6d81b19c3ddd81e21d83a5aa19f9dfa1f6e61bf39d866cea4bd0581b243bd39",
+    "url": "https://files.pythonhosted.org/packages/49/3a/fbad252043b1a67e6ecafc77cf4c7f4068da0572778815b745d3774bea2d/ubi_reader-0.8.16.tar.gz",
+    "version": "0.8.16"
+  },
+  "pypi-unblob-26.6.4.tar.gz": {
+    "sdist": "unblob",
+    "sha256": "5dac92c617912d77fef471b28df86cdd7aa3817de3b6febd9bb9251fb41552fa",
+    "url": "https://files.pythonhosted.org/packages/b0/71/30a7ff4b91e99e45a9df491cd16d048ce50d2e2998c1dbdd3a0ba6558f5f/unblob-26.6.4.tar.gz",
+    "version": "26.6.4"
+  },
+  "pypi-urllib3-2.8.1.tar.gz": {
+    "sdist": "urllib3",
+    "sha256": "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95",
+    "url": "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz",
+    "version": "2.8.1"
+  },
+  "pypi-uvicorn-0.58.0.tar.gz": {
+    "sdist": "uvicorn",
+    "sha256": "fa388b2da85283ab6fe2d656cff2c5e067c510b10db907ef71b5903deca4c62f",
+    "url": "https://files.pythonhosted.org/packages/2c/8f/89bff6f7703a2663a234374ee3ae9ec6b99815cb4cfbec2b9f78f781b749/uvicorn-0.58.0.tar.gz",
+    "version": "0.58.0"
+  },
+  "pypi-watchfiles-1.3.0.tar.gz": {
+    "sdist": "watchfiles",
+    "sha256": "99aee4a07847c06820765fd7b1b49ceac4f3f711ccb7d104655a33231de1c207",
+    "url": "https://files.pythonhosted.org/packages/b3/68/e6aa0b77d217b31f8f486ec0cdfe5e00e6e38dc0be657e7d85819b9faf0a/watchfiles-1.3.0.tar.gz",
+    "version": "1.3.0"
+  },
+  "pypi-wcmatch-11.2.tar.gz": {
+    "sdist": "wcmatch",
+    "sha256": "1605bde546fbde4c063628c7d89eda486909fd4337e51d73a873987fbcb2554c",
+    "url": "https://files.pythonhosted.org/packages/bd/07/b7a9162a804bc0f7d03fe84c93e374d3e1c4d828043d5f9b797f7d4e30e0/wcmatch-11.2.tar.gz",
+    "version": "11.2"
+  },
+  "pypi-websockets-17.4.tar.gz": {
+    "sdist": "websockets",
+    "sha256": "09d3939b70df0c8ad2da145ebd50978bccaee1d565e838b0e7921a34d38571eb",
+    "url": "https://files.pythonhosted.org/packages/75/79/590c5f0cc7d1661195aeefccb0e342b79f4c77d368d526d028821a390332/websockets-17.4.tar.gz",
+    "version": "17.4"
+  },
+  "pypi-yarl-1.25.1.tar.gz": {
+    "sdist": "yarl",
+    "sha256": "03dd38de09bc213e9a8b29761eec33ee1d5318dac0e49d8af36e4d27830e23a7",
+    "url": "https://files.pythonhosted.org/packages/75/16/e8be8e2fb175bbf41a0680381a319f1199fae256588241a2ac8677eafb49/yarl-1.25.1.tar.gz",
+    "version": "1.25.1"
+  },
+  "pypi-zipp-4.1.2.tar.gz": {
+    "sdist": "zipp",
+    "sha256": "cf474b90b07ea932637e17c6b9479de2b2882900b0d311bdaf4f5c000a15a97f",
+    "url": "https://files.pythonhosted.org/packages/18/05/ba1458dee0ac485b2a01071c1b88f5199fe878a485df482e10e1ef2205cc/zipp-4.1.2.tar.gz",
+    "version": "4.1.2"
+  },
+  "pypi-zstandard-0.25.0.tar.gz": {
+    "sdist": "zstandard",
+    "sha256": "7713e1179d162cf5c7906da876ec2ccb9c3a9dcbdffef0cc7f70c3667a205f0b",
+    "url": "https://files.pythonhosted.org/packages/fd/aa/3e0508d5a5dd96529cdc5a97011299056e14c6505b678fd58938792794b1/zstandard-0.25.0.tar.gz",
+    "version": "0.25.0"
   },
   "python3.10-minimal.deb": {
     "files": {
@@ -3133,12 +6529,72 @@
     "version": "0.8.16",
     "wheel": "ubi-reader"
   },
+  "unar.deb": {
+    "files": {
+      "unar": "bin/unar"
+    },
+    "package": "unar",
+    "sha256": "74e8dc396e24833b67c4b409ff9ebba913af05153c1529063c828d019815b890",
+    "source": "unar",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/u/unar/unar_1.10.1-2build11_amd64.deb",
+    "version": "1.10.1-2build11"
+  },
+  "unar_1.10.1-2build11.debian.tar.xz": {
+    "sha256": "6812d20a44fbfc8d1ac678a7c7eff24b0462f172f1f87ab0f9926643429fa053",
+    "source": "unar",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/u/unar/unar_1.10.1-2build11.debian.tar.xz",
+    "version": "1.10.1-2build11"
+  },
+  "unar_1.10.1-2build11.dsc": {
+    "sha256": "03b81037c5ddd2b60bafcfdcb6c85e67af6807044014ced9d76918c59436f2d0",
+    "source": "unar",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/u/unar/unar_1.10.1-2build11.dsc",
+    "version": "1.10.1-2build11"
+  },
+  "unar_1.10.1.orig.tar.xz": {
+    "sha256": "963bbb25d0c321c9e022336318aacbaa3197e22063dd639c467453a4af8708ee",
+    "source": "unar",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/u/unar/unar_1.10.1.orig.tar.xz",
+    "version": "1.10.1-2build11"
+  },
   "unblob-26.6.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
     "license": "See wheel metadata",
     "sha256": "0fc16e9c7dc92fcf86b8b61475700c9dd16e1dddacf34467574ea965a5d3584e",
     "url": "https://files.pythonhosted.org/packages/33/c0/1a794c156f0f4dc88542357850decd0854e65dadd7f63da85fba5ad37dbe/unblob-26.6.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
     "version": "26.6.4",
     "wheel": "unblob"
+  },
+  "unblob-src": {
+    "sha256": "31911e82bd2fc823ac2ec1450ac704419e2b894e0a4b30fe9c7b269738fa88a3",
+    "url": "https://codeload.github.com/onekey-sec/unblob/tar.gz/refs/tags/26.6.4"
+  },
+  "unzip.deb": {
+    "files": {
+      "unzip": "bin/unzip"
+    },
+    "package": "unzip",
+    "sha256": "4f274ffc6774d52878322ef1e3eb6d185003e1607448e62893849825bfae347d",
+    "source": "unzip",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/u/unzip/unzip_6.0-26ubuntu3.2_amd64.deb",
+    "version": "6.0-26ubuntu3.2"
+  },
+  "unzip_6.0-26ubuntu3.2.debian.tar.xz": {
+    "sha256": "d900318cf37e612b71d93fe1c105fcd7e239b9219b59e9f4f49ee73ad922290f",
+    "source": "unzip",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/u/unzip/unzip_6.0-26ubuntu3.2.debian.tar.xz",
+    "version": "6.0-26ubuntu3.2"
+  },
+  "unzip_6.0-26ubuntu3.2.dsc": {
+    "sha256": "f8bd45d8c0a3e425fedf2301abd78549556a8772ac5b9107c63201994c89f554",
+    "source": "unzip",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/u/unzip/unzip_6.0-26ubuntu3.2.dsc",
+    "version": "6.0-26ubuntu3.2"
+  },
+  "unzip_6.0.orig.tar.gz": {
+    "sha256": "036d96991646d0449ed0aa952e4fbe21b476ce994abc276e49d30e686708bd37",
+    "source": "unzip",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/u/unzip/unzip_6.0.orig.tar.gz",
+    "version": "6.0-26ubuntu3.2"
   },
   "upstream": {
     "sha256": "3524b23f610317b5ec592d46701b063a8c82aea1f1b261ca78fea1a4cb354aa6",
@@ -3187,6 +6643,42 @@
   "wakaru-license": {
     "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
     "url": "https://raw.githubusercontent.com/pionxzh/wakaru/v1.14.0/LICENSE"
+  },
+  "wavpack_5.4.0-1ubuntu0.1.debian.tar.xz": {
+    "sha256": "d7d61147705ecd2e6c666874202989ca4f67899ddb5a11314c2c90e607273db4",
+    "source": "wavpack",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/w/wavpack/wavpack_5.4.0-1ubuntu0.1.debian.tar.xz",
+    "version": "5.4.0-1ubuntu0.1"
+  },
+  "wavpack_5.4.0-1ubuntu0.1.dsc": {
+    "sha256": "8876bbf513ad4459b0dbccb1120853878f2815e196069c34435d1f9b69666c7e",
+    "source": "wavpack",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/w/wavpack/wavpack_5.4.0-1ubuntu0.1.dsc",
+    "version": "5.4.0-1ubuntu0.1"
+  },
+  "wavpack_5.4.0.orig.tar.bz2": {
+    "sha256": "0716a6dcf9a72d61005e1b09bbbd61aaf49837cb4e4a351992a6daed16cac034",
+    "source": "wavpack",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/w/wavpack/wavpack_5.4.0.orig.tar.bz2",
+    "version": "5.4.0-1ubuntu0.1"
+  },
+  "wayland_1.20.0-1ubuntu0.1.diff.gz": {
+    "sha256": "0fb2f5ac6fe54c2c9a92f31d30d613809e97e13de7d6d8ee9df130dd025ea707",
+    "source": "wayland",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/w/wayland/wayland_1.20.0-1ubuntu0.1.diff.gz",
+    "version": "1.20.0-1ubuntu0.1"
+  },
+  "wayland_1.20.0-1ubuntu0.1.dsc": {
+    "sha256": "bb90c23eea89d2ff74c623f633416be96918e98346c2ec25a31a80440fa7505e",
+    "source": "wayland",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/w/wayland/wayland_1.20.0-1ubuntu0.1.dsc",
+    "version": "1.20.0-1ubuntu0.1"
+  },
+  "wayland_1.20.0.orig.tar.gz": {
+    "sha256": "cb04e273c2013f44da1d3bd9e835189a9ab07aa7d4878f183a2beaa9c7b25be8",
+    "source": "wayland",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/w/wayland/wayland_1.20.0.orig.tar.gz",
+    "version": "1.20.0-1ubuntu0.1"
   },
   "wireshark-common.deb": {
     "files": {
@@ -3238,6 +6730,114 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/x11-utils/x11-utils_7.7+5build2.tar.gz",
     "version": "7.7+5build2"
   },
+  "xcb-util-cursor_0.1.1-4ubuntu1.debian.tar.xz": {
+    "sha256": "c9c19d20952bb844d4599f2eca1427a487f304ce6867418e3e3f63aaa799c0a0",
+    "source": "xcb-util-cursor",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/x/xcb-util-cursor/xcb-util-cursor_0.1.1-4ubuntu1.debian.tar.xz",
+    "version": "0.1.1-4ubuntu1"
+  },
+  "xcb-util-cursor_0.1.1-4ubuntu1.dsc": {
+    "sha256": "a5706a8da50a866a0a9338546a7d7361683fff104c9dfbf42f8b5fee2c421d88",
+    "source": "xcb-util-cursor",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/x/xcb-util-cursor/xcb-util-cursor_0.1.1-4ubuntu1.dsc",
+    "version": "0.1.1-4ubuntu1"
+  },
+  "xcb-util-cursor_0.1.1.orig.tar.bz2": {
+    "sha256": "517a1febcede3bc994e356c4c066e297a12ca219063b7d39047e29c7a8860652",
+    "source": "xcb-util-cursor",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/x/xcb-util-cursor/xcb-util-cursor_0.1.1.orig.tar.bz2",
+    "version": "0.1.1-4ubuntu1"
+  },
+  "xcb-util-image_0.4.0-2.debian.tar.xz": {
+    "sha256": "cf7d3d2ee9b462c93ba51f95857e2044b5e1b5d91bb5b88be71b2d1aacc2f025",
+    "source": "xcb-util-image",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util-image/xcb-util-image_0.4.0-2.debian.tar.xz",
+    "version": "0.4.0-2"
+  },
+  "xcb-util-image_0.4.0-2.dsc": {
+    "sha256": "6a01c919e437b18ecd00c02c7ed1a5b0ff85cd0e3f7effd89ac8226a3fa5e299",
+    "source": "xcb-util-image",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util-image/xcb-util-image_0.4.0-2.dsc",
+    "version": "0.4.0-2"
+  },
+  "xcb-util-image_0.4.0.orig.tar.bz2": {
+    "sha256": "2db96a37d78831d643538dd1b595d7d712e04bdccf8896a5e18ce0f398ea2ffc",
+    "source": "xcb-util-image",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util-image/xcb-util-image_0.4.0.orig.tar.bz2",
+    "version": "0.4.0-2"
+  },
+  "xcb-util-keysyms_0.4.0-1build3.debian.tar.xz": {
+    "sha256": "23dfbb54ff32bd0b0a67da70793e5496fa7e0334eea37388532d1981c2f34597",
+    "source": "xcb-util-keysyms",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util-keysyms/xcb-util-keysyms_0.4.0-1build3.debian.tar.xz",
+    "version": "0.4.0-1build3"
+  },
+  "xcb-util-keysyms_0.4.0-1build3.dsc": {
+    "sha256": "5a83beb9ffb67c550e9dd89a2dfdc814176be49f50b51838525c8baf20457a5a",
+    "source": "xcb-util-keysyms",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util-keysyms/xcb-util-keysyms_0.4.0-1build3.dsc",
+    "version": "0.4.0-1build3"
+  },
+  "xcb-util-keysyms_0.4.0.orig.tar.bz2": {
+    "sha256": "0ef8490ff1dede52b7de533158547f8b454b241aa3e4dcca369507f66f216dd9",
+    "source": "xcb-util-keysyms",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util-keysyms/xcb-util-keysyms_0.4.0.orig.tar.bz2",
+    "version": "0.4.0-1build3"
+  },
+  "xcb-util-renderutil_0.3.9-1build3.debian.tar.xz": {
+    "sha256": "ff35b6b5a8d009d7f607f447eec42a1ec2de5186f38e01a43485294188c5170c",
+    "source": "xcb-util-renderutil",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util-renderutil/xcb-util-renderutil_0.3.9-1build3.debian.tar.xz",
+    "version": "0.3.9-1build3"
+  },
+  "xcb-util-renderutil_0.3.9-1build3.dsc": {
+    "sha256": "baff0b59d348632f66f60cbdd7f75a38353bc69eb64ccd1252879598347bf168",
+    "source": "xcb-util-renderutil",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util-renderutil/xcb-util-renderutil_0.3.9-1build3.dsc",
+    "version": "0.3.9-1build3"
+  },
+  "xcb-util-renderutil_0.3.9.orig.tar.bz2": {
+    "sha256": "c6e97e48fb1286d6394dddb1c1732f00227c70bd1bedb7d1acabefdd340bea5b",
+    "source": "xcb-util-renderutil",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util-renderutil/xcb-util-renderutil_0.3.9.orig.tar.bz2",
+    "version": "0.3.9-1build3"
+  },
+  "xcb-util-wm_0.4.1-1.1build2.debian.tar.xz": {
+    "sha256": "cbf5ce21c783753ad6a783addbefc732e5955ce7f5f81af51b03a258d04befda",
+    "source": "xcb-util-wm",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util-wm/xcb-util-wm_0.4.1-1.1build2.debian.tar.xz",
+    "version": "0.4.1-1.1build2"
+  },
+  "xcb-util-wm_0.4.1-1.1build2.dsc": {
+    "sha256": "0c0993c06aa5e20950245d9a8aca3deeb7aa2129ecaf0783bbf37ce5a0ae60be",
+    "source": "xcb-util-wm",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util-wm/xcb-util-wm_0.4.1-1.1build2.dsc",
+    "version": "0.4.1-1.1build2"
+  },
+  "xcb-util-wm_0.4.1.orig.tar.gz": {
+    "sha256": "038b39c4bdc04a792d62d163ba7908f4bb3373057208c07110be73c1b04b8334",
+    "source": "xcb-util-wm",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util-wm/xcb-util-wm_0.4.1.orig.tar.gz",
+    "version": "0.4.1-1.1build2"
+  },
+  "xcb-util_0.4.0-1build2.debian.tar.xz": {
+    "sha256": "035077ebaeeee92ff0a7f2f1d97d2b96d0148c0007f2f689d63ed9bd013aaf98",
+    "source": "xcb-util",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util/xcb-util_0.4.0-1build2.debian.tar.xz",
+    "version": "0.4.0-1build2"
+  },
+  "xcb-util_0.4.0-1build2.dsc": {
+    "sha256": "e403336044c8227452becee1fe6d305db747ac507013a66e70f42e6a4123311b",
+    "source": "xcb-util",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util/xcb-util_0.4.0-1build2.dsc",
+    "version": "0.4.0-1build2"
+  },
+  "xcb-util_0.4.0.orig.tar.gz": {
+    "sha256": "0ed0934e2ef4ddff53fcc70fc64fb16fe766cd41ee00330312e20a985fd927a7",
+    "source": "xcb-util",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util/xcb-util_0.4.0.orig.tar.gz",
+    "version": "0.4.0-1build2"
+  },
   "xxhash_0.8.1-1.debian.tar.xz": {
     "sha256": "d40aa223e90b85435082857b64573541ba9a995841717496e8975aed97241550",
     "source": "xxhash",
@@ -3255,6 +6855,16 @@
     "source": "xxhash",
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xxhash/xxhash_0.8.1.orig.tar.gz",
     "version": "0.8.1-1"
+  },
+  "xz-utils.deb": {
+    "files": {
+      "xz": "bin/xz"
+    },
+    "package": "xz-utils",
+    "sha256": "f8c1cb748418a5be33851f8b6e218f0b82db0680dc34d4a675f9aa065f6c63fe",
+    "source": "xz-utils",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xz-utils/xz-utils_5.2.5-2ubuntu1.2_amd64.deb",
+    "version": "5.2.5-2ubuntu1.2"
   },
   "xz-utils_5.2.5-2ubuntu1.2.debian.tar.xz": {
     "sha256": "602bf9898bea5ae02284e16c7a2a52cb8e0086b5bea406e7f50999464260c287",
@@ -3350,5 +6960,15 @@
     "url": "https://files.pythonhosted.org/packages/fd/e5/6d36f92a197c3c17729a2125e29c169f460538a7d939a27eaaa6dcfcba8e/zstandard-0.25.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
     "version": "0.25.0",
     "wheel": "zstandard"
+  },
+  "zstd.deb": {
+    "files": {
+      "zstd": "bin/zstd"
+    },
+    "package": "zstd",
+    "sha256": "ed24d3ce81f08cce91010b65202301c3193ae22b0e08f50b8829929ff56b0b2a",
+    "source": "libzstd",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libz/libzstd/zstd_1.4.8+dfsg-3build1_amd64.deb",
+    "version": "1.4.8+dfsg-3build1"
   }
 }

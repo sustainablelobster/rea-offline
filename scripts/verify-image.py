@@ -17,13 +17,15 @@ def verify_image(app, sbom):
             raise ValueError(f"Image and checkout disagree on {name}")
     if digest(app/'legal/sbom.json') != digest(sbom):
         raise ValueError('SBOM mismatch')
+    if digest(app/'legal/licensing.json') != digest(sbom.with_name('licensing.json')):
+        raise ValueError('Licensing report mismatch')
     sources = notices = 0
     for name, entry in json.loads((ROOT/'sources.json').read_text()).items():
         if 'package' in entry:
             if (app/'legal/notices'/entry['package']).stat().st_size == 0:
                 raise ValueError(f'Empty notice for {name}')
             notices += 1
-        if name.endswith('-src') or ('source' in entry and 'package' not in entry):
+        if name in ('nativeaot', 'upstream') or 'sdist' in entry or name.endswith('-src') or ('source' in entry and 'package' not in entry):
             if digest(app/'legal/sources'/name) != entry['sha256']:
                 raise ValueError(f'Unexpected embedded source {name}')
             sources += 1

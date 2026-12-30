@@ -10,7 +10,7 @@ import tarfile
 import tempfile
 
 from fetch import ROOT, digest, verify
-from catalog import report, discover
+from catalog import report, discover, check_sources, licensing
 
 IMAGE = "REA-x86_64.AppImage"
 EPOCH = 1735689600
@@ -122,7 +122,7 @@ def native(cache, lock, app, work):
         if not doc.is_file():
             # These split packages use symlinks to a sibling's notice.
             # Only regular files are imported from the distribution archives.
-            parent = {'binutils': 'binutils-common', 'ncurses': 'libtinfo6',
+            parent = {'gcc-12': 'gcc-12-base', 'binutils': 'binutils-common', 'ncurses': 'libtinfo6',
                       'python3.10': 'libpython3.10-minimal'}.get(entry['source'], entry['source'])
             doc = tree / 'usr/share/doc' / parent / 'copyright'
         if not doc.is_file() or not doc.resolve().is_relative_to(tree):
@@ -152,6 +152,39 @@ def nativeaot(cache, app, work):
     copy(source / 'LICENSE.md', classes / 'LICENSE-ghidra-nativeaot.md')
     run(java / "jar", '--create', '--file', app / 'nativeaot.jar',
         '--date=2025-01-01T00:00:00Z', '-C', classes, '.')
+
+
+def extras(cache, app, work):
+    bundle = Path(os.environ['REA_FIRMWARE_BUNDLE'])
+    shutil.copytree(bundle, app/'firmware', copy_function=shutil.copyfile)
+    manifest = json.loads((bundle/'manifest.json').read_text())
+    if not any(e['pname'] == 'binwalk' and e['version'] == '3.1.0' for e in manifest):
+        raise ValueError("Review Binwalk version change")
+    for name in ('binwalk', 'sasquatch', 'sasquatch-v4be', 'fsck.erofs'):
+        (app/'firmware/bin'/name).chmod(0o755)
+        copy(ROOT/'packaging/firmware', app/'bin'/name, True)
+    (app/'firmware/lib/ld-linux-x86-64.so.2').chmod(0o755)
+    for name in ('unblob', 'jefferson', 'ubireader_extract_files', 'ubireader_extract_images'):
+        copy(ROOT/'packaging/unblob', app/'bin'/name, True)
+    (app/'native/bin/7z.so').symlink_to('../lib/7z.so')
+    unpack(cache/'chromium', app/'chromium', select=lambda n: not n.endswith('/chromedriver'))
+    copy(ROOT/'packaging/chromium', app/'bin/chromium', True)
+    # Read the pinned SquashFS without executing the vendor's runtime.
+    run('unsquashfs', '-no-progress', '-processors', '2', '-o', '189632',
+        '-d', app/'cutter', cache/'cutter')
+    copy(ROOT/'packaging/cutter', app/'bin/cutter', True)
+    unpack(cache/'docker-cli', app/'bin', select=lambda n: n == 'docker/docker')
+    unpack(cache/'agent-python', app/'agent')
+    copy(ROOT/'packaging/agent-env', app/'agent/bin/agent-env', True)
+    # Use the exact npm release including its bundled production dependencies.
+    copy(cache/'rea', app/'desktop/rea.tgz')
+    for key in ('upstream', 'nativeaot'):
+        copy(cache/key, app/'legal/sources'/key)
+    for key, files in [('docker-cli-src', ['LICENSE', 'NOTICE']),
+                       ('cutter-src', ['COPYING']), ('ghidra-src', ['NOTICE']), ('binwalk-src', ['LICENSE']),
+                       ('runtime-src', ['LICENSE']), ('chromium-src', ['LICENSE'])]:
+        unpack(cache/key, app/'legal/notices'/key,
+               select=lambda n: n.partition('/')[2] in files)
 
 
 def assemble(cache, lock, app, work):
@@ -185,24 +218,28 @@ def assemble(cache, lock, app, work):
     unpack(cache / 'rizin', app / 'rizin', strip=False,
            select=lambda n: n == 'bin/rizin' or n.startswith('share/'))
     native(cache, lock, app, work)
+    extras(cache, app, work)
     for name, entry in lock.items():
         if 'wheel' in entry:
-            unzip(cache / name, app / 'native/wheels')
-        elif name.endswith('-license'):
+            target = ('agent/lib/python3.12/site-packages' if entry.get('environment') == 'agent'
+                      else 'native/wheels')
+            unzip(cache / name, app / target)
+        elif name.endswith(('-license', '-notice')):
             copy(cache / name, app / 'legal/notices' / name)
-        elif name.endswith('-src') or ('source' in entry and 'package' not in entry):
+        elif 'sdist' in entry or name.endswith('-src') or ('source' in entry and 'package' not in entry):
             copy(cache / name, app / 'legal/sources' / name)
-    copy(ROOT / 'packaging/unblob', app / 'bin/unblob', True)
+
     inventory = json.loads((ROOT / 'inventory.json').read_text())
     if inventory['tools']['rea']['version'] != json.loads((app/'rea/package.json').read_text())['version']:
         raise ValueError('Unexpected REA version')
     if discover(cache / 'upstream') != json.loads((ROOT / 'discovery.json').read_text()):
         raise ValueError('Review updated upstream dependencies and refresh discovery.json')
+    (app/'legal/licensing.json').write_text(json.dumps(licensing(lock, app), sort_keys=True, indent=2)+'\n')
     (app / 'legal/sbom.json').write_text(json.dumps(report(lock, inventory, app), sort_keys=True, indent=2) + '\n')
-    for name in ['sources.json', 'inventory.json', 'discovery.json', 'scripts/build.py',
-                 'scripts/catalog.py', 'scripts/fetch.py', 'packaging/AppRun', 'packaging/native',
-                 'packaging/rea.desktop', 'packaging/unblob', 'flake.nix', 'flake.lock', 'tests/test_build.py']:
+    for name in ['sources.json', 'inventory.json', 'discovery.json', 'flake.nix', 'flake.lock']:
         copy(ROOT / name, app / 'legal' / name)
+    for name in ('scripts', 'packaging', 'tests'):
+        shutil.copytree(ROOT/name, app/'legal'/name, ignore=shutil.ignore_patterns('__pycache__'))
     for f in app.rglob('*'):
         if f.is_symlink():
             if os.path.isabs(os.readlink(f)) or not f.resolve(strict=True).is_relative_to(app):
@@ -213,21 +250,18 @@ def assemble(cache, lock, app, work):
 
 def image(app, runtime, path, mode):
     with tempfile.TemporaryDirectory(dir=path.parent) as folder:
-        payload = Path(folder) / 'payload'
+        payload = Path(folder) / 'image'
         # -mkfs-time and -all-time work across squashfs-tools 4.5 and later.
         env = os.environ.copy()
         env.pop("SOURCE_DATE_EPOCH", None)
         sp.run(['mksquashfs', app, payload, '-noappend', '-all-root', '-no-xattrs',
-                '-no-progress', '-quiet', '-processors', '3', '-mem', '512M', '-b', '1M',
+                '-offset', str(runtime.stat().st_size), '-no-progress', '-quiet', '-processors', '3', '-mem', '512M', '-b', '1M',
                 '-mkfs-time', str(EPOCH), '-all-time', str(EPOCH), *COMPRESS[mode]],
                env=env, check=True)
-        tmp = Path(folder) / 'image'
-        with tmp.open('wb') as out:
-            for part in (runtime, payload):
-                with part.open('rb') as f:
-                    shutil.copyfileobj(f, out)
-        tmp.chmod(0o755)
-        tmp.replace(path)
+        with payload.open('r+b') as out, runtime.open('rb') as src:
+            shutil.copyfileobj(src, out)
+        payload.chmod(0o755)
+        payload.replace(path)
 
 
 def main():
@@ -238,6 +272,7 @@ def main():
     p.add_argument('--compression', choices=['zstd', 'fast', 'store'], default='zstd')
     opts = p.parse_args()
     lock = verify(opts.cache)
+    check_sources(lock, opts.cache)
     opts.work.mkdir(parents=True, exist_ok=True)
     opts.out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=opts.work) as folder:
@@ -249,6 +284,7 @@ def main():
         app.rename(last)
     path = opts.out / IMAGE
     copy(last / 'legal/sbom.json', opts.out / 'sbom.json')
+    copy(last/'legal/licensing.json', opts.out/'licensing.json')
     image(last, opts.cache / 'runtime', path, opts.compression)
     (opts.out / 'SHA256SUMS').write_text(f'{digest(path)}  {IMAGE}\n')
     print(f'{path}: {path.stat().st_size:,} bytes')

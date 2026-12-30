@@ -89,6 +89,26 @@
       "version": "12.3.1",
       "license": "MIT",
       "github": "mitmproxy/mitmproxy"
+    },
+    "chromium": {
+      "version": "159.0.8154.112-1",
+      "license": "BSD-3-Clause and component licenses",
+      "github": "ungoogled-software/ungoogled-chromium-portablelinux"
+    },
+    "cutter": {
+      "version": "2.4.1",
+      "license": "GPL-3.0-only and component licenses",
+      "github": "rizinorg/cutter"
+    },
+    "docker-cli": {
+      "version": "29.10.2",
+      "license": "Apache-2.0",
+      "github": "docker/cli"
+    },
+    "agent-python": {
+      "version": "3.12.16+20261215",
+      "license": "PSF-2.0 and component licenses",
+      "github": "astral-sh/python-build-standalone"
     }
   },
   "native": "sources.json",
@@ -104,14 +124,14 @@
     "LLDB": "The LLDB trace adapter in this release runs through NativeMacOSProvider."
   },
   "pending": {
-    "Chromium": "Check portable browser, sandbox compatibility, source and notice obligations.",
-    "Cutter": "Check the GUI runtime, plugins, licensing and the REA bridge.",
-    "Binwalk": "Build and verify the version 3 provider and dependency closure.",
-    "Unblob": "The Linux 26.6.4 engine is bundled. Check sandbox behavior, wheel licenses and format-specific external extractors.",
-    "AgentEnv": "The desktop build workflow requires a Docker service, container images, and a separate Python >=3.11.4 environment for agentenv-framework 0.9.1485.",
+    "Chromium": "Portable 159.0.8154.112-1 included. Check sandbox launch on supported graphical hosts. The portable build recipe is only part of the corresponding source and notice set.",
+    "Cutter": "2.4.1 loads the REA Python bridge on Jammy under Xvfb. Resolve matching Qt, Python, Rizin and bundled plugin sources and notices.",
+    "Binwalk": "3.1.0 and selected helpers included. Reconcile optional format-specific tools and the Rust dependency graph.",
+    "Unblob": "All 15 external commands are present. Review bundled wheel native dependencies and third-party notices.",
+    "AgentEnv": "The 0.9.1485 client, CPython 3.12, REA runtime archive and Docker CLI are included. Desktop images, apt dependencies and application-specific inputs still require provisioning.",
     "Frida": "Review the optional native component and unresolved upstream notices.",
     "pwntools, pyelftools, Unicorn and pwndbg": "Review optional providers, native dependencies and component notices.",
     "ida-pro-mcp": "Verify optional integration licensing separately from the vendor application.",
-    "Component review": "Check runtime static dependencies, bundled archives, missing notices and corresponding source completeness before redistribution."
+    "Component review": "Resolve the documented original notice gaps and verify the source and notice sets of bundled runtimes, language packages and nested archives."
   }
 }

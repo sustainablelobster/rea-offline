@@ -6,6 +6,7 @@
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
       inherit (pkgs) lib;
+      firmware = import ./packaging/firmware.nix { inherit pkgs; };
       tools = with pkgs; [
         python3 curl cacert dpkg unzip zip squashfsTools xz zstd _7zz
         binutils gnumake jq git
@@ -23,6 +24,7 @@
         nativeBuildInputs = tools ++ [ pkgs.jdk25_headless ];
         disallowedReferences = [ inputs ];
       } ''
+        export REA_FIRMWARE_BUNDLE=${firmware}
         export JAVA_HOME=${pkgs.jdk25_headless}
         export HOME=$TMPDIR
         cd ${src}
@@ -31,7 +33,8 @@
     in {
       packages.${system} = {
         default = image; appimage = image; fetch = inputs;
-        builder = pkgs.runCommand "rea-builder" { nativeBuildInputs = tools ++ [ pkgs.jdk25_headless ]; } "touch $out";
+        inherit firmware;
+        builder = pkgs.runCommand "rea-builder" { inherit firmware; nativeBuildInputs = tools ++ [ pkgs.jdk25_headless ]; } "touch $out";
       };
       devShells.${system}.default = pkgs.mkShell { packages = tools; };
       checks.${system}.unit = pkgs.runCommand "rea-tests" { nativeBuildInputs = tools; } ''

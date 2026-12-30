@@ -30,8 +30,8 @@ jobs:
         run: |
           /usr/bin/time -v nix build --offline .#appimage
           mkdir dist
-          cp -L result/* dist/
-          chmod +x dist/*.AppImage
+          cp -L result/*.json result/SHA256SUMS dist/
+          ln -s "$(realpath result/REA-x86_64.AppImage)" dist/REA-x86_64.AppImage
           (cd dist && sha256sum -c SHA256SUMS)
           df -h /
           du -sh /nix/store dist
@@ -49,13 +49,21 @@ jobs:
           jq -r '.release_blockers[]' dist/coverage.json >> "$GITHUB_STEP_SUMMARY"
           size=$(stat -c %s dist/REA-x86_64.AppImage)
           echo "Image size $size bytes" >> "$GITHUB_STEP_SUMMARY"
-          if (( size >= 2147483648 )); then
-            echo '::warning::Image exceeds GitHub asset limit. Review compression measurements.'
-          elif python3 scripts/catalog.py --release >/dev/null; then
+          if python3 scripts/catalog.py --release >/dev/null; then
             echo 'eligible=true' >> "$GITHUB_OUTPUT"
           else
             echo '::warning::Distribution review outstanding. Withholding public artifacts.'
           fi
+      - name: Record capacity
+        if: always()
+        run: |
+          {
+            echo '### Runner resources after build and tests'
+            echo '```'
+            df -h / /nix
+            free -h
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Record provenance
         if: steps.review.outputs.eligible == 'true'
         run: |
@@ -64,6 +72,8 @@ jobs:
             --arg sha256 "$(cut -d' ' -f1 dist/SHA256SUMS)" \
             '{commit:$commit,run:$run,store:$store,builder:$builder,sha256:$sha256}' > dist/provenance.json
           cp sources.json discovery.json flake.lock dist/
+          unlink dist/REA-x86_64.AppImage
+          cp result/REA-x86_64.AppImage dist/
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.review.outputs.eligible == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

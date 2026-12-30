@@ -14,12 +14,32 @@ for (const name of ["@napi-rs/lzma", "@lydell/node-pty"]) require(root + "/rea/n
 ' "$app"
 for tool in 'node/bin/node' 'jdk/bin/java' 'bin/ps' 'bin/prlimit' 'bin/ilspycmd' 'bin/mitmdump' \
     'kuna/kuna' 'bin/adb' 'bin/wakaru' 'bin/yr' 'bin/gdb' 'bin/yara' 'bin/sigrok-cli' \
-    'bin/python3' 'bin/unblob' 'bin/objdump' 'wabt/bin/wasm-validate' 'bin/apktool' 'bin/capinfos' 'bin/tshark'
+    'bin/python3' 'bin/unblob' 'bin/chromium' 'bin/docker' 'agent/bin/agent-env' 'bin/binwalk' 'bin/objdump' 'wabt/bin/wasm-validate' 'bin/apktool' 'bin/capinfos' 'bin/tshark'
 do
     echo "$tool"
     timeout 90 "$app/$tool" --version > log 2>&1 || { cat log; exit 1; }
     head -1 log
 done
+"$app/bin/fsck.erofs" -V
+"$app/bin/unblob" --show-external-dependencies > deps
+cat deps
+if grep -q '✗' deps; then exit 1; fi
+for name in jefferson ubireader_extract_files ubireader_extract_images; do
+    "$app/bin/$name" --help >/dev/null
+done
+for name in sasquatch sasquatch-v4be; do
+    "$app/bin/$name" -version 2>&1 | grep -q 'unsquashfs version'
+done
+"$app/agent/bin/python3" -I -B -c 'import agent_env,sys,tarfile
+with tarfile.open(sys.argv[1]) as archive:
+    assert archive.getmember("package/scripts/rea.mjs").isfile()' "$app/desktop/rea.tgz"
+"$app/bin/python3" -c 'import gzip; gzip.open("sample.gz","wb").write(b"offline fixture")'
+"$app/bin/binwalk" sample.gz > result
+grep -iq gzip result
+"$app/bin/unblob" -p 1 -e /tmp/extracted sample.gz
+grep -qx 'offline fixture' extracted/sample.gz_extract/sample
+LD_LIBRARY_PATH="$app/cutter/usr/lib:$app/native/lib" ldd "$app/cutter/usr/plugins/platforms/libqxcb.so" > deps
+if grep -q "not found" deps; then cat deps; exit 1; fi
 "$app/bin/python3" -c 'import ssl, sqlite3, ctypes'
 "$app/rizin/bin/rizin" -v
 JAVA_HOME="$app/jdk" PATH="$app/jdk/bin:$PATH" "$app/jadx/bin/jadx" --version
@@ -35,6 +55,8 @@ printf '\000asm\001\000\000\000' > empty.wasm
 "$cli" inspect-wasm-artifact /tmp/empty.wasm --json > wasm.json
 "$cli" inspect-with-objdump /bin/true file_headers --json > headers.json
 "$cli" inspect-apktool-client --json > apktool.json
+timeout 180 "$cli" setup --client codex --yes --json > setup.json
+# Re-register over an existing installation without duplicating entries.
 timeout 180 "$cli" setup --client codex --yes --json > setup.json
 test -f "$HOME/.agents/skills/reverse-engineer-anything/SKILL.md"
 timeout 180 "$cli" doctor --client codex --provider ghidra --provider jadx --provider kuna --skill --json > doctor.json

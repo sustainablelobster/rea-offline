@@ -49,6 +49,8 @@ jobs:
           printf '%s  REA-x86_64.AppImage\n' "$DIGEST" | sha256sum -c -
           cmp sources.json ../sources.json
           cmp flake.lock ../flake.lock
+          python3 ../scripts/transport.py .
+          if [[ -f PARTSUMS ]]; then rm REA-x86_64.AppImage; fi
           version=$(jq -er '.tools.rea.version' ../inventory.json)
           tag="rea-$version-${GITHUB_SHA:0:12}"
           gh release create "$tag" --target "$GITHUB_SHA" --generate-notes \
