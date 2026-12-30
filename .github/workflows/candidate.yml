@@ -23,6 +23,12 @@ jobs:
       - name: Prefetch locked sources and build tools
         run: |
           df -h /
+          # zlib.net has returned inconsistent bytes to hosted runners.
+          # Seed the same fixed-output path from the upstream release.
+          version=$(jq -er '."runtime-zlib-src".version' sources.json)
+          sha=$(jq -er '."runtime-zlib-src".sha256' sources.json)
+          nix store prefetch-file --name runtime-zlib-src --expected-hash "$sha" \
+            "https://github.com/madler/zlib/releases/download/v$version/zlib-$version.tar.gz"
           nix build --no-link .#fetch .#builder
           nix flake check --no-build
           python3 -m unittest discover -s tests
@@ -35,7 +41,7 @@ jobs:
           (cd dist && sha256sum -c SHA256SUMS)
           df -h /
           du -sh /nix/store dist
-          cat dist/SHA256SUMS >> "$GITHUB_STEP_SUMMARY"
+          tee -a "$GITHUB_STEP_SUMMARY" < dist/SHA256SUMS
       - name: Exercise the exact image without networking
         run: |
           for os in ubuntu:22.04 debian:12-slim ubuntu:24.04 ubuntu:26.04 debian:13-slim; do
