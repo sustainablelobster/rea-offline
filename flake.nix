@@ -12,9 +12,20 @@
         binutils gnumake jq git
       ];
       entries = builtins.fromJSON (builtins.readFile ./sources.json);
+      # Maven Central rate-limits shared runners. Try Google's mirror first.
+      mavenCentral = "https://repo.maven.apache.org/maven2/";
+      mavenMirror = "https://maven-central.storage-download.googleapis.com/maven2/";
+      fetchUrls = url:
+        lib.optional (lib.hasPrefix mavenCentral url)
+          (mavenMirror + lib.removePrefix mavenCentral url)
+        ++ [ url ];
       inputs = pkgs.linkFarm "rea-sources" (lib.mapAttrsToList (name: entry: {
         inherit name;
-        path = pkgs.fetchurl { name = lib.replaceStrings ["~"] ["-"] name; inherit (entry) url sha256; };
+        path = pkgs.fetchurl {
+          name = lib.replaceStrings ["~"] ["-"] name;
+          urls = fetchUrls entry.url;
+          inherit (entry) sha256;
+        };
       }) entries);
       src = lib.fileset.toSource {
         root = ./.;
