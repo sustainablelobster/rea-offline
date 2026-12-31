@@ -1,0 +1,56 @@
+{
+  "description": "REA 7.2.0 Linux x86-64, before adding Unblob. Zstandard 15 SquashFS, 1 MiB blocks.",
+  "sha256": "50ccf55f424441602a238e7b78277d3d68eb4af27231539f4bca243929c78738",
+  "measurements": [
+    {
+      "squashfs": "zstd",
+      "transport": "none",
+      "bytes": 1842612728,
+      "startup": {
+        "seconds": 2.394,
+        "rss_kib": 74080
+      }
+    },
+    {
+      "squashfs": "zstd",
+      "transport": "zst",
+      "bytes": 1837851868,
+      "compression": {
+        "seconds": 38.844,
+        "rss_kib": 173968
+      },
+      "extraction": {
+        "seconds": 11.671,
+        "rss_kib": 22424
+      }
+    },
+    {
+      "squashfs": "zstd",
+      "transport": "7z",
+      "preset": "fast",
+      "bytes": 1833387546,
+      "compression": {
+        "seconds": 456.155,
+        "rss_kib": 22588
+      },
+      "extraction": {
+        "seconds": 18.017,
+        "rss_kib": 22588
+      }
+    },
+    {
+      "squashfs": "zstd",
+      "transport": "xz",
+      "preset": "fast",
+      "bytes": 1833827844,
+      "compression": {
+        "seconds": 661.88,
+        "rss_kib": 22588
+      },
+      "extraction": {
+        "seconds": 21.737,
+        "rss_kib": 22588
+      }
+    }
+  ]
+}

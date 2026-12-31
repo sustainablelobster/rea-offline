@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=REA Offline
+Comment=Inspect local software artifacts with REA
+Exec=AppRun --help
+Type=Application
+Terminal=true
+Icon=rea
+Categories=Development;

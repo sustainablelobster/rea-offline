@@ -1,0 +1,33 @@
+name: Discover updates
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  issues: write
+concurrency: updates
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Resolve proposed updates
+        run: |
+          python3 scripts/update.py
+          python3 scripts/check-tools.py > providers.json
+          python3 scripts/providers.py
+          if [[ $(date -u +%u) == 1 ]]; then scripts/refresh-native.sh; fi
+      - name: Open or resume draft and request a candidate build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/propose-update.sh
+      - if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title 'REA discovery needs review' \
+            --body "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

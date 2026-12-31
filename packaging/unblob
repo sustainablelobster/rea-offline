@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH='' cd -- "${0%/*}/.." && pwd -P)
+export LD_LIBRARY_PATH="$root/native/lib" PYTHONHOME="$root/native"
+export MAGIC="$root/native/share/misc/magic.mgc"
+export PATH="$root/bin:$PATH"
+unset PYTHONPATH
+exec "$root/native/bin/python3.10" -s -B -c '
+import os, sys
+# Keep the loader search path private to Python. Child tools select their own libraries.
+os.environ.pop("LD_LIBRARY_PATH", None)
+sys.path[0] = os.path.join(sys.prefix, "wheels")
+from importlib.metadata import entry_points
+sys.argv.pop(0)
+entry, = entry_points(group="console_scripts", name=sys.argv[0])
+main = entry.load()
+sys.exit(main())
+' "${0##*/}" "$@"

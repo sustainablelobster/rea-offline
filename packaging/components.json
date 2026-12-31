@@ -1,0 +1,79 @@
+[
+  {
+    "license": "BSD-3-Clause",
+    "name": "Vectorscan",
+    "notice": "legal/notices/vectorscan-src/LICENSE",
+    "parent": "pyperscan",
+    "version": "5.4.9"
+  },
+  {
+    "license": "MIT",
+    "name": "libffi",
+    "notice": "legal/notices/cffi-libffi-src/LICENSE",
+    "parent": "cffi",
+    "version": "3.4.6"
+  },
+  {
+    "license": "BSD-2-Clause",
+    "name": "LZ4",
+    "notice": "legal/notices/lz4-header",
+    "parent": "lz4",
+    "version": "1.9.4"
+  },
+  {
+    "license": "BSD-3-Clause",
+    "name": "Zstandard",
+    "notice": "native/wheels/backports_zstd-1.9.0.dist-info/licenses/LICENSE_zstd.txt",
+    "parent": "backports.zstd",
+    "version": "1.6.0"
+  },
+  {
+    "license": "BSD-3-Clause",
+    "name": "Zstandard",
+    "notice": "legal/notices/zstd-license",
+    "parent": "zstandard",
+    "version": "1.5.7"
+  },
+  {
+    "license": "MIT",
+    "name": "libyaml",
+    "notice": "legal/notices/libyaml-license",
+    "parent": "pyyaml",
+    "version": "0.2.6"
+  },
+  {
+    "license": "Apache-2.0",
+    "name": "OpenSSL",
+    "notice": "legal/notices/openssl-license",
+    "parent": "cryptography",
+    "version": "4.0.3"
+  },
+  {
+    "license": "LGPL-2.1-or-later",
+    "name": "glibc",
+    "notice": "native/share/common-licenses/LGPL-2.1",
+    "parent": "yr",
+    "version": "2.43-2ubuntu2.7"
+  },
+  {
+    "license": "Python-2.0",
+    "name": "CPython",
+    "notice": "legal/notices/mitmdump-python-license",
+    "parent": "mitmdump",
+    "version": "3.15.1"
+  },
+  {
+    "license": "Apache-2.0",
+    "name": "OpenSSL",
+    "notice": "legal/notices/mitmdump-openssl-license",
+    "parent": "mitmdump",
+    "version": "3.5.9"
+  },
+  {
+    "license": "libpng-2.0",
+    "name": "libpng",
+    "notice": "legal/notices/aapt2-libpng-license",
+    "parent": "apktool",
+    "version": "1.6.44"
+  }
+]
