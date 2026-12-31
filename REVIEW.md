@@ -115,7 +115,7 @@ offline runtime prerequisite.
 
 ## Evidence from the headless development image
 
-- The CycloneDX 1.5 SBOM lists 673 components. Each has a license label.
+- The CycloneDX 1.5 SBOM lists 681 components. Each has a license label.
   The report preserves mixed terms as names, including package-specific
   shorthand. It makes no assertion that every listed term applies to every
   file. The dependency edges describe ILSpy only. The wider component list
@@ -304,13 +304,20 @@ offline runtime prerequisite.
   notices accompany these linked builds. The platform binaries are nested
   in the original JAR and are not launcher commands.
 - **mitmdump** contains a frozen Python 3.15.1 interpreter with OpenSSL
-  3.5.9. Their license texts are preserved. The remaining evidence concerns
-  the native mitmproxy_rs and pylsqpack extensions, whose included third-party
-  code needs matching attribution.
+  3.5.9. Their license texts are preserved. The archive reader hashes nine
+  members against eight original wheels in the [mitmproxy lock](https://github.com/mitmproxy/mitmproxy/blob/v12.3.1/uv.lock).
+  This includes the Linux redirector and both aioquic extensions. Original
+  metadata, licenses and nested SBOMs accompany those records. The
+  [pylsqpack source](https://github.com/aiortc/pylsqpack/tree/0.3.23)
+  also supplies the separate ls-qpack MIT notice. MarkupSafe has its own
+  metadata and license in the frozen archive. Its locally built extension
+  has a separate digest and no claimed wheel match.
 - **Rust binaries** contain paths identifying 227 distinct package versions.
-  Five match the existing Binwalk source pins. The other 222 use pinned
-  reference archives for declarations and notices. Their manifests and
-  license texts are under `legal/notices/rust`. Supplemental texts cover
+  Six upstream CycloneDX files also supply SHA-256 checksums for 489
+  distinct registry packages, including build and platform-specific inputs.
+  Together the observations cover 651 versions. Of these, 17 reuse Binwalk
+  sources and 634 use pinned reference archives. The verifier checks registry
+  hashes against the lock. Original manifests and license texts are under `legal/notices/rust`. Supplemental texts cover
   missing archive files. The [tinyzip manifest](https://github.com/lovasoa/tinyzip/blob/26cdbc441d5db08ac26bfbd7ba23557707d8524a/Cargo.toml)
   supplies an MIT declaration only. These paths can include compiler
   dependencies and omit linked code. A complete check still needs build

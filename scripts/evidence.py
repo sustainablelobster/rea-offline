@@ -319,6 +319,9 @@ def rust_notices(cache, lock, app):
                 if item.isfile() and item.size and re.match(
                         'licen[cs]e|copying|notice|copyright|unlicense', Path(item.name).name, re.I):
                     parts.extend([item.name.encode(), archive.extractfile(item).read()])
+            if 'header' in row:
+                header = archive.extractfile(identity+'/'+row['header']).read().splitlines()
+                parts.extend(line for line in header if line.startswith(b'//'))
             if 'supplement' in row:
                 parts.append(('Supplement: '+row['supplement']).encode())
             elif len(parts) == 1:
@@ -334,25 +337,40 @@ def rust_references(app, lock, binaries):
     paths = [app/'bin/yr', app/'bin/wakaru', app/'kuna/kuna', *(app/p for p in binaries),
              *(app/'rea/node_modules').rglob('*.node')]
     result = {}
+
+    def observe(name, path, expected=None):
+        if name in crates_by_name:
+            key = crates_by_name[name]
+            files = ['legal/sources/'+key]
+        elif name in refs:
+            key = refs[name]
+            files = ['legal/notices/rust/'+name+'.txt']
+            if 'supplement' in lock[key]:
+                files.append(lock[key]['supplement'])
+        else:
+            raise ValueError(f'Review newly observed package {name} in {path}')
+        if name not in result:
+            result[name] = dict(input=key, files={p: digest(app/p) for p in files}, observed_in=[], manifests=[])
+        if expected is not None:
+            if expected != lock[key]['sha256']:
+                raise ValueError(f'Upstream SBOM checksum mismatch for {name}')
+            result[name]['manifests'].append(str(path.relative_to(app)))
+        else:
+            result[name]['observed_in'].append(str(path.relative_to(app)))
+
     for path in sorted(paths):
         for raw in sorted(set(re.findall(rb'/([a-zA-Z0-9_-]+-\d+\.\d+\.\d+(?:[+.-][A-Za-z0-9_.-]+)?)/',
                                          path.read_bytes()))):
-            name = raw.decode()
-            if name.startswith('cpython-'):
-                continue
-            if name in crates_by_name:
-                key = crates_by_name[name]
-                files = ['legal/sources/'+key]
-            elif name in refs:
-                key = refs[name]
-                files = ['legal/notices/rust/'+name+'.txt']
-                if 'supplement' in lock[key]:
-                    files.append(lock[key]['supplement'])
-            else:
-                raise ValueError(f'Review newly observed package path {name} in {path}')
-            if name not in result:
-                result[name] = dict(input=key, files={p: digest(app/p) for p in files}, observed_in=[])
-            result[name]['observed_in'].append(str(path.relative_to(app)))
+            if not raw.startswith(b'cpython-'):
+                observe(raw.decode(), path)
+    manifests = list((app/'native/wheels').glob('*.dist-info/sboms/*.cyclonedx.json'))
+    manifests.extend((app/'legal/notices').glob('frozen-*/*.cyclonedx.json'))
+    for path in sorted(manifests):
+        for component in json.loads(path.read_text())['components']:
+            if component['bom-ref'].startswith('path+file:'):
+                continue  # First-party workspace sources, not registry packages.
+            sha, = (h['content'] for h in component['hashes'] if h['alg'] == 'SHA-256')
+            observe(component['name']+'-'+component['version'], path, sha)
     if refs.keys() - result.keys():
         raise ValueError('Stale Rust notice references')
     return result

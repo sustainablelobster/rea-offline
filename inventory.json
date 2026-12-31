@@ -110,8 +110,7 @@
   },
   "pending": {
     "Apktool 3.0.3 aapt2": "The four prebuilt resources match the tagged blobs. The framework NOTICE and libpng 1.6.44 license are included. Establish the static dependency list and accompanying notices for the Linux, macOS and Windows aapt2 builds, including the Apache 2.0 section 4 notices for Android code.",
-    "mitmdump 12.3.1": "The frozen archive includes CPython 3.15.1 and OpenSSL 3.5.9. Their texts are included. Its mitmproxy_rs and pylsqpack extensions lack matching component manifests and third-party notices. Verify the MIT and BSD notices for their bundled code.",
-    "Rust prebuilds": "The path references in Wakaru, Kuna, yr, the REA LZMA addon and native wheels recover only part of each dependency list. Obtain the build manifests for the remaining MIT and BSD attributions. tinyzip 0.4.0 declares MIT without an original copyright document."
+    "Rust prebuilds": "Upstream wheel SBOMs account for 489 registry versions. Wakaru, Kuna, yr, the REA LZMA addon and the remaining native wheels still have only partial linkage evidence. Verify the remaining MIT and BSD notices against their exact build manifests. tinyzip 0.4.0 declares MIT without an original copyright document."
   },
   "upstream_credits": {
     "bundled": [
@@ -216,6 +215,7 @@
     "Rizin": "The release source tar includes the static build subprojects and LGPL/GPL texts. Each retained sigdb entry matches the reference database and has a pattern source. The unmatched ARM Visual Studio 2010 entry is excluded.",
     "REA manifest notices": "Keep the published Apache-2.0 and MIT declarations, available author metadata, source snapshots and license texts. The MIT template is explicitly marked. No missing copyright holder or year was inferred.",
     "Native wheel libraries": "The CFFI Linux workflow selects static libffi 3.4.6. The pyperscan 0.3.0 Linux recipe selects Vectorscan 5.4.9. The LZ4, Zstandard, libyaml, LIEF and OpenSSL versions match the observed wheel builds. Remaining Rust attribution is tracked separately.",
-    "YARA-X static runtime": "The executable identifies Ubuntu glibc 2.43-2ubuntu2.7. The image includes that exact source, distribution patches and the YARA-X Cargo workspace, lockfile and release workflow. The source subset excludes test data, editor assets, website and playground. See legal/packaging/RELINK.md."
+    "YARA-X static runtime": "The executable identifies Ubuntu glibc 2.43-2ubuntu2.7. The image includes that exact source, distribution patches and the YARA-X Cargo workspace, lockfile and release workflow. The source subset excludes test data, editor assets, website and playground. See legal/packaging/RELINK.md.",
+    "mitmdump native extensions": "Nine members match eight reference wheels locked in mitmproxy 12.3.1. Original license files, wheel SBOMs and the vendored ls-qpack MIT text accompany them. MarkupSafe was built separately and retains its own notices. CPython 3.15.1 and OpenSSL 3.5.9 license copies are included."
   }
 }

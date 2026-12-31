@@ -57,6 +57,7 @@ def propose(folder):
                 if asset.get('digest') != 'sha256:' + entry['sha256']:
                     raise ValueError(f"Missing or inconsistent upstream digest for {name}")
             if name == 'mitmdump':
+                entry['local_extensions'] = lock[name]['local_extensions']
                 lock['mitmdump-src'] = pin(lock['mitmdump-src']['url'].replace(old, version))
             if name == 'apktool':
                 # Compare the new nested resources with the last reviewed set.

@@ -10,6 +10,7 @@ import android
 import component_licenses as terms
 import crates
 import evidence
+import frozen
 import managed
 from fetch import ROOT, digest
 
@@ -191,6 +192,7 @@ def report(lock, inventory, app, evidence_report):
                 licenses=terms.names(row['labels']), properties=terms.properties(row['scope'], [row['notice']]),
                 hashes=[{'alg': 'SHA-256', 'content': entry['sha256']}]))
     components.extend(android.components(lock, evidence_report['android']['packages']))
+    components.extend(frozen.components(lock, evidence_report['frozen']['packages']))
     components.extend(embedded_components())
     components.append(dict(type='library', name='jadx-core', version=jadx_version(lock),
                            licenses=[{'license': {'id': 'Apache-2.0'}}]))
@@ -333,11 +335,14 @@ def licensing(lock, app):
                                  'rea/licenses', 'native/share/common-licenses')
                     for p in sorted((app/root).rglob('*')) if p.is_file()}
     notice_files['node/LICENSE'] = digest(app/'node/LICENSE')
+    for manifest in (app/'native/wheels').glob('*.dist-info/sboms/*.json'):
+        notice_files[str(manifest.relative_to(app))] = digest(manifest)
     for pkg in records.values():
         for path in pkg.get('notices', []):
             notice_files[path] = digest(app/path)
     return dict(packages=records, jars=archives, firmware=firmware, review_digest=review_digest(),
                 native_files=evidence.native_files(app, lock), firmware_links=evidence.firmware_links(app),
+                frozen=frozen.inventory(app, lock),
                 android=android.inventory(app, lock), rust_references=evidence.rust_references(app, lock, binaries),
                 signatures={str(p.relative_to(app)): digest(p)
                             for p in sorted((app/'rizin/share/rizin/sigdb').rglob('*.sig'))},
@@ -377,6 +382,7 @@ def audit(lock, inventory):
 def check_component_evidence(lock, data, sbom):
     if 'apktool' in lock or any('package' in row or 'maven' in row for row in lock.values()):
         android.check(lock, data, sbom)
+        frozen.check(lock, data, sbom)
         evidence.check_native(lock, data['native_files'])
         if len(data['signatures']) != 75 or 'node/LICENSE' not in data['notice_files']:
             raise ValueError('Incomplete Rizin or Node evidence')
@@ -392,7 +398,8 @@ def check_component_evidence(lock, data, sbom):
         for key, pin in lock.items():
             if 'reference' in pin:
                 ref = data['rust_references'][pin['reference']]
-                if (ref['input'] != key or not ref['observed_in'] or not ref['files'] or
+                if (ref['input'] != key or not (ref['observed_in'] or ref['manifests']) or not ref['files'] or
+                        set(ref['manifests']) - data['notice_files'].keys() or
                         any(data['notice_files'].get(p) != sha for p, sha in ref['files'].items())):
                     raise ValueError(f'Missing Rust evidence for {key}')
     for component in sbom['components']:

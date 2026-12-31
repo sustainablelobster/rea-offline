@@ -1326,6 +1326,91 @@
     "sha256": "00764fcc23f0f2ac6d2619a1f9192e55176ecaaa525e76a47aaabc5d87fb087f",
     "url": "https://raw.githubusercontent.com/frida/frida-gum/17.31.1/COPYING"
   },
+  "frozen-aioquic": {
+    "frozen": "aioquic",
+    "license": "BSD-3-Clause",
+    "members": {
+      "aioquic/_buffer.abi3.so": "af4bf090e0a1dc152565b7fb962e683961701f4220cba7bc7542700ae1c8fdc4",
+      "aioquic/_crypto.abi3.so": "d658b1005ff118f761bcdb73b307258538efbc294c37d28398af7f1ab2657b09"
+    },
+    "sha256": "43ae3b11d43400a620ca0b4b4885d12b76a599c2cbddba755f74bebfa65fe587",
+    "url": "https://files.pythonhosted.org/packages/b0/0f/4a280923313b831892caaa45348abea89e7dd2e4422a86699bb0e506b1dd/aioquic-1.2.0-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "version": "1.2.0"
+  },
+  "frozen-bcrypt": {
+    "frozen": "bcrypt",
+    "license": "Apache-2.0",
+    "members": {
+      "bcrypt/_bcrypt.abi3.so": "a05c09bb81aae3816a243b6dc7fa16a72a5fb94437d019025b30f6161a23758c"
+    },
+    "sha256": "611f0a17aa4a25a69362dcc299fda5c8a3d4f160e2abb3831041feb77393a14a",
+    "url": "https://files.pythonhosted.org/packages/d4/8d/5e43d9584b3b3591a6f9b68f755a4da879a59712981ef5ad2a0ac1379f7a/bcrypt-5.0.0-cp39-abi3-manylinux_2_34_x86_64.whl",
+    "version": "5.0.0"
+  },
+  "frozen-brotli": {
+    "frozen": "brotli",
+    "license": "MIT",
+    "members": {
+      "_brotli.cpython-315-x86_64-linux-gnu.so": "c2894b264418a96369c40f91fcd8e9c0998cfacbf173ca3da490789e85f83342"
+    },
+    "sha256": "f00ff4b56caf151365c77988eb85a4a71eb26fe63047d4084d5614e06d65e3cf",
+    "url": "https://files.pythonhosted.org/packages/46/39/7b7d53d7cea61f35f6b52ea149804523d01e532bf26017eed4351d82a7ad/brotli-1.2.1-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "version": "1.2.1"
+  },
+  "frozen-cffi": {
+    "frozen": "cffi",
+    "license": "MIT-0",
+    "members": {
+      "_cffi_backend.cpython-315-x86_64-linux-gnu.so": "a018fa9b2c1ed502419027c54d70c06d4fe130a282096b5d585130df5bb7ca69"
+    },
+    "sha256": "aeae0e330c9f6acd681f647d46cefd30c29f93e3392882e792e82080c9691399",
+    "url": "https://files.pythonhosted.org/packages/44/16/29e6d01b388bef055ecd6ca8244b3f4d336bd09e92d5d892187b9601084e/cffi-2.1.1-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "version": "2.1.1"
+  },
+  "frozen-cryptography": {
+    "frozen": "cryptography",
+    "license": "Apache-2.0 OR BSD-3-Clause",
+    "members": {
+      "cryptography/hazmat/bindings/_rust.abi3t.so": "f4b8dda12668bb2447bd44faf4ccbd8cbc061e2dd74a7b2a1a8e29de3a94d757"
+    },
+    "sha256": "e105ab60406787da31fccc883fc0f733af1efd78f0136a4599692c4083a73d0c",
+    "url": "https://files.pythonhosted.org/packages/24/95/83378121ef3eaaaf71d4b781577ff794acb39b9e1b87a3f156898c8497ed/cryptography-50.0.2-cp315-abi3.abi3t-manylinux_2_34_x86_64.whl",
+    "version": "50.0.2"
+  },
+  "frozen-mitmproxy-linux": {
+    "frozen": "mitmproxy-linux",
+    "license": "MIT",
+    "members": {
+      "mitmproxy-linux-redirector": "93049ca65327f64eadbb49267eefb800d4721247350b58afbf9cb2ad85e87895"
+    },
+    "sha256": "b5b1c277980ba37de4af21da19fd67466e0ebdefba7c0c325d6c9d48c32a94f8",
+    "url": "https://files.pythonhosted.org/packages/fa/ef/32bf79a030d7d0775c31d0c866d68030da386d738be284e8527c0ffa230e/mitmproxy_linux-0.12.15-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "version": "0.12.15"
+  },
+  "frozen-mitmproxy-rs": {
+    "frozen": "mitmproxy-rs",
+    "license": "MIT",
+    "members": {
+      "mitmproxy_rs/mitmproxy_rs.abi3.so": "237d523892a47c14d861fb9c340c5f16a21ddeec0c07bf015eab1de14445c6cc"
+    },
+    "sha256": "dfb364abc722a0c55099047fcdc2987c44d496ea7f5ae199a238268de1b09d15",
+    "url": "https://files.pythonhosted.org/packages/83/d4/6ebfa9950727c8da2a750e0aea64518ac9ed237599cdf3f6d54d01ce1110/mitmproxy_rs-0.12.15-cp312-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "version": "0.12.15"
+  },
+  "frozen-pylsqpack": {
+    "frozen": "pylsqpack",
+    "license": "BSD-3-Clause",
+    "members": {
+      "pylsqpack/_binding.abi3.so": "6db1bc28eb6bd93a2ce79af6ec23cb50b2b31739e6e61fb4a871b8905349cc12"
+    },
+    "sha256": "829a2466b80af9766cf0ad795b866796a4000cec441a0eb222357efd01ec6d42",
+    "url": "https://files.pythonhosted.org/packages/1f/46/1f0eb601215bc7596e3003dde6a4c9ad457a4ab35405cdcc56c0727cdf49/pylsqpack-0.3.23-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "version": "0.3.23"
+  },
+  "frozen-pylsqpack-src": {
+    "sha256": "f55b126940d8b3157331f123d4428d703a698a6db65a6a7891f7ec1b90c86c56",
+    "url": "https://files.pythonhosted.org/packages/9a/f3/2681d5d38cd789a62352e105619d353d3c245f463a376c1b9a735e3c47b3/pylsqpack-0.3.23.tar.gz"
+  },
   "fs-2.4.16-py2.py3-none-any.whl": {
     "license": "See wheel metadata",
     "sha256": "660064febbccda264ae0b6bace80a8d1be9e089e0a5eb2427b7d517f9a91545c",
@@ -3616,6 +3701,9 @@
     "url": "https://codeload.github.com/kt3k/minimisted/tar.gz/95fdfb8d6efb9546c1117854fe3a58105f6332ce"
   },
   "mitmdump": {
+    "local_extensions": {
+      "markupsafe/_speedups.cpython-315-x86_64-linux-gnu.so": "6d8a0ecf4cdd6ff8e341d15dfab22289dff203fbf533df76a226adc37fd566c5"
+    },
     "sha256": "f7b4237f5702f6cd21357fe6e4680a7e905f8f9b816b872230d018ea696c34d5",
     "url": "https://downloads.mitmproxy.org/12.3.1/mitmproxy-12.3.1-linux-x86_64.tar.gz"
   },
@@ -4643,6 +4731,16 @@
     "sha256": "e567177890eb1617b1f774005b66b26b2377afd138a2ca37aae7d8f0c81429d4",
     "url": "https://static.crates.io/crates/addr2line/addr2line-0.27.1.crate"
   },
+  "reference-adler2-2.0.1": {
+    "reference": "adler2-2.0.1",
+    "sha256": "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa",
+    "url": "https://static.crates.io/crates/adler2/adler2-2.0.1.crate"
+  },
+  "reference-aead-0.5.2": {
+    "reference": "aead-0.5.2",
+    "sha256": "d122413f284cf2d62fb1b7db97e02edb8cda96d769b16e443a4f6195e35662b0",
+    "url": "https://static.crates.io/crates/aead/aead-0.5.2.crate"
+  },
   "reference-ahash-0.8.12": {
     "reference": "ahash-0.8.12",
     "sha256": "5a15f179cd60c4584b8a8c596927aadc462e27f2ca70c04e0071964a73ba7a75",
@@ -4688,20 +4786,55 @@
     "sha256": "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000",
     "url": "https://static.crates.io/crates/anstyle/anstyle-1.0.14.crate"
   },
+  "reference-anstyle-parse-1.0.0": {
+    "reference": "anstyle-parse-1.0.0",
+    "sha256": "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e",
+    "url": "https://static.crates.io/crates/anstyle-parse/anstyle-parse-1.0.0.crate"
+  },
+  "reference-anstyle-query-1.1.5": {
+    "reference": "anstyle-query-1.1.5",
+    "sha256": "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc",
+    "url": "https://static.crates.io/crates/anstyle-query/anstyle-query-1.1.5.crate"
+  },
+  "reference-anstyle-wincon-3.0.11": {
+    "reference": "anstyle-wincon-3.0.11",
+    "sha256": "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d",
+    "url": "https://static.crates.io/crates/anstyle-wincon/anstyle-wincon-3.0.11.crate"
+  },
   "reference-anyhow-1.0.103": {
     "reference": "anyhow-1.0.103",
     "sha256": "2a4385e2e34eb35d6b3efe798b9eb88096925d87726c0798709bf56d9ed84af3",
     "url": "https://static.crates.io/crates/anyhow/anyhow-1.0.103.crate"
+  },
+  "reference-anyhow-1.0.104": {
+    "reference": "anyhow-1.0.104",
+    "sha256": "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470",
+    "url": "https://static.crates.io/crates/anyhow/anyhow-1.0.104.crate"
   },
   "reference-anyhow-1.0.105": {
     "reference": "anyhow-1.0.105",
     "sha256": "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902",
     "url": "https://static.crates.io/crates/anyhow/anyhow-1.0.105.crate"
   },
+  "reference-approx-0.5.1": {
+    "reference": "approx-0.5.1",
+    "sha256": "cab112f0a86d568ea0e627cc1d6be74a1e9cd55214684db5561995f6dad897c6",
+    "url": "https://static.crates.io/crates/approx/approx-0.5.1.crate"
+  },
   "reference-arc-swap-1.7.1": {
     "reference": "arc-swap-1.7.1",
     "sha256": "69f7f8c3906b62b754cd5326047894316021dcfe5a194c8ea52bdd94934a3457",
     "url": "https://static.crates.io/crates/arc-swap/arc-swap-1.7.1.crate"
+  },
+  "reference-arc-swap-1.9.2": {
+    "reference": "arc-swap-1.9.2",
+    "sha256": "c049c0be4daef0b145cb3555416b3b8ef5b7888a38aea1a3a155801fe7b0810b",
+    "url": "https://static.crates.io/crates/arc-swap/arc-swap-1.9.2.crate"
+  },
+  "reference-arrayvec-0.7.8": {
+    "reference": "arrayvec-0.7.8",
+    "sha256": "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56",
+    "url": "https://static.crates.io/crates/arrayvec/arrayvec-0.7.8.crate"
   },
   "reference-asn1-0.24.1": {
     "reference": "asn1-0.24.1",
@@ -4713,6 +4846,113 @@
     "sha256": "b7f43a50ac4fdca5df8e885c21b835997f0a1cdee65494a6847694a98652d9d8",
     "url": "https://static.crates.io/crates/asn1-rs/asn1-rs-0.7.2.crate"
   },
+  "reference-asn1_derive-0.24.1": {
+    "reference": "asn1_derive-0.24.1",
+    "sha256": "909e307f1cc32bb8bccbd98f446e6d1bf03fa30f7b53a4337da7181ad30fa11a",
+    "url": "https://static.crates.io/crates/asn1_derive/asn1_derive-0.24.1.crate"
+  },
+  "reference-assert_matches-1.5.0": {
+    "reference": "assert_matches-1.5.0",
+    "sha256": "9b34d609dfbaf33d6889b2b7106d3ca345eacad44200913df5ba02bfd31d2ba9",
+    "url": "https://static.crates.io/crates/assert_matches/assert_matches-1.5.0.crate"
+  },
+  "reference-async-channel-2.5.0": {
+    "reference": "async-channel-2.5.0",
+    "sha256": "924ed96dd52d1b75e9c1a3e6275715fd320f5f9439fb5a4a11fa51f4221158d2",
+    "url": "https://static.crates.io/crates/async-channel/async-channel-2.5.0.crate"
+  },
+  "reference-async-task-4.7.1": {
+    "reference": "async-task-4.7.1",
+    "sha256": "8b75356056920673b02621b35afd0f7dda9306d03c79a30f5c56c44cf256e3de",
+    "url": "https://static.crates.io/crates/async-task/async-task-4.7.1.crate"
+  },
+  "reference-async-trait-0.1.89": {
+    "reference": "async-trait-0.1.89",
+    "sha256": "9035ad2d096bed7955a320ee7e2230574d28fd3c3a0f186cbea1ff3c7eed5dbb",
+    "url": "https://static.crates.io/crates/async-trait/async-trait-0.1.89.crate"
+  },
+  "reference-atomic-waker-1.1.2": {
+    "reference": "atomic-waker-1.1.2",
+    "sha256": "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0",
+    "url": "https://static.crates.io/crates/atomic-waker/atomic-waker-1.1.2.crate"
+  },
+  "reference-autocfg-1.5.0": {
+    "reference": "autocfg-1.5.0",
+    "sha256": "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8",
+    "url": "https://static.crates.io/crates/autocfg/autocfg-1.5.0.crate"
+  },
+  "reference-autocfg-1.5.1": {
+    "reference": "autocfg-1.5.1",
+    "sha256": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+    "url": "https://static.crates.io/crates/autocfg/autocfg-1.5.1.crate"
+  },
+  "reference-aya-0.14.0": {
+    "reference": "aya-0.14.0",
+    "sha256": "66e644424fada9fff4fdc63848db1732fb69b626e8328202ef55c03df1f4d939",
+    "url": "https://static.crates.io/crates/aya/aya-0.14.0.crate"
+  },
+  "reference-aya-build-0.2.0": {
+    "reference": "aya-build-0.2.0",
+    "sha256": "609b414caa508f04d2dbbc9481ad6869f43ab9ab1dc9abd237fca27c0818f663",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/aya-build/aya-build-0.2.0.crate"
+  },
+  "reference-aya-ebpf-0.2.1": {
+    "reference": "aya-ebpf-0.2.1",
+    "sha256": "eace5970943931fea46a8cbdca208a8f6a9e0413d85a5a6c4e168f0b909570bc",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/aya-ebpf/aya-ebpf-0.2.1.crate"
+  },
+  "reference-aya-ebpf-bindings-0.2.0": {
+    "reference": "aya-ebpf-bindings-0.2.0",
+    "sha256": "cf1f19286ebbda6673099b68d049034838f08e4939cef66c998a8d3e62825d76",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/aya-ebpf-bindings/aya-ebpf-bindings-0.2.0.crate"
+  },
+  "reference-aya-ebpf-cty-0.3.0": {
+    "reference": "aya-ebpf-cty-0.3.0",
+    "sha256": "0884264bc8a51a49fed03df8feada3a21d703cf501dae33c28bdba5d2313ef33",
+    "url": "https://static.crates.io/crates/aya-ebpf-cty/aya-ebpf-cty-0.3.0.crate"
+  },
+  "reference-aya-ebpf-macros-0.2.0": {
+    "reference": "aya-ebpf-macros-0.2.0",
+    "sha256": "23e3a7f86e914df106dd00f9d757bc93f7d5c93380c51eead23d8d2ccd15a87a",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/aya-ebpf-macros/aya-ebpf-macros-0.2.0.crate"
+  },
+  "reference-aya-log-0.3.0": {
+    "reference": "aya-log-0.3.0",
+    "sha256": "476912cd6322ecf481a48f9db82207406a472563875eef014e927800522aac5c",
+    "url": "https://static.crates.io/crates/aya-log/aya-log-0.3.0.crate"
+  },
+  "reference-aya-log-common-0.2.0": {
+    "reference": "aya-log-common-0.2.0",
+    "sha256": "d14c56374a63b20cb1d76108bf9ff2a75e137d47f57f32f2841ef74153b2186a",
+    "url": "https://static.crates.io/crates/aya-log-common/aya-log-common-0.2.0.crate"
+  },
+  "reference-aya-log-ebpf-0.2.0": {
+    "reference": "aya-log-ebpf-0.2.0",
+    "sha256": "9d6b48fdc4454a2474f89970d6c6fdd1f9a9da5190d3c824d9341c6666831316",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/aya-log-ebpf/aya-log-ebpf-0.2.0.crate"
+  },
+  "reference-aya-log-ebpf-macros-0.2.0": {
+    "reference": "aya-log-ebpf-macros-0.2.0",
+    "sha256": "13a22cc8e903fb5241357d2f48f26afc3fb9dcb7febe54405e94707cf73e5918",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/aya-log-ebpf-macros/aya-log-ebpf-macros-0.2.0.crate"
+  },
+  "reference-aya-log-parser-0.2.0": {
+    "reference": "aya-log-parser-0.2.0",
+    "sha256": "f52d032162a42a191cd9b4ac35a212848c08b9335d2c9a92eaef8f281792757a",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/aya-log-parser/aya-log-parser-0.2.0.crate"
+  },
+  "reference-aya-obj-0.3.0": {
+    "reference": "aya-obj-0.3.0",
+    "sha256": "8c76b9c75d9cdc155ff8f6a06d61e873f67bf47be8cfa92a3b5aaea43f4b4077",
+    "url": "https://static.crates.io/crates/aya-obj/aya-obj-0.3.0.crate"
+  },
   "reference-base64-0.23.0": {
     "reference": "base64-0.23.0",
     "sha256": "b25655df2c3cdd83c5e5b293b88acd880332b2ddadd7c30ac43144fdc0033da9",
@@ -4722,6 +4962,16 @@
     "reference": "base64-0.23.1",
     "sha256": "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5",
     "url": "https://static.crates.io/crates/base64/base64-0.23.1.crate"
+  },
+  "reference-bitflags-2.13.1": {
+    "reference": "bitflags-2.13.1",
+    "sha256": "b588b76d00fde79687d7646a9b5bdf3cc0f655e0bbd080335a95d7e96f3587da",
+    "url": "https://static.crates.io/crates/bitflags/bitflags-2.13.1.crate"
+  },
+  "reference-bitflags-2.9.1": {
+    "reference": "bitflags-2.9.1",
+    "sha256": "1b8e56985ec62d17e9c1001dc89c88ecd7dc08e47eba5ec7c29c7b5eeecde967",
+    "url": "https://static.crates.io/crates/bitflags/bitflags-2.9.1.crate"
   },
   "reference-bitvec-1.0.1": {
     "reference": "bitvec-1.0.1",
@@ -4733,26 +4983,131 @@
     "sha256": "ddcec3d12c579d40898fe0a9a358a803c23e9c52ca3c425707f81c9436211837",
     "url": "https://static.crates.io/crates/bitvec/bitvec-1.1.1.crate"
   },
+  "reference-blake2-0.10.6": {
+    "reference": "blake2-0.10.6",
+    "sha256": "46502ad458c9a52b69d4d4d32775c788b7a1b85e8bc9d482d92250fc0e3f8efe",
+    "url": "https://static.crates.io/crates/blake2/blake2-0.10.6.crate"
+  },
+  "reference-block-buffer-0.10.4": {
+    "reference": "block-buffer-0.10.4",
+    "sha256": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+    "url": "https://static.crates.io/crates/block-buffer/block-buffer-0.10.4.crate"
+  },
+  "reference-block2-0.6.2": {
+    "reference": "block2-0.6.2",
+    "sha256": "cdeb9d870516001442e364c5220d3574d2da8dc765554b4a617230d33fa58ef5",
+    "supplement": "legal/notices/reference-block2-0.6.2-license",
+    "url": "https://static.crates.io/crates/block2/block2-0.6.2.crate"
+  },
+  "reference-block2-0.6.2-license": {
+    "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+    "url": "https://raw.githubusercontent.com/madsmtm/objc2/b4167b582b2f75f9a1be75495c41b765344fd03c/LICENSE.md"
+  },
+  "reference-blocking-1.6.2": {
+    "reference": "blocking-1.6.2",
+    "sha256": "e83f8d02be6967315521be875afa792a316e28d57b5a2d401897e2a7921b7f21",
+    "url": "https://static.crates.io/crates/blocking/blocking-1.6.2.crate"
+  },
+  "reference-boringtun-0.7.1": {
+    "reference": "boringtun-0.7.1",
+    "sha256": "15dd6a8a89cbe8997f37ca0cf035e6ea4d64cd2ecea4aed83ffb9f99f7126939",
+    "supplement": "legal/notices/reference-boringtun-0.7.1-license",
+    "url": "https://static.crates.io/crates/boringtun/boringtun-0.7.1.crate"
+  },
+  "reference-boringtun-0.7.1-license": {
+    "sha256": "6dbef24708bad8c727bd80cca58ba8aa1637cdcb2cc6e9a31ea49235717e9391",
+    "url": "https://raw.githubusercontent.com/cloudflare/boringtun/051c9d47dc9c5cb36e461b7d36dcd673820dc98b/LICENSE.md"
+  },
   "reference-bstr-1.14.0": {
     "reference": "bstr-1.14.0",
     "sha256": "a680398c10c7bc0488067c4612226ea905a85f607134b69f3068d505d58c4214",
     "url": "https://static.crates.io/crates/bstr/bstr-1.14.0.crate"
+  },
+  "reference-bumpalo-3.19.0": {
+    "reference": "bumpalo-3.19.0",
+    "sha256": "46c5e41b57b8bba42a04676d81cb89e9ee8e859a1a66f80a5a72e1cb76b34d43",
+    "url": "https://static.crates.io/crates/bumpalo/bumpalo-3.19.0.crate"
   },
   "reference-bumpalo-3.20.3": {
     "reference": "bumpalo-3.20.3",
     "sha256": "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649",
     "url": "https://static.crates.io/crates/bumpalo/bumpalo-3.20.3.crate"
   },
+  "reference-bytemuck-1.25.1": {
+    "reference": "bytemuck-1.25.1",
+    "sha256": "d6aedf8ae72766347502cf3cb4f41cf5e9cc37d28bee90f1fdaaae15f9cf9424",
+    "url": "https://static.crates.io/crates/bytemuck/bytemuck-1.25.1.crate"
+  },
+  "reference-byteorder-lite-0.1.0": {
+    "reference": "byteorder-lite-0.1.0",
+    "sha256": "8f1fe948ff07f4bd06c30984e69f5b4899c516a3ef74f34df92a2df2ab535495",
+    "url": "https://static.crates.io/crates/byteorder-lite/byteorder-lite-0.1.0.crate"
+  },
   "reference-bytes-1.11.1": {
     "reference": "bytes-1.11.1",
     "sha256": "1e748733b7cbc798e1434b6ac524f0c1ff2ab456fe201501e6497c8417a4fc33",
     "url": "https://static.crates.io/crates/bytes/bytes-1.11.1.crate"
+  },
+  "reference-bytes-1.12.1": {
+    "reference": "bytes-1.12.1",
+    "sha256": "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04",
+    "url": "https://static.crates.io/crates/bytes/bytes-1.12.1.crate"
   },
   "reference-bytes-str-0.2.7": {
     "reference": "bytes-str-0.2.7",
     "sha256": "7c60b5ce37e0b883c37eb89f79a1e26fbe9c1081945d024eee93e8d91a7e18b3",
     "supplement": "rea/licenses/Apache-2.0.txt",
     "url": "https://static.crates.io/crates/bytes-str/bytes-str-0.2.7.crate"
+  },
+  "reference-camino-1.2.4": {
+    "reference": "camino-1.2.4",
+    "sha256": "5f2d30e4173c4026932d51d31d6b0613b1fd3014bf3f9f8943d4ba139c437ba0",
+    "url": "https://static.crates.io/crates/camino/camino-1.2.4.crate"
+  },
+  "reference-cargo-platform-0.3.2": {
+    "reference": "cargo-platform-0.3.2",
+    "sha256": "87a0c0e6148f11f01f32650a2ea02d532b2ad4e81d8bd41e6e565b5adc5e6082",
+    "url": "https://static.crates.io/crates/cargo-platform/cargo-platform-0.3.2.crate"
+  },
+  "reference-cargo_metadata-0.23.1": {
+    "reference": "cargo_metadata-0.23.1",
+    "sha256": "ef987d17b0a113becdd19d3d0022d04d7ef41f9efe4f3fb63ac44ba61df3ade9",
+    "url": "https://static.crates.io/crates/cargo_metadata/cargo_metadata-0.23.1.crate"
+  },
+  "reference-cc-1.2.67": {
+    "reference": "cc-1.2.67",
+    "sha256": "e17dd265a7d0f31ef544e1b20e03add05d3b45b491b633b10d67145d2acc1a38",
+    "url": "https://static.crates.io/crates/cc/cc-1.2.67.crate"
+  },
+  "reference-cc-1.4.0": {
+    "reference": "cc-1.4.0",
+    "sha256": "5add81bb678e6cb321aff7fa0dc7689ad82b112dbc032cea19f91d6b8e3582b9",
+    "url": "https://static.crates.io/crates/cc/cc-1.4.0.crate"
+  },
+  "reference-cfg-if-1.0.4": {
+    "reference": "cfg-if-1.0.4",
+    "sha256": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+    "url": "https://static.crates.io/crates/cfg-if/cfg-if-1.0.4.crate"
+  },
+  "reference-cfg_aliases-0.2.1": {
+    "reference": "cfg_aliases-0.2.1",
+    "sha256": "613afe47fcd5fac7ccf1db93babcb082c5994d996f20b8b159f2ad1658eb5724",
+    "url": "https://static.crates.io/crates/cfg_aliases/cfg_aliases-0.2.1.crate"
+  },
+  "reference-chacha20-0.10.1": {
+    "reference": "chacha20-0.10.1",
+    "sha256": "d524456ba66e72eb8b115ff89e01e497f8e6d11d78b70b1aa13c0fbd97540a81",
+    "url": "https://static.crates.io/crates/chacha20/chacha20-0.10.1.crate"
+  },
+  "reference-chacha20-0.9.1": {
+    "reference": "chacha20-0.9.1",
+    "sha256": "c3613f74bd2eac03dad61bd53dbe620703d4371614fe0bc3b9f04dd36fe4e818",
+    "url": "https://static.crates.io/crates/chacha20/chacha20-0.9.1.crate"
+  },
+  "reference-chacha20poly1305-0.10.1": {
+    "reference": "chacha20poly1305-0.10.1",
+    "sha256": "10cd79432192d1c0f4e1a0fef9527696cc039165d729fb41b3f4f4f354c2dc35",
+    "url": "https://static.crates.io/crates/chacha20poly1305/chacha20poly1305-0.10.1.crate"
   },
   "reference-chardetng-1.0.0": {
     "reference": "chardetng-1.0.0",
@@ -4764,10 +5119,25 @@
     "sha256": "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327",
     "url": "https://static.crates.io/crates/chrono/chrono-0.4.45.crate"
   },
+  "reference-cipher-0.4.4": {
+    "reference": "cipher-0.4.4",
+    "sha256": "773f3b9af64447d2ce9850330c473515014aa235e6a783b02db81ff39e4a3dad",
+    "url": "https://static.crates.io/crates/cipher/cipher-0.4.4.crate"
+  },
+  "reference-clap-4.6.2": {
+    "reference": "clap-4.6.2",
+    "sha256": "dd059f9da4f5c36b3787f65d38ccaab1cc315f07b01f89abc8359ee6a8205011",
+    "url": "https://static.crates.io/crates/clap/clap-4.6.2.crate"
+  },
   "reference-clap_builder-4.5.57": {
     "reference": "clap_builder-4.5.57",
     "sha256": "7b12c8b680195a62a8364d16b8447b01b6c2c8f9aaf68bee653be34d4245e238",
     "url": "https://static.crates.io/crates/clap_builder/clap_builder-4.5.57.crate"
+  },
+  "reference-clap_builder-4.6.2": {
+    "reference": "clap_builder-4.6.2",
+    "sha256": "f09628afdcc538b57f3c6341e9c8e9970f18e4a481690a64974d7023bd33548b",
+    "url": "https://static.crates.io/crates/clap_builder/clap_builder-4.6.2.crate"
   },
   "reference-clap_builder-4.6.7": {
     "reference": "clap_builder-4.6.7",
@@ -4784,25 +5154,85 @@
     "sha256": "c3e64b0cc0439b12df2fa678eae89a1c56a529fd067a9115f7827f1fffd22b32",
     "url": "https://static.crates.io/crates/clap_lex/clap_lex-0.7.7.crate"
   },
+  "reference-clap_lex-1.1.0": {
+    "reference": "clap_lex-1.1.0",
+    "sha256": "c8d4a3bb8b1e0c1050499d1815f5ab16d04f0959b233085fb31653fbfc9d98f9",
+    "url": "https://static.crates.io/crates/clap_lex/clap_lex-1.1.0.crate"
+  },
   "reference-clap_lex-1.1.1": {
     "reference": "clap_lex-1.1.1",
     "sha256": "1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486",
     "url": "https://static.crates.io/crates/clap_lex/clap_lex-1.1.1.crate"
+  },
+  "reference-colorchoice-1.0.5": {
+    "reference": "colorchoice-1.0.5",
+    "sha256": "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570",
+    "url": "https://static.crates.io/crates/colorchoice/colorchoice-1.0.5.crate"
+  },
+  "reference-combine-4.6.7": {
+    "reference": "combine-4.6.7",
+    "sha256": "ba5a308b75df32fe02788e748662718f03fde005016435c444eea572398219fd",
+    "url": "https://static.crates.io/crates/combine/combine-4.6.7.crate"
   },
   "reference-compact_str-0.7.1": {
     "reference": "compact_str-0.7.1",
     "sha256": "f86b9c4c00838774a6d902ef931eff7470720c51d90c2e32cfe15dc304737b3f",
     "url": "https://static.crates.io/crates/compact_str/compact_str-0.7.1.crate"
   },
+  "reference-concurrent-queue-2.5.0": {
+    "reference": "concurrent-queue-2.5.0",
+    "sha256": "4ca0197aee26d1ae37445ee532fefce43251d24cc7c166799f4d46817f1d3973",
+    "url": "https://static.crates.io/crates/concurrent-queue/concurrent-queue-2.5.0.crate"
+  },
   "reference-const-oid-0.10.3": {
     "reference": "const-oid-0.10.3",
     "sha256": "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a",
     "url": "https://static.crates.io/crates/const-oid/const-oid-0.10.3.crate"
   },
+  "reference-const-sha1-0.3.0": {
+    "reference": "const-sha1-0.3.0",
+    "sha256": "0d8a42181e0652c2997ae4d217f25b63c5337a52fd2279736e97b832fa0a3cff",
+    "url": "https://static.crates.io/crates/const-sha1/const-sha1-0.3.0.crate"
+  },
+  "reference-core-foundation-0.10.1": {
+    "reference": "core-foundation-0.10.1",
+    "sha256": "b2a6cd9ae233e7f62ba4e9353e81a88df7fc8a5987b8d445b4d90c879bd156f6",
+    "url": "https://static.crates.io/crates/core-foundation/core-foundation-0.10.1.crate"
+  },
+  "reference-core-foundation-0.9.4": {
+    "reference": "core-foundation-0.9.4",
+    "sha256": "91e195e091a93c46f7102ec7818a2aa394e1e1771c3ab4825963fa03e45afb8f",
+    "url": "https://static.crates.io/crates/core-foundation/core-foundation-0.9.4.crate"
+  },
+  "reference-core-foundation-sys-0.8.7": {
+    "reference": "core-foundation-sys-0.8.7",
+    "sha256": "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b",
+    "url": "https://static.crates.io/crates/core-foundation-sys/core-foundation-sys-0.8.7.crate"
+  },
+  "reference-core-graphics-0.25.0": {
+    "reference": "core-graphics-0.25.0",
+    "sha256": "064badf302c3194842cf2c5d61f56cc88e54a759313879cdf03abdd27d0c3b97",
+    "url": "https://static.crates.io/crates/core-graphics/core-graphics-0.25.0.crate"
+  },
+  "reference-core-graphics-types-0.2.0": {
+    "reference": "core-graphics-types-0.2.0",
+    "sha256": "3d44a101f213f6c4cdc1853d4b78aef6db6bdfa3468798cc1d9912f4735013eb",
+    "url": "https://static.crates.io/crates/core-graphics-types/core-graphics-types-0.2.0.crate"
+  },
   "reference-cpp_demangle-0.5.1": {
     "reference": "cpp_demangle-0.5.1",
     "sha256": "0667304c32ea56cb4cd6d2d7c0cfe9a2f8041229db8c033af7f8d69492429def",
     "url": "https://static.crates.io/crates/cpp_demangle/cpp_demangle-0.5.1.crate"
+  },
+  "reference-cpufeatures-0.2.17": {
+    "reference": "cpufeatures-0.2.17",
+    "sha256": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+    "url": "https://static.crates.io/crates/cpufeatures/cpufeatures-0.2.17.crate"
+  },
+  "reference-cpufeatures-0.3.0": {
+    "reference": "cpufeatures-0.3.0",
+    "sha256": "8b2a41393f66f16b0823bb79094d54ac5fbd34ab292ddafb9a0456ac9f87d201",
+    "url": "https://static.crates.io/crates/cpufeatures/cpufeatures-0.3.0.crate"
   },
   "reference-cranelift-assembler-x64-0.135.10": {
     "reference": "cranelift-assembler-x64-0.135.10",
@@ -4841,6 +5271,21 @@
     "sha256": "3c41c07ce15db19296c5ee3bed3019ec95bf2d773fbb28e73bdcb7fbc6ef9196",
     "url": "https://static.crates.io/crates/cranelift-native/cranelift-native-0.135.10.crate"
   },
+  "reference-crc32fast-1.5.0": {
+    "reference": "crc32fast-1.5.0",
+    "sha256": "9481c1c90cbf2ac953f07c8d4a58aa3945c425b7185c9154d67a65e4230da511",
+    "url": "https://static.crates.io/crates/crc32fast/crc32fast-1.5.0.crate"
+  },
+  "reference-critical-section-1.2.0": {
+    "reference": "critical-section-1.2.0",
+    "sha256": "790eea4361631c5e7d22598ecd5723ff611904e3344ce8720784c93e3d83d40b",
+    "url": "https://static.crates.io/crates/critical-section/critical-section-1.2.0.crate"
+  },
+  "reference-crossbeam-channel-0.5.16": {
+    "reference": "crossbeam-channel-0.5.16",
+    "sha256": "d85363c37faeca707aef026efa9f3b34d077bce547e48f770770625c6013679e",
+    "url": "https://static.crates.io/crates/crossbeam-channel/crossbeam-channel-0.5.16.crate"
+  },
   "reference-crossbeam-channel-0.5.17": {
     "reference": "crossbeam-channel-0.5.17",
     "sha256": "98b0cc327b5bc766e7fda9c9260cc0fa81b43a8e240440422dff70788e3f9ef1",
@@ -4866,15 +5311,40 @@
     "sha256": "dc74980687109a3b14c72fd458107bf0baa1da1a1a805e178d15501ba9b86d9d",
     "url": "https://static.crates.io/crates/crossbeam-epoch/crossbeam-epoch-0.9.21.crate"
   },
+  "reference-crossbeam-utils-0.8.22": {
+    "reference": "crossbeam-utils-0.8.22",
+    "sha256": "61803da095bee82a81bb1a452ecc25d3b2f1416d1897eb86430c6159ef717c17",
+    "url": "https://static.crates.io/crates/crossbeam-utils/crossbeam-utils-0.8.22.crate"
+  },
   "reference-crossbeam-utils-0.8.23": {
     "reference": "crossbeam-utils-0.8.23",
     "sha256": "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6",
     "url": "https://static.crates.io/crates/crossbeam-utils/crossbeam-utils-0.8.23.crate"
   },
+  "reference-crunchy-0.2.4": {
+    "reference": "crunchy-0.2.4",
+    "sha256": "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5",
+    "url": "https://static.crates.io/crates/crunchy/crunchy-0.2.4.crate"
+  },
   "reference-crypto-bigint-0.7.11": {
     "reference": "crypto-bigint-0.7.11",
     "sha256": "914c195c4d7fbc5ed7f88d14cbf85914d5c664967658d43404b263913a477e82",
     "url": "https://static.crates.io/crates/crypto-bigint/crypto-bigint-0.7.11.crate"
+  },
+  "reference-crypto-common-0.1.7": {
+    "reference": "crypto-common-0.1.7",
+    "sha256": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+    "url": "https://static.crates.io/crates/crypto-common/crypto-common-0.1.7.crate"
+  },
+  "reference-curve25519-dalek-4.1.3": {
+    "reference": "curve25519-dalek-4.1.3",
+    "sha256": "97fb8b7c4503de7d6ae7b42ab72a5a59857b4c937ec27a3d4539dba95b5ab2be",
+    "url": "https://static.crates.io/crates/curve25519-dalek/curve25519-dalek-4.1.3.crate"
+  },
+  "reference-curve25519-dalek-derive-0.1.1": {
+    "reference": "curve25519-dalek-derive-0.1.1",
+    "sha256": "f46882e17999c6cc590af592290432be3bce0428cb0d5f8b6715e4dc7b383eb3",
+    "url": "https://static.crates.io/crates/curve25519-dalek-derive/curve25519-dalek-derive-0.1.1.crate"
   },
   "reference-cxx-1.0.158": {
     "reference": "cxx-1.0.158",
@@ -4896,6 +5366,28 @@
     "sha256": "bef552e6f588e446098f6ba40d89ac146c8c7b64aade83c051ee00bb5d2bc18d",
     "url": "https://static.crates.io/crates/debugid/debugid-0.8.0.crate"
   },
+  "reference-defmt-0.3.100": {
+    "reference": "defmt-0.3.100",
+    "sha256": "f0963443817029b2024136fc4dd07a5107eb8f977eaf18fcd1fdeb11306b64ad",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/defmt/defmt-0.3.100.crate"
+  },
+  "reference-defmt-1.1.1": {
+    "reference": "defmt-1.1.1",
+    "sha256": "e2953bfe4f93bbd20cc71198842756f77d161884c99ebbabc41d80231ded88d1",
+    "url": "https://static.crates.io/crates/defmt/defmt-1.1.1.crate"
+  },
+  "reference-defmt-macros-1.1.1": {
+    "reference": "defmt-macros-1.1.1",
+    "sha256": "bad9c72e7ca2137e0dc3813245a0d282fd6daad32fd800af018306a9169b5fe8",
+    "url": "https://static.crates.io/crates/defmt-macros/defmt-macros-1.1.1.crate"
+  },
+  "reference-defmt-parser-1.0.0": {
+    "reference": "defmt-parser-1.0.0",
+    "sha256": "10d60334b3b2e7c9d91ef8150abfb6fa4c1c39ebbcf4a81c2e346aad939fee3e",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/defmt-parser/defmt-parser-1.0.0.crate"
+  },
   "reference-der-0.8.2": {
     "reference": "der-0.8.2",
     "sha256": "a878c850e9e421b20262e9b41f9c860e4785fa07541c266b62ff9d1ef998a80a",
@@ -4905,6 +5397,27 @@
     "reference": "der-parser-10.0.0",
     "sha256": "07da5016415d5a3c4dd39b11ed26f915f52fc4e0dc197d87908bc916e51bc1a6",
     "url": "https://static.crates.io/crates/der-parser/der-parser-10.0.0.crate"
+  },
+  "reference-digest-0.10.7": {
+    "reference": "digest-0.10.7",
+    "sha256": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+    "url": "https://static.crates.io/crates/digest/digest-0.10.7.crate"
+  },
+  "reference-dispatch2-0.3.1": {
+    "reference": "dispatch2-0.3.1",
+    "sha256": "1e0e367e4e7da84520dedcac1901e4da967309406d1e51017ae1abfb97adbd38",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/dispatch2/dispatch2-0.3.1.crate"
+  },
+  "reference-displaydoc-0.2.5": {
+    "reference": "displaydoc-0.2.5",
+    "sha256": "97369cbbc041bc366949bc74d34658d6cda5621039731c6310521892a3a20ae0",
+    "url": "https://static.crates.io/crates/displaydoc/displaydoc-0.2.5.crate"
+  },
+  "reference-displaydoc-0.2.6": {
+    "reference": "displaydoc-0.2.6",
+    "sha256": "1ac70aa55017e108007fbaf5aa0f54b021c98f92ff8af59d42eda9da96e3dd4f",
+    "url": "https://static.crates.io/crates/displaydoc/displaydoc-0.2.6.crate"
   },
   "reference-dsa-0.7.0": {
     "reference": "dsa-0.7.0",
@@ -4916,10 +5429,65 @@
     "sha256": "c0681a4fc24c767085329728d8dfba959af91228aa4610cca4f8ce317ba46ae0",
     "url": "https://static.crates.io/crates/ecdsa/ecdsa-0.17.0.crate"
   },
+  "reference-either-1.16.0": {
+    "reference": "either-1.16.0",
+    "sha256": "91622ff5e7162018101f2fea40d6ebf4a78bbe5a49736a2020649edf9693679e",
+    "url": "https://static.crates.io/crates/either/either-1.16.0.crate"
+  },
   "reference-encoding_rs-0.8.44": {
     "reference": "encoding_rs-0.8.44",
     "sha256": "89253175e704ab869b04f9db224d38630e0211a53841a79181deae0889e169f5",
     "url": "https://static.crates.io/crates/encoding_rs/encoding_rs-0.8.44.crate"
+  },
+  "reference-enum_dispatch-0.3.13": {
+    "reference": "enum_dispatch-0.3.13",
+    "sha256": "aa18ce2bc66555b3218614519ac839ddb759a7d6720732f979ef8d13be147ecd",
+    "url": "https://static.crates.io/crates/enum_dispatch/enum_dispatch-0.3.13.crate"
+  },
+  "reference-enumflags2-0.7.12": {
+    "reference": "enumflags2-0.7.12",
+    "sha256": "1027f7680c853e056ebcec683615fb6fbbc07dbaa13b4d5d9442b146ded4ecef",
+    "url": "https://static.crates.io/crates/enumflags2/enumflags2-0.7.12.crate"
+  },
+  "reference-enumflags2_derive-0.7.12": {
+    "reference": "enumflags2_derive-0.7.12",
+    "sha256": "67c78a4d8fdf9953a5c9d458f9efe940fd97a0cab0941c075a813ac594733827",
+    "url": "https://static.crates.io/crates/enumflags2_derive/enumflags2_derive-0.7.12.crate"
+  },
+  "reference-env_filter-2.0.0": {
+    "reference": "env_filter-2.0.0",
+    "sha256": "900d271a03799a1ee8d1ca9b19893b48ca674a9284fefcfb85f05e74ed314217",
+    "url": "https://static.crates.io/crates/env_filter/env_filter-2.0.0.crate"
+  },
+  "reference-env_logger-0.11.11": {
+    "reference": "env_logger-0.11.11",
+    "sha256": "de671bd27a75a797dc9ae289ba1e77276e75e2026408aab65185384e2d5cd3f6",
+    "url": "https://static.crates.io/crates/env_logger/env_logger-0.11.11.crate"
+  },
+  "reference-equivalent-1.0.2": {
+    "reference": "equivalent-1.0.2",
+    "sha256": "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f",
+    "url": "https://static.crates.io/crates/equivalent/equivalent-1.0.2.crate"
+  },
+  "reference-equivalent-1.0.3": {
+    "reference": "equivalent-1.0.3",
+    "sha256": "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826",
+    "url": "https://static.crates.io/crates/equivalent/equivalent-1.0.3.crate"
+  },
+  "reference-errno-0.3.14": {
+    "reference": "errno-0.3.14",
+    "sha256": "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb",
+    "url": "https://static.crates.io/crates/errno/errno-0.3.14.crate"
+  },
+  "reference-event-listener-5.4.1": {
+    "reference": "event-listener-5.4.1",
+    "sha256": "e13b66accf52311f30a0db42147dadea9850cb48cd070028831ae5f5d4b856ab",
+    "url": "https://static.crates.io/crates/event-listener/event-listener-5.4.1.crate"
+  },
+  "reference-event-listener-strategy-0.5.4": {
+    "reference": "event-listener-strategy-0.5.4",
+    "sha256": "8be9f3dfaaffdae2972880079a491a1a8bb7cbed0b8dd7a347f668b4150a3b93",
+    "url": "https://static.crates.io/crates/event-listener-strategy/event-listener-strategy-0.5.4.crate"
   },
   "reference-fast-glob-1.1.2": {
     "reference": "fast-glob-1.1.2",
@@ -4931,10 +5499,40 @@
     "sha256": "7fb47d7306f9a3ba25b44e7b9a94a300548a46709ed27753e28deac8e868b1cd",
     "url": "https://raw.githubusercontent.com/oxc-project/fast-glob/cd1157ebe949c07c2e08ccf7b96f753dfc08e7bd/LICENSE"
   },
+  "reference-fastrand-2.4.1": {
+    "reference": "fastrand-2.4.1",
+    "sha256": "9f1f227452a390804cdb637b74a86990f2a7d7ba4b7d5693aac9b4dd6defd8d6",
+    "url": "https://static.crates.io/crates/fastrand/fastrand-2.4.1.crate"
+  },
+  "reference-fax-0.2.7": {
+    "reference": "fax-0.2.7",
+    "sha256": "caf1079563223d5d59d83c85886a56e586cfd5c1a26292e971a0fa266531ac5a",
+    "url": "https://static.crates.io/crates/fax/fax-0.2.7.crate"
+  },
+  "reference-fdeflate-0.3.7": {
+    "reference": "fdeflate-0.3.7",
+    "sha256": "1e6853b52649d4ac5c0bd02320cddc5ba956bdb407c4b75a2c6b75bf51500f8c",
+    "url": "https://static.crates.io/crates/fdeflate/fdeflate-0.3.7.crate"
+  },
+  "reference-fiat-crypto-0.2.9": {
+    "reference": "fiat-crypto-0.2.9",
+    "sha256": "28dea519a9695b9977216879a3ebfddf92f1c08c05d984f8996aecd6ecdc811d",
+    "url": "https://static.crates.io/crates/fiat-crypto/fiat-crypto-0.2.9.crate"
+  },
   "reference-figment-0.10.19": {
     "reference": "figment-0.10.19",
     "sha256": "8cb01cd46b0cf372153850f4c6c272d9cbea2da513e07538405148f95bd789f3",
     "url": "https://static.crates.io/crates/figment/figment-0.10.19.crate"
+  },
+  "reference-filetime-0.2.29": {
+    "reference": "filetime-0.2.29",
+    "sha256": "5c287a33c7f0a620c38e641e7f60827713987b3c0f26e8ddc9462cc69cf75759",
+    "url": "https://static.crates.io/crates/filetime/filetime-0.2.29.crate"
+  },
+  "reference-find-msvc-tools-0.1.9": {
+    "reference": "find-msvc-tools-0.1.9",
+    "sha256": "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582",
+    "url": "https://static.crates.io/crates/find-msvc-tools/find-msvc-tools-0.1.9.crate"
   },
   "reference-flate2-1.1.9": {
     "reference": "flate2-1.1.9",
@@ -4946,15 +5544,115 @@
     "sha256": "11e4871130dac1d8aba919f1a052b0b8a4a63b716766d6282bfbcb9849d36f89",
     "url": "https://static.crates.io/crates/flirt-sig/flirt-sig-0.2.1.crate"
   },
+  "reference-foldhash-0.2.0": {
+    "reference": "foldhash-0.2.0",
+    "sha256": "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb",
+    "url": "https://static.crates.io/crates/foldhash/foldhash-0.2.0.crate"
+  },
+  "reference-foreign-types-0.3.2": {
+    "reference": "foreign-types-0.3.2",
+    "sha256": "f6f339eb8adc052cd2ca78910fda869aefa38d22d5cb648e6485e4d3fc06f3b1",
+    "url": "https://static.crates.io/crates/foreign-types/foreign-types-0.3.2.crate"
+  },
+  "reference-foreign-types-0.5.0": {
+    "reference": "foreign-types-0.5.0",
+    "sha256": "d737d9aa519fb7b749cbc3b962edcf310a8dd1f4b67c91c4f83975dbdd17d965",
+    "url": "https://static.crates.io/crates/foreign-types/foreign-types-0.5.0.crate"
+  },
+  "reference-foreign-types-macros-0.2.3": {
+    "reference": "foreign-types-macros-0.2.3",
+    "sha256": "1a5c6c585bc94aaf2c7b51dd4c2ba22680844aba4c687be581871a6f518c5742",
+    "url": "https://static.crates.io/crates/foreign-types-macros/foreign-types-macros-0.2.3.crate"
+  },
+  "reference-foreign-types-shared-0.1.1": {
+    "reference": "foreign-types-shared-0.1.1",
+    "sha256": "00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b",
+    "url": "https://static.crates.io/crates/foreign-types-shared/foreign-types-shared-0.1.1.crate"
+  },
+  "reference-foreign-types-shared-0.3.1": {
+    "reference": "foreign-types-shared-0.3.1",
+    "sha256": "aa9a19cbb55df58761df49b23516a86d432839add4af60fc256da840f66ed35b",
+    "url": "https://static.crates.io/crates/foreign-types-shared/foreign-types-shared-0.3.1.crate"
+  },
+  "reference-form_urlencoded-1.2.2": {
+    "reference": "form_urlencoded-1.2.2",
+    "sha256": "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf",
+    "url": "https://static.crates.io/crates/form_urlencoded/form_urlencoded-1.2.2.crate"
+  },
+  "reference-funty-2.0.0": {
+    "reference": "funty-2.0.0",
+    "sha256": "e6d5a32815ae3f33302d95fdcb2ce17862f8c65363dcfd29360480ba1001fc9c",
+    "url": "https://static.crates.io/crates/funty/funty-2.0.0.crate"
+  },
+  "reference-futures-0.3.34": {
+    "reference": "futures-0.3.34",
+    "sha256": "9a31d2a3fbaaeb2af2368bbdd904aa8e812d3c04a1ee10d3171f52d556e5d0a3",
+    "url": "https://static.crates.io/crates/futures/futures-0.3.34.crate"
+  },
+  "reference-futures-channel-0.3.34": {
+    "reference": "futures-channel-0.3.34",
+    "sha256": "b1f9e3d69d39e4862ffed03ed071a76f9a13ba1d9109d355b0f0aa6b15e393c4",
+    "url": "https://static.crates.io/crates/futures-channel/futures-channel-0.3.34.crate"
+  },
   "reference-futures-core-0.3.34": {
     "reference": "futures-core-0.3.34",
     "sha256": "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e",
     "url": "https://static.crates.io/crates/futures-core/futures-core-0.3.34.crate"
   },
+  "reference-futures-executor-0.3.34": {
+    "reference": "futures-executor-0.3.34",
+    "sha256": "031b47cf1a3c6cc8bc2fc76cd437f521619387907d469316e7c0bc278f1f5432",
+    "url": "https://static.crates.io/crates/futures-executor/futures-executor-0.3.34.crate"
+  },
+  "reference-futures-io-0.3.34": {
+    "reference": "futures-io-0.3.34",
+    "sha256": "53c0fa8157de1303bfffdaa1cc2a673bfffb60102f76b0ef4441659124373fed",
+    "url": "https://static.crates.io/crates/futures-io/futures-io-0.3.34.crate"
+  },
+  "reference-futures-lite-2.6.1": {
+    "reference": "futures-lite-2.6.1",
+    "sha256": "f78e10609fe0e0b3f4157ffab1876319b5b0db102a2c60dc4626306dc46b44ad",
+    "url": "https://static.crates.io/crates/futures-lite/futures-lite-2.6.1.crate"
+  },
+  "reference-futures-macro-0.3.34": {
+    "reference": "futures-macro-0.3.34",
+    "sha256": "9fb9654ba8355388abeb8dcb4fc62f511300867002afc858860463bdd9fe0c44",
+    "url": "https://static.crates.io/crates/futures-macro/futures-macro-0.3.34.crate"
+  },
+  "reference-futures-sink-0.3.34": {
+    "reference": "futures-sink-0.3.34",
+    "sha256": "1944426bf7d03f1d14f708785e4b33efd750b36d48a157b836b3efc15ede8e1d",
+    "url": "https://static.crates.io/crates/futures-sink/futures-sink-0.3.34.crate"
+  },
+  "reference-futures-task-0.3.34": {
+    "reference": "futures-task-0.3.34",
+    "sha256": "cd417de3d1d015fc3bfd2b1ea46dfc7bab72ef86f1cc7cc9c78e728b34a6d1fd",
+    "url": "https://static.crates.io/crates/futures-task/futures-task-0.3.34.crate"
+  },
+  "reference-futures-util-0.3.34": {
+    "reference": "futures-util-0.3.34",
+    "sha256": "0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc",
+    "url": "https://static.crates.io/crates/futures-util/futures-util-0.3.34.crate"
+  },
+  "reference-generic-array-0.14.7": {
+    "reference": "generic-array-0.14.7",
+    "sha256": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+    "url": "https://static.crates.io/crates/generic-array/generic-array-0.14.7.crate"
+  },
+  "reference-getrandom-0.2.17": {
+    "reference": "getrandom-0.2.17",
+    "sha256": "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0",
+    "url": "https://static.crates.io/crates/getrandom/getrandom-0.2.17.crate"
+  },
   "reference-getrandom-0.3.3": {
     "reference": "getrandom-0.3.3",
     "sha256": "26145e563e54f2cadc477553f1ec5ee650b00862f0a58bcd12cbdc5f0ea2d2f4",
     "url": "https://static.crates.io/crates/getrandom/getrandom-0.3.3.crate"
+  },
+  "reference-getrandom-0.4.3": {
+    "reference": "getrandom-0.4.3",
+    "sha256": "300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099",
+    "url": "https://static.crates.io/crates/getrandom/getrandom-0.4.3.crate"
   },
   "reference-gimli-0.25.0": {
     "reference": "gimli-0.25.0",
@@ -4991,6 +5689,16 @@
     "sha256": "71217a07f20b48b4938c14203b77b610f8a7fa6762c3f75394a10c5f31e5aee0",
     "url": "https://static.crates.io/crates/globset/globset-0.4.22.crate"
   },
+  "reference-half-2.7.1": {
+    "reference": "half-2.7.1",
+    "sha256": "6ea2d84b969582b4b1864a92dc5d27cd2b77b622a8d79306834f1be5ba20d84b",
+    "url": "https://static.crates.io/crates/half/half-2.7.1.crate"
+  },
+  "reference-hash32-0.3.1": {
+    "reference": "hash32-0.3.1",
+    "sha256": "47d60b12902ba28e2730cd37e95b8c9223af2808df9e902d4df49588d1470606",
+    "url": "https://static.crates.io/crates/hash32/hash32-0.3.1.crate"
+  },
   "reference-hashbrown-0.12.3": {
     "reference": "hashbrown-0.12.3",
     "sha256": "8a9ee70c43aaf417c914396645a0fa852624801b24ebb7ae78fe8272889ac888",
@@ -5021,30 +5729,155 @@
     "sha256": "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a",
     "url": "https://static.crates.io/crates/hashbrown/hashbrown-0.17.1.crate"
   },
+  "reference-heapless-0.9.3": {
+    "reference": "heapless-0.9.3",
+    "sha256": "25ba4bd83f9415b58b4ed8dc5714c76e626a105be4646c02630ad730ad3b5aa4",
+    "url": "https://static.crates.io/crates/heapless/heapless-0.9.3.crate"
+  },
   "reference-hex-0.4.3": {
     "reference": "hex-0.4.3",
     "sha256": "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70",
     "url": "https://static.crates.io/crates/hex/hex-0.4.3.crate"
+  },
+  "reference-hickory-net-0.26.1": {
+    "reference": "hickory-net-0.26.1",
+    "sha256": "e2295ed2f9c31e471e1428a8f88a3f0e1f4b27c15049592138d1eebe9c35b183",
+    "url": "https://static.crates.io/crates/hickory-net/hickory-net-0.26.1.crate"
+  },
+  "reference-hickory-proto-0.26.1": {
+    "reference": "hickory-proto-0.26.1",
+    "sha256": "0bab31817bfb44672a252e97fe81cd0c18d1b2cf892108922f6818820df8c643",
+    "url": "https://static.crates.io/crates/hickory-proto/hickory-proto-0.26.1.crate"
+  },
+  "reference-hickory-resolver-0.26.1": {
+    "reference": "hickory-resolver-0.26.1",
+    "sha256": "f0d58d28879ceecde6607729660c2667a081ccdc082e082675042793960f178c",
+    "url": "https://static.crates.io/crates/hickory-resolver/hickory-resolver-0.26.1.crate"
+  },
+  "reference-hmac-0.12.1": {
+    "reference": "hmac-0.12.1",
+    "sha256": "6c49c37c09c17a53d937dfbb742eb3a961d65a994e6bcdcf37e7399d0cc8ab5e",
+    "url": "https://static.crates.io/crates/hmac/hmac-0.12.1.crate"
+  },
+  "reference-home-0.5.12": {
+    "reference": "home-0.5.12",
+    "sha256": "cc627f471c528ff0c4a49e1d5e60450c8f6461dd6d10ba9dcd3a61d3dff7728d",
+    "url": "https://static.crates.io/crates/home/home-0.5.12.crate"
   },
   "reference-hstr-4.0.1": {
     "reference": "hstr-4.0.1",
     "sha256": "23efb2e58d2f27a96edfa907c26016deb120b7ac8c66a19d2748f0e9c145f3cb",
     "url": "https://static.crates.io/crates/hstr/hstr-4.0.1.crate"
   },
+  "reference-icu_collections-1.5.0": {
+    "reference": "icu_collections-1.5.0",
+    "sha256": "db2fa452206ebee18c4b5c2274dbf1de17008e874b4dc4f0aea9d01ca79e4526",
+    "url": "https://static.crates.io/crates/icu_collections/icu_collections-1.5.0.crate"
+  },
+  "reference-icu_collections-2.2.0": {
+    "reference": "icu_collections-2.2.0",
+    "sha256": "2984d1cd16c883d7935b9e07e44071dca8d917fd52ecc02c04d5fa0b5a3f191c",
+    "url": "https://static.crates.io/crates/icu_collections/icu_collections-2.2.0.crate"
+  },
+  "reference-icu_locale_core-2.2.0": {
+    "reference": "icu_locale_core-2.2.0",
+    "sha256": "92219b62b3e2b4d88ac5119f8904c10f8f61bf7e95b640d25ba3075e6cac2c29",
+    "url": "https://static.crates.io/crates/icu_locale_core/icu_locale_core-2.2.0.crate"
+  },
+  "reference-icu_locid-1.5.0": {
+    "reference": "icu_locid-1.5.0",
+    "sha256": "13acbb8371917fc971be86fc8057c41a64b521c184808a698c02acc242dbf637",
+    "url": "https://static.crates.io/crates/icu_locid/icu_locid-1.5.0.crate"
+  },
+  "reference-icu_locid_transform-1.5.0": {
+    "reference": "icu_locid_transform-1.5.0",
+    "sha256": "01d11ac35de8e40fdeda00d9e1e9d92525f3f9d887cdd7aa81d727596788b54e",
+    "url": "https://static.crates.io/crates/icu_locid_transform/icu_locid_transform-1.5.0.crate"
+  },
+  "reference-icu_locid_transform_data-1.5.0": {
+    "reference": "icu_locid_transform_data-1.5.0",
+    "sha256": "fdc8ff3388f852bede6b579ad4e978ab004f139284d7b28715f773507b946f6e",
+    "url": "https://static.crates.io/crates/icu_locid_transform_data/icu_locid_transform_data-1.5.0.crate"
+  },
   "reference-icu_normalizer-1.5.0": {
     "reference": "icu_normalizer-1.5.0",
     "sha256": "19ce3e0da2ec68599d193c93d088142efd7f9c5d6fc9b803774855747dc6a84f",
     "url": "https://static.crates.io/crates/icu_normalizer/icu_normalizer-1.5.0.crate"
+  },
+  "reference-icu_normalizer-2.2.0": {
+    "reference": "icu_normalizer-2.2.0",
+    "sha256": "c56e5ee99d6e3d33bd91c5d85458b6005a22140021cc324cea84dd0e72cff3b4",
+    "url": "https://static.crates.io/crates/icu_normalizer/icu_normalizer-2.2.0.crate"
+  },
+  "reference-icu_normalizer_data-1.5.0": {
+    "reference": "icu_normalizer_data-1.5.0",
+    "sha256": "f8cafbf7aa791e9b22bec55a167906f9e1215fd475cd22adfcf660e03e989516",
+    "url": "https://static.crates.io/crates/icu_normalizer_data/icu_normalizer_data-1.5.0.crate"
+  },
+  "reference-icu_normalizer_data-2.2.0": {
+    "reference": "icu_normalizer_data-2.2.0",
+    "sha256": "da3be0ae77ea334f4da67c12f149704f19f81d1adf7c51cf482943e84a2bad38",
+    "url": "https://static.crates.io/crates/icu_normalizer_data/icu_normalizer_data-2.2.0.crate"
+  },
+  "reference-icu_properties-1.5.1": {
+    "reference": "icu_properties-1.5.1",
+    "sha256": "93d6020766cfc6302c15dbbc9c8778c37e62c14427cb7f6e601d849e092aeef5",
+    "url": "https://static.crates.io/crates/icu_properties/icu_properties-1.5.1.crate"
+  },
+  "reference-icu_properties-2.2.0": {
+    "reference": "icu_properties-2.2.0",
+    "sha256": "bee3b67d0ea5c2cca5003417989af8996f8604e34fb9ddf96208a033901e70de",
+    "url": "https://static.crates.io/crates/icu_properties/icu_properties-2.2.0.crate"
+  },
+  "reference-icu_properties_data-1.5.0": {
+    "reference": "icu_properties_data-1.5.0",
+    "sha256": "67a8effbc3dd3e4ba1afa8ad918d5684b8868b3b26500753effea8d2eed19569",
+    "url": "https://static.crates.io/crates/icu_properties_data/icu_properties_data-1.5.0.crate"
+  },
+  "reference-icu_properties_data-2.2.0": {
+    "reference": "icu_properties_data-2.2.0",
+    "sha256": "8e2bbb201e0c04f7b4b3e14382af113e17ba4f63e2c9d2ee626b720cbce54a14",
+    "url": "https://static.crates.io/crates/icu_properties_data/icu_properties_data-2.2.0.crate"
+  },
+  "reference-icu_provider-1.5.0": {
+    "reference": "icu_provider-1.5.0",
+    "sha256": "6ed421c8a8ef78d3e2dbc98a973be2f3770cb42b606e3ab18d6237c4dfde68d9",
+    "url": "https://static.crates.io/crates/icu_provider/icu_provider-1.5.0.crate"
+  },
+  "reference-icu_provider-2.2.0": {
+    "reference": "icu_provider-2.2.0",
+    "sha256": "139c4cf31c8b5f33d7e199446eff9c1e02decfc2f0eec2c8d71f65befa45b421",
+    "url": "https://static.crates.io/crates/icu_provider/icu_provider-2.2.0.crate"
+  },
+  "reference-icu_provider_macros-1.5.0": {
+    "reference": "icu_provider_macros-1.5.0",
+    "sha256": "1ec89e9337638ecdc08744df490b221a7399bf8d164eb52a665454e60e075ad6",
+    "url": "https://static.crates.io/crates/icu_provider_macros/icu_provider_macros-1.5.0.crate"
   },
   "reference-idna-1.1.0": {
     "reference": "idna-1.1.0",
     "sha256": "3b0875f23caa03898994f6ddc501886a45c7d3d62d04d2d90788d47be1b1e4de",
     "url": "https://static.crates.io/crates/idna/idna-1.1.0.crate"
   },
+  "reference-idna_adapter-1.2.0": {
+    "reference": "idna_adapter-1.2.0",
+    "sha256": "daca1df1c957320b2cf139ac61e7bd64fed304c5040df000a745aa1de3b4ef71",
+    "url": "https://static.crates.io/crates/idna_adapter/idna_adapter-1.2.0.crate"
+  },
+  "reference-idna_adapter-1.2.2": {
+    "reference": "idna_adapter-1.2.2",
+    "sha256": "cb68373c0d6620ef8105e855e7745e18b0d00d3bdb07fb532e434244cdb9a714",
+    "url": "https://static.crates.io/crates/idna_adapter/idna_adapter-1.2.2.crate"
+  },
   "reference-ignore-0.4.35": {
     "reference": "ignore-0.4.35",
     "sha256": "df0a7d5f105e76bda602bed0a44af048542d3c9af12ec35aaf16f106c6f34270",
     "url": "https://static.crates.io/crates/ignore/ignore-0.4.35.crate"
+  },
+  "reference-image-0.25.10": {
+    "reference": "image-0.25.10",
+    "sha256": "85ab80394333c02fe689eaf900ab500fbd0c2213da414687ebf995a65d5a6104",
+    "url": "https://static.crates.io/crates/image/image-0.25.10.crate"
   },
   "reference-indexmap-2.13.0": {
     "reference": "indexmap-2.13.0",
@@ -5061,10 +5894,65 @@
     "sha256": "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855",
     "url": "https://static.crates.io/crates/indexmap/indexmap-2.14.2.crate"
   },
+  "reference-inout-0.1.4": {
+    "reference": "inout-0.1.4",
+    "sha256": "879f10e63c20629ecabbb64a8010319738c66a5cd0c29b02d63d272b03751d01",
+    "url": "https://static.crates.io/crates/inout/inout-0.1.4.crate"
+  },
+  "reference-internet-checksum-0.2.1": {
+    "reference": "internet-checksum-0.2.1",
+    "sha256": "fc6d6206008e25125b1f97fbe5d309eb7b85141cf9199d52dbd3729a1584dd16",
+    "url": "https://static.crates.io/crates/internet-checksum/internet-checksum-0.2.1.crate"
+  },
+  "reference-internet-packet-0.2.4": {
+    "reference": "internet-packet-0.2.4",
+    "sha256": "5b2fd1d512bb84f06807e5640cb02302f7e29dcc6b6b81b3c0322fb272e008f0",
+    "url": "https://static.crates.io/crates/internet-packet/internet-packet-0.2.4.crate"
+  },
+  "reference-inventory-0.3.24": {
+    "reference": "inventory-0.3.24",
+    "sha256": "a4f0c30c76f2f4ccee3fe55a2435f691ca00c0e4bd87abe4f4a851b1d4dac39b",
+    "url": "https://static.crates.io/crates/inventory/inventory-0.3.24.crate"
+  },
+  "reference-ip_network-0.4.1": {
+    "reference": "ip_network-0.4.1",
+    "sha256": "aa2f047c0a98b2f299aa5d6d7088443570faae494e9ae1305e48be000c9e0eb1",
+    "url": "https://static.crates.io/crates/ip_network/ip_network-0.4.1.crate"
+  },
+  "reference-ip_network_table-0.2.0": {
+    "reference": "ip_network_table-0.2.0",
+    "sha256": "4099b7cfc5c5e2fe8c5edf3f6f7adf7a714c9cc697534f63a5a5da30397cb2c0",
+    "url": "https://static.crates.io/crates/ip_network_table/ip_network_table-0.2.0.crate"
+  },
+  "reference-ip_network_table-deps-treebitmap-0.5.0": {
+    "reference": "ip_network_table-deps-treebitmap-0.5.0",
+    "sha256": "8e537132deb99c0eb4b752f0346b6a836200eaaa3516dd7e5514b63930a09e5d",
+    "url": "https://static.crates.io/crates/ip_network_table-deps-treebitmap/ip_network_table-deps-treebitmap-0.5.0.crate"
+  },
+  "reference-ipconfig-0.3.4": {
+    "reference": "ipconfig-0.3.4",
+    "sha256": "4d40460c0ce33d6ce4b0630ad68ff63d6661961c48b6dba35e5a4d81cfb48222",
+    "url": "https://static.crates.io/crates/ipconfig/ipconfig-0.3.4.crate"
+  },
+  "reference-ipnet-2.12.0": {
+    "reference": "ipnet-2.12.0",
+    "sha256": "d98f6fed1fde3f8c21bc40a1abb88dd75e67924f9cffc3ef95607bad8017f8e2",
+    "url": "https://static.crates.io/crates/ipnet/ipnet-2.12.0.crate"
+  },
   "reference-ipnet-2.12.2": {
     "reference": "ipnet-2.12.2",
     "sha256": "791930b43c0d5973160d90a8f3894509f2b273430f5c5c73b668636d0287c5c0",
     "url": "https://static.crates.io/crates/ipnet/ipnet-2.12.2.crate"
+  },
+  "reference-is_terminal_polyfill-1.70.2": {
+    "reference": "is_terminal_polyfill-1.70.2",
+    "sha256": "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695",
+    "url": "https://static.crates.io/crates/is_terminal_polyfill/is_terminal_polyfill-1.70.2.crate"
+  },
+  "reference-itertools-0.13.0": {
+    "reference": "itertools-0.13.0",
+    "sha256": "413ee7dfc52ee1a4949ceeb7dbc8a33f2d6c088194d9f922fb8318faf1f01186",
+    "url": "https://static.crates.io/crates/itertools/itertools-0.13.0.crate"
   },
   "reference-itertools-0.14.0": {
     "reference": "itertools-0.14.0",
@@ -5081,10 +5969,58 @@
     "sha256": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682",
     "url": "https://static.crates.io/crates/itoa/itoa-1.0.18.crate"
   },
+  "reference-jiff-0.2.32": {
+    "reference": "jiff-0.2.32",
+    "sha256": "961d16382652bfdd8c6f68b223b26a8c93e0d475c672f414411db31c6c5c900e",
+    "url": "https://static.crates.io/crates/jiff/jiff-0.2.32.crate"
+  },
+  "reference-jiff-static-0.2.32": {
+    "reference": "jiff-static-0.2.32",
+    "sha256": "d0879bd39df99c4c5e2c6615ccc026391a423dde10532c573e6086eb94a802cc",
+    "url": "https://static.crates.io/crates/jiff-static/jiff-static-0.2.32.crate"
+  },
   "reference-jiter-0.19.0": {
     "reference": "jiter-0.19.0",
     "sha256": "4027f86130c7a1997f880ed407580e58514b867af49e7ce44370f80fa6ff999f",
     "url": "https://static.crates.io/crates/jiter/jiter-0.19.0.crate"
+  },
+  "reference-jni-0.22.4": {
+    "reference": "jni-0.22.4",
+    "sha256": "5efd9a482cf3a427f00d6b35f14332adc7902ce91efb778580e180ff90fa3498",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/jni/jni-0.22.4.crate"
+  },
+  "reference-jni-macros-0.22.4": {
+    "reference": "jni-macros-0.22.4",
+    "sha256": "a00109accc170f0bdb141fed3e393c565b6f5e072365c3bd58f5b062591560a3",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/jni-macros/jni-macros-0.22.4.crate"
+  },
+  "reference-jni-sys-0.4.1": {
+    "reference": "jni-sys-0.4.1",
+    "sha256": "c6377a88cb3910bee9b0fa88d4f42e1d2da8e79915598f65fb0c7ee14c878af2",
+    "url": "https://static.crates.io/crates/jni-sys/jni-sys-0.4.1.crate"
+  },
+  "reference-jni-sys-macros-0.4.1": {
+    "reference": "jni-sys-macros-0.4.1",
+    "sha256": "38c0b942f458fe50cdac086d2f946512305e5631e720728f2a61aabcd47a6264",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/jni-sys-macros/jni-sys-macros-0.4.1.crate"
+  },
+  "reference-js-sys-0.3.103": {
+    "reference": "js-sys-0.3.103",
+    "sha256": "53b44bfcdb3f8d5837a46dae1ca9660a837176eee74a28b229bc626816589102",
+    "url": "https://static.crates.io/crates/js-sys/js-sys-0.3.103.crate"
+  },
+  "reference-js-sys-0.3.77": {
+    "reference": "js-sys-0.3.77",
+    "sha256": "1cfaf33c695fc6e08064efbc1f72ec937429614f25eef83af942d0e227c3a28f",
+    "url": "https://static.crates.io/crates/js-sys/js-sys-0.3.77.crate"
+  },
+  "reference-landlock-0.4.4": {
+    "reference": "landlock-0.4.4",
+    "sha256": "49fefd6652c57d68aaa32544a4c0e642929725bdc1fd929367cdeb673ab81088",
+    "url": "https://static.crates.io/crates/landlock/landlock-0.4.4.crate"
   },
   "reference-lazy_static-1.5.1": {
     "reference": "lazy_static-1.5.1",
@@ -5096,15 +6032,80 @@
     "sha256": "52a9f232fbd6f550bc0137dcb5f99ab674071ac2d690ac69704593cb4abbea56",
     "url": "https://static.crates.io/crates/lexical-parse-float/lexical-parse-float-1.0.6.crate"
   },
+  "reference-lexical-parse-integer-1.0.6": {
+    "reference": "lexical-parse-integer-1.0.6",
+    "sha256": "9a7a039f8fb9c19c996cd7b2fcce303c1b2874fe1aca544edc85c4a5f8489b34",
+    "url": "https://static.crates.io/crates/lexical-parse-integer/lexical-parse-integer-1.0.6.crate"
+  },
+  "reference-lexical-util-1.0.7": {
+    "reference": "lexical-util-1.0.7",
+    "sha256": "2604dd126bb14f13fb5d1bd6a66155079cb9fa655b37f875b3a742c705dbed17",
+    "url": "https://static.crates.io/crates/lexical-util/lexical-util-1.0.7.crate"
+  },
   "reference-libc-0.2.131": {
     "reference": "libc-0.2.131",
     "sha256": "04c3b4822ccebfa39c02fc03d1534441b22ead323fa0f48bb7ddd8e6ba076a40",
     "url": "https://static.crates.io/crates/libc/libc-0.2.131.crate"
   },
+  "reference-libc-0.2.177": {
+    "reference": "libc-0.2.177",
+    "sha256": "2874a2af47a2325c2001a6e6fad9b16a53b802102b528163885171cf92b15976",
+    "url": "https://static.crates.io/crates/libc/libc-0.2.177.crate"
+  },
+  "reference-libc-0.2.185": {
+    "reference": "libc-0.2.185",
+    "sha256": "52ff2c0fe9bc6cb6b14a0592c2ff4fa9ceb83eea9db979b0487cd054946a2b8f",
+    "url": "https://static.crates.io/crates/libc/libc-0.2.185.crate"
+  },
+  "reference-libc-0.2.189": {
+    "reference": "libc-0.2.189",
+    "sha256": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+    "url": "https://static.crates.io/crates/libc/libc-0.2.189.crate"
+  },
   "reference-libloading-0.9.0": {
     "reference": "libloading-0.9.0",
     "sha256": "754ca22de805bb5744484a5b151a9e1a8e837d5dc232c2d7d8c2e3492edc8b60",
     "url": "https://static.crates.io/crates/libloading/libloading-0.9.0.crate"
+  },
+  "reference-linux-raw-sys-0.12.1": {
+    "reference": "linux-raw-sys-0.12.1",
+    "sha256": "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53",
+    "url": "https://static.crates.io/crates/linux-raw-sys/linux-raw-sys-0.12.1.crate"
+  },
+  "reference-linux-raw-sys-0.4.15": {
+    "reference": "linux-raw-sys-0.4.15",
+    "sha256": "d26c52dbd32dccf2d10cac7725f8eae5296885fb5703b261f7d0a0739ec807ab",
+    "url": "https://static.crates.io/crates/linux-raw-sys/linux-raw-sys-0.4.15.crate"
+  },
+  "reference-litemap-0.7.3": {
+    "reference": "litemap-0.7.3",
+    "sha256": "643cb0b8d4fcc284004d5fd0d67ccf61dfffadb7f75e1e71bc420f4688a3a704",
+    "url": "https://static.crates.io/crates/litemap/litemap-0.7.3.crate"
+  },
+  "reference-litemap-0.8.2": {
+    "reference": "litemap-0.8.2",
+    "sha256": "92daf443525c4cce67b150400bc2316076100ce0b3686209eb8cf3c31612e6f0",
+    "url": "https://static.crates.io/crates/litemap/litemap-0.8.2.crate"
+  },
+  "reference-lock_api-0.4.14": {
+    "reference": "lock_api-0.4.14",
+    "sha256": "224399e74b87b5f3557511d98dff8b14089b3dadafcab6bb93eab67d3aace965",
+    "url": "https://static.crates.io/crates/lock_api/lock_api-0.4.14.crate"
+  },
+  "reference-log-0.4.27": {
+    "reference": "log-0.4.27",
+    "sha256": "13dc2df351e3202783a1fe0d44375f7295ffb4049267b0f3018346dc122a1d94",
+    "url": "https://static.crates.io/crates/log/log-0.4.27.crate"
+  },
+  "reference-log-0.4.29": {
+    "reference": "log-0.4.29",
+    "sha256": "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897",
+    "url": "https://static.crates.io/crates/log/log-0.4.29.crate"
+  },
+  "reference-log-0.4.33": {
+    "reference": "log-0.4.33",
+    "sha256": "0ceec5bc11778974d1bcb055b18002eba7f4b3518b6a0081b3af5f21666da9ad",
+    "url": "https://static.crates.io/crates/log/log-0.4.33.crate"
   },
   "reference-logos-0.16.1": {
     "reference": "logos-0.16.1",
@@ -5116,10 +6117,20 @@
     "sha256": "ef9ac18847474e638e3702b76c65d4eb93428471a74778ef0f1be711717f89b5",
     "url": "https://static.crates.io/crates/lru/lru-0.18.5.crate"
   },
+  "reference-lru_time_cache-0.11.11": {
+    "reference": "lru_time_cache-0.11.11",
+    "sha256": "9106e1d747ffd48e6be5bb2d97fa706ed25b144fbee4d5c02eae110cd8d6badd",
+    "url": "https://static.crates.io/crates/lru_time_cache/lru_time_cache-0.11.11.crate"
+  },
   "reference-lzma-rust2-0.25.0": {
     "reference": "lzma-rust2-0.25.0",
     "sha256": "ef1d73c59a56771343712b22ea5615092c612c16ba291c0979e3105dfeec4890",
     "url": "https://static.crates.io/crates/lzma-rust2/lzma-rust2-0.25.0.crate"
+  },
+  "reference-managed-0.8.0": {
+    "reference": "managed-0.8.0",
+    "sha256": "0ca88d725a0a943b096803bd34e73a4437208b6077654cc4ecb2947a5f91618d",
+    "url": "https://static.crates.io/crates/managed/managed-0.8.0.crate"
   },
   "reference-markdown-1.0.0": {
     "reference": "markdown-1.0.0",
@@ -5166,6 +6177,21 @@
     "sha256": "b63fbc4a50860e98e7b2aa7804ded1db5cbc3aff9193adaff57a6931bf7c4b4c",
     "url": "https://static.crates.io/crates/miniz_oxide/miniz_oxide-0.9.1.crate"
   },
+  "reference-mio-1.2.2": {
+    "reference": "mio-1.2.2",
+    "sha256": "30d65c71f1ce40ab09135ce117d742b9f8a19ff91a41a8b57ed50bc2de59c427",
+    "url": "https://static.crates.io/crates/mio/mio-1.2.2.crate"
+  },
+  "reference-moka-0.12.15": {
+    "reference": "moka-0.12.15",
+    "sha256": "957228ad12042ee839f93c8f257b62b4c0ab5eaae1d4fa60de53b27c9d7c5046",
+    "url": "https://static.crates.io/crates/moka/moka-0.12.15.crate"
+  },
+  "reference-moxcms-0.8.1": {
+    "reference": "moxcms-0.8.1",
+    "sha256": "bb85c154ba489f01b25c0d36ae69a87e4a1c73a72631fc6c0eb6dde34a73e44b",
+    "url": "https://static.crates.io/crates/moxcms/moxcms-0.8.1.crate"
+  },
   "reference-msvc-demangler-0.11.0": {
     "reference": "msvc-demangler-0.11.0",
     "sha256": "fbeff6bd154a309b2ada5639b2661ca6ae4599b34e8487dc276d2cd637da2d76",
@@ -5181,6 +6207,42 @@
     "sha256": "3f1ce66533302df3a32edbfdfc0b78f0dd34659e4c1f5817162e5ea3c2297215",
     "url": "https://raw.githubusercontent.com/napi-rs/napi-rs/417375ad5ef1d8cb4c49edf13d2cc6c0204bb5b1/LICENSE"
   },
+  "reference-ndk-context-0.1.1": {
+    "reference": "ndk-context-0.1.1",
+    "sha256": "27b02d87554356db9e9a873add8782d4ea6e3e58ea071a9adb9a2e8ddb884a8b",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/ndk-context/ndk-context-0.1.1.crate"
+  },
+  "reference-netlink-packet-core-0.9.0": {
+    "reference": "netlink-packet-core-0.9.0",
+    "sha256": "2d6e2daf9a8c2e21302714706860a0e6be02e03d17294ecc66b354ea7d4059dd",
+    "url": "https://static.crates.io/crates/netlink-packet-core/netlink-packet-core-0.9.0.crate"
+  },
+  "reference-netlink-packet-route-0.33.0": {
+    "reference": "netlink-packet-route-0.33.0",
+    "sha256": "59d48ffc8b73a506e1ff0878528c72668f2bfbc3d875b6be890a96be5d0d5576",
+    "url": "https://static.crates.io/crates/netlink-packet-route/netlink-packet-route-0.33.0.crate"
+  },
+  "reference-netlink-proto-0.13.0": {
+    "reference": "netlink-proto-0.13.0",
+    "sha256": "97e03ae6247c6cdb499e8f14e98c72b83954d85822b687056e3a21150b438f2b",
+    "url": "https://static.crates.io/crates/netlink-proto/netlink-proto-0.13.0.crate"
+  },
+  "reference-netlink-sys-0.9.0": {
+    "reference": "netlink-sys-0.9.0",
+    "sha256": "c99d38e00b420df49e940fe0826e667c3dad82ac68eb4c2bbf754c1c14a83a10",
+    "url": "https://static.crates.io/crates/netlink-sys/netlink-sys-0.9.0.crate"
+  },
+  "reference-nix-0.30.1": {
+    "reference": "nix-0.30.1",
+    "sha256": "74523f3a35e05aba87a1d978330aef40f67b0304ac79c1c00b294c9830543db6",
+    "url": "https://static.crates.io/crates/nix/nix-0.30.1.crate"
+  },
+  "reference-nix-0.31.3": {
+    "reference": "nix-0.31.3",
+    "sha256": "cf20d2fde8ff38632c426f1165ed7436270b44f199fc55284c38276f9db47c3d",
+    "url": "https://static.crates.io/crates/nix/nix-0.31.3.crate"
+  },
   "reference-nom-7.1.3": {
     "reference": "nom-7.1.3",
     "sha256": "d273983c5a657a70a3e8f2a01329822f3b8c8172b73826411a55751e404a0a4a",
@@ -5190,6 +6252,11 @@
     "reference": "nom-8.0.0",
     "sha256": "df9761775871bdef83bee530e60050f7e54b1105350d6884eb0fb4f46c2f9405",
     "url": "https://static.crates.io/crates/nom/nom-8.0.0.crate"
+  },
+  "reference-ntapi-0.4.3": {
+    "reference": "ntapi-0.4.3",
+    "sha256": "c3b335231dfd352ffb0f8017f3b6027a4917f7df785ea2143d8af2adc66980ae",
+    "url": "https://static.crates.io/crates/ntapi/ntapi-0.4.3.crate"
   },
   "reference-num-bigint-0.4.6": {
     "reference": "num-bigint-0.4.6",
@@ -5205,6 +6272,113 @@
     "reference": "num-integer-0.1.46",
     "sha256": "7969661fd2958a5cb096e56c8e1ad0444ac2bbcd0061bd28660485a44879858f",
     "url": "https://static.crates.io/crates/num-integer/num-integer-0.1.46.crate"
+  },
+  "reference-num_enum-0.7.6": {
+    "reference": "num_enum-0.7.6",
+    "sha256": "5d0bca838442ec211fa11de3a8b0e0e8f3a4522575b5c4c06ed722e005036f26",
+    "url": "https://static.crates.io/crates/num_enum/num_enum-0.7.6.crate"
+  },
+  "reference-num_enum_derive-0.7.6": {
+    "reference": "num_enum_derive-0.7.6",
+    "sha256": "680998035259dcfcafe653688bf2aa6d3e2dc05e98be6ab46afb089dc84f1df8",
+    "url": "https://static.crates.io/crates/num_enum_derive/num_enum_derive-0.7.6.crate"
+  },
+  "reference-objc2-0.6.4": {
+    "reference": "objc2-0.6.4",
+    "sha256": "3a12a8ed07aefc768292f076dc3ac8c48f3781c8f2d5851dd3d98950e8c5a89f",
+    "supplement": "legal/notices/reference-objc2-0.6.4-license",
+    "url": "https://static.crates.io/crates/objc2/objc2-0.6.4.crate"
+  },
+  "reference-objc2-0.6.4-license": {
+    "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+    "url": "https://raw.githubusercontent.com/madsmtm/objc2/8852b424193ca41602281b3d7540d7c8ed51e49a/LICENSE.md"
+  },
+  "reference-objc2-app-kit-0.3.2": {
+    "reference": "objc2-app-kit-0.3.2",
+    "sha256": "d49e936b501e5c5bf01fda3a9452ff86dc3ea98ad5f283e1455153142d97518c",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/objc2-app-kit/objc2-app-kit-0.3.2.crate"
+  },
+  "reference-objc2-cloud-kit-0.3.2": {
+    "reference": "objc2-cloud-kit-0.3.2",
+    "sha256": "73ad74d880bb43877038da939b7427bba67e9dd42004a18b809ba7d87cee241c",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/objc2-cloud-kit/objc2-cloud-kit-0.3.2.crate"
+  },
+  "reference-objc2-core-data-0.3.2": {
+    "reference": "objc2-core-data-0.3.2",
+    "sha256": "0b402a653efbb5e82ce4df10683b6b28027616a2715e90009947d50b8dd298fa",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/objc2-core-data/objc2-core-data-0.3.2.crate"
+  },
+  "reference-objc2-core-foundation-0.3.2": {
+    "reference": "objc2-core-foundation-0.3.2",
+    "sha256": "2a180dd8642fa45cdb7dd721cd4c11b1cadd4929ce112ebd8b9f5803cc79d536",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/objc2-core-foundation/objc2-core-foundation-0.3.2.crate"
+  },
+  "reference-objc2-core-graphics-0.3.2": {
+    "reference": "objc2-core-graphics-0.3.2",
+    "sha256": "e022c9d066895efa1345f8e33e584b9f958da2fd4cd116792e15e07e4720a807",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/objc2-core-graphics/objc2-core-graphics-0.3.2.crate"
+  },
+  "reference-objc2-core-image-0.3.2": {
+    "reference": "objc2-core-image-0.3.2",
+    "sha256": "e5d563b38d2b97209f8e861173de434bd0214cf020e3423a52624cd1d989f006",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/objc2-core-image/objc2-core-image-0.3.2.crate"
+  },
+  "reference-objc2-core-text-0.3.2": {
+    "reference": "objc2-core-text-0.3.2",
+    "sha256": "0cde0dfb48d25d2b4862161a4d5fcc0e3c24367869ad306b0c9ec0073bfed92d",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/objc2-core-text/objc2-core-text-0.3.2.crate"
+  },
+  "reference-objc2-core-video-0.3.2": {
+    "reference": "objc2-core-video-0.3.2",
+    "sha256": "d425caf1df73233f29fd8a5c3e5edbc30d2d4307870f802d18f00d83dc5141a6",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/objc2-core-video/objc2-core-video-0.3.2.crate"
+  },
+  "reference-objc2-encode-4.1.0": {
+    "reference": "objc2-encode-4.1.0",
+    "sha256": "ef25abbcd74fb2609453eb695bd2f860d389e457f67dc17cafc8b8cbc89d0c33",
+    "supplement": "legal/notices/reference-objc2-encode-4.1.0-license",
+    "url": "https://static.crates.io/crates/objc2-encode/objc2-encode-4.1.0.crate"
+  },
+  "reference-objc2-encode-4.1.0-license": {
+    "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+    "url": "https://raw.githubusercontent.com/madsmtm/objc2/8d214f5477365ffcbcbb7de058c86ed9a518efb7/LICENSE.md"
+  },
+  "reference-objc2-foundation-0.3.2": {
+    "reference": "objc2-foundation-0.3.2",
+    "sha256": "e3e0adef53c21f888deb4fa59fc59f7eb17404926ee8a6f59f5df0fd7f9f3272",
+    "url": "https://static.crates.io/crates/objc2-foundation/objc2-foundation-0.3.2.crate"
+  },
+  "reference-objc2-io-kit-0.3.2": {
+    "reference": "objc2-io-kit-0.3.2",
+    "sha256": "33fafba39597d6dc1fb709123dfa8289d39406734be322956a69f0931c73bb15",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/objc2-io-kit/objc2-io-kit-0.3.2.crate"
+  },
+  "reference-objc2-io-surface-0.3.2": {
+    "reference": "objc2-io-surface-0.3.2",
+    "sha256": "180788110936d59bab6bd83b6060ffdfffb3b922ba1396b312ae795e1de9d81d",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/objc2-io-surface/objc2-io-surface-0.3.2.crate"
+  },
+  "reference-objc2-open-directory-0.3.2": {
+    "reference": "objc2-open-directory-0.3.2",
+    "sha256": "bb82bed227edf5201dfedf072bba4015a33d3d4a98519837295a90f0a23f676d",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/objc2-open-directory/objc2-open-directory-0.3.2.crate"
+  },
+  "reference-objc2-quartz-core-0.3.2": {
+    "reference": "objc2-quartz-core-0.3.2",
+    "sha256": "96c1358452b371bf9f104e21ec536d37a650eb10f7ee379fff67d2e08d537f1f",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/objc2-quartz-core/objc2-quartz-core-0.3.2.crate"
   },
   "reference-object-0.26.2": {
     "reference": "object-0.26.2",
@@ -5231,20 +6405,50 @@
     "sha256": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50",
     "url": "https://static.crates.io/crates/once_cell/once_cell-1.21.4.crate"
   },
+  "reference-once_cell_polyfill-1.70.2": {
+    "reference": "once_cell_polyfill-1.70.2",
+    "sha256": "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe",
+    "url": "https://static.crates.io/crates/once_cell_polyfill/once_cell_polyfill-1.70.2.crate"
+  },
+  "reference-opaque-debug-0.3.1": {
+    "reference": "opaque-debug-0.3.1",
+    "sha256": "c08d65885ee38876c4f86fa503fb49d7b507c2b62552df7c70b2fce627e06381",
+    "url": "https://static.crates.io/crates/opaque-debug/opaque-debug-0.3.1.crate"
+  },
   "reference-openssl-0.10.81": {
     "reference": "openssl-0.10.81",
     "sha256": "77823a27f0babb03091cb9ed9ef80af3b39dbc82f97e8fa530374b7dafd87a45",
     "url": "https://static.crates.io/crates/openssl/openssl-0.10.81.crate"
+  },
+  "reference-openssl-macros-0.1.1": {
+    "reference": "openssl-macros-0.1.1",
+    "sha256": "a948666b637a0f465e8564c73e89d4dde00d72d4d473cc972f390fc3dcee7d9c",
+    "url": "https://static.crates.io/crates/openssl-macros/openssl-macros-0.1.1.crate"
   },
   "reference-openssl-sys-0.9.117": {
     "reference": "openssl-sys-0.9.117",
     "sha256": "b47e7e6bb2c38cd930d25a23b40fa52e068c10e85f3e03a7f5ba5aaca5713695",
     "url": "https://static.crates.io/crates/openssl-sys/openssl-sys-0.9.117.crate"
   },
+  "reference-parking-2.2.1": {
+    "reference": "parking-2.2.1",
+    "sha256": "f38d5652c16fde515bb1ecef450ab0f6a219d619a7274976324d5e377f7dceba",
+    "url": "https://static.crates.io/crates/parking/parking-2.2.1.crate"
+  },
   "reference-parking_lot-0.12.1": {
     "reference": "parking_lot-0.12.1",
     "sha256": "3742b2c103b9f06bc9fff0a37ff4912935851bee6d36f3c02bcc755bcfec228f",
     "url": "https://static.crates.io/crates/parking_lot/parking_lot-0.12.1.crate"
+  },
+  "reference-parking_lot-0.12.5": {
+    "reference": "parking_lot-0.12.5",
+    "sha256": "93857453250e3077bd71ff98b6a65ea6621a19bb0f559a85248955ac12c45a1a",
+    "url": "https://static.crates.io/crates/parking_lot/parking_lot-0.12.5.crate"
+  },
+  "reference-parking_lot_core-0.9.12": {
+    "reference": "parking_lot_core-0.9.12",
+    "sha256": "2621685985a2ebf1c516881c026032ac7deafcda1a2c9b7850dc81e3dfcb64c1",
+    "url": "https://static.crates.io/crates/parking_lot_core/parking_lot_core-0.9.12.crate"
   },
   "reference-parking_lot_core-0.9.9": {
     "reference": "parking_lot_core-0.9.9",
@@ -5286,15 +6490,115 @@
     "sha256": "c6fd9027e2d9319be6349febd1db4e8d02aa544921200c9b777720ac34a3aa89",
     "url": "https://static.crates.io/crates/phf_shared/phf_shared-0.14.0.crate"
   },
+  "reference-pin-project-lite-0.2.17": {
+    "reference": "pin-project-lite-0.2.17",
+    "sha256": "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd",
+    "url": "https://static.crates.io/crates/pin-project-lite/pin-project-lite-0.2.17.crate"
+  },
+  "reference-piper-0.2.5": {
+    "reference": "piper-0.2.5",
+    "sha256": "c835479a4443ded371d6c535cbfd8d31ad92c5d23ae9770a61bc155e4992a3c1",
+    "url": "https://static.crates.io/crates/piper/piper-0.2.5.crate"
+  },
+  "reference-pkg-config-0.3.33": {
+    "reference": "pkg-config-0.3.33",
+    "sha256": "19f132c84eca552bf34cab8ec81f1c1dcc229b811638f9d283dceabe58c5569e",
+    "url": "https://static.crates.io/crates/pkg-config/pkg-config-0.3.33.crate"
+  },
+  "reference-png-0.18.1": {
+    "reference": "png-0.18.1",
+    "sha256": "60769b8b31b2a9f263dae2776c37b1b28ae246943cf719eb6946a1db05128a61",
+    "url": "https://static.crates.io/crates/png/png-0.18.1.crate"
+  },
+  "reference-poly1305-0.8.0": {
+    "reference": "poly1305-0.8.0",
+    "sha256": "8159bd90725d2df49889a078b54f4f79e87f1f8a8444194cdca81d38f5393abf",
+    "url": "https://static.crates.io/crates/poly1305/poly1305-0.8.0.crate"
+  },
+  "reference-portable-atomic-1.13.1": {
+    "reference": "portable-atomic-1.13.1",
+    "sha256": "c33a9471896f1c69cecef8d20cbe2f7accd12527ce60845ff44c153bb2a21b49",
+    "url": "https://static.crates.io/crates/portable-atomic/portable-atomic-1.13.1.crate"
+  },
+  "reference-portable-atomic-1.14.0": {
+    "reference": "portable-atomic-1.14.0",
+    "sha256": "3d20d5497ef88037a52ff98267d066e7f11fcc5e99bbfbd58a42336193aacec3",
+    "url": "https://static.crates.io/crates/portable-atomic/portable-atomic-1.14.0.crate"
+  },
+  "reference-portable-atomic-1.6.0": {
+    "reference": "portable-atomic-1.6.0",
+    "sha256": "7170ef9988bc169ba16dd36a7fa041e5c4cbeb6a35b76d4c03daded371eae7c0",
+    "url": "https://static.crates.io/crates/portable-atomic/portable-atomic-1.6.0.crate"
+  },
+  "reference-portable-atomic-util-0.2.7": {
+    "reference": "portable-atomic-util-0.2.7",
+    "sha256": "c2a106d1259c23fac8e543272398ae0e3c0b8d33c88ed73d0cc71b0f1d902618",
+    "url": "https://static.crates.io/crates/portable-atomic-util/portable-atomic-util-0.2.7.crate"
+  },
+  "reference-potential_utf-0.1.5": {
+    "reference": "potential_utf-0.1.5",
+    "sha256": "0103b1cef7ec0cf76490e969665504990193874ea05c85ff9bab8b911d0a0564",
+    "url": "https://static.crates.io/crates/potential_utf/potential_utf-0.1.5.crate"
+  },
+  "reference-prefix-trie-0.8.4": {
+    "reference": "prefix-trie-0.8.4",
+    "sha256": "4cf6e3177f0684016a5c209b00882e15f8bdd3f3bb48f0491df10cd102d0c6e7",
+    "url": "https://static.crates.io/crates/prefix-trie/prefix-trie-0.8.4.crate"
+  },
+  "reference-pretty-hex-0.4.2": {
+    "reference": "pretty-hex-0.4.2",
+    "sha256": "9a65843dfefbafd3c879c683306959a6de478443ffe9c9adf02f5976432402d7",
+    "url": "https://static.crates.io/crates/pretty-hex/pretty-hex-0.4.2.crate"
+  },
+  "reference-proc-macro2-1.0.103": {
+    "reference": "proc-macro2-1.0.103",
+    "sha256": "5ee95bc4ef87b8d5ba32e8b7714ccc834865276eab0aed5c9958d00ec45f49e8",
+    "url": "https://static.crates.io/crates/proc-macro2/proc-macro2-1.0.103.crate"
+  },
+  "reference-proc-macro2-1.0.106": {
+    "reference": "proc-macro2-1.0.106",
+    "sha256": "8fd00f0bb2e90d81d1044c2b32617f68fcb9fa3bb7640c23e9c748e53fb30934",
+    "url": "https://static.crates.io/crates/proc-macro2/proc-macro2-1.0.106.crate"
+  },
+  "reference-proc-macro2-1.0.107": {
+    "reference": "proc-macro2-1.0.107",
+    "sha256": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+    "url": "https://static.crates.io/crates/proc-macro2/proc-macro2-1.0.107.crate"
+  },
+  "reference-proc-macro2-diagnostics-0.10.1": {
+    "reference": "proc-macro2-diagnostics-0.10.1",
+    "sha256": "af066a9c399a26e020ada66a034357a868728e72cd426f3adcd35f80d88d88c8",
+    "url": "https://static.crates.io/crates/proc-macro2-diagnostics/proc-macro2-diagnostics-0.10.1.crate"
+  },
+  "reference-prost-0.14.4": {
+    "reference": "prost-0.14.4",
+    "sha256": "528ac67416ff8646872a3c02cad9cc4ee5dc9f9540c9b10771855c95cb2e5ae1",
+    "url": "https://static.crates.io/crates/prost/prost-0.14.4.crate"
+  },
+  "reference-prost-derive-0.14.4": {
+    "reference": "prost-derive-0.14.4",
+    "sha256": "b570b25f7617e43d59005d0990ccb79e950a423952cea19671b7a876da390adf",
+    "url": "https://static.crates.io/crates/prost-derive/prost-derive-0.14.4.crate"
+  },
   "reference-protobuf-3.7.2": {
     "reference": "protobuf-3.7.2",
     "sha256": "d65a1d4ddae7d8b5de68153b48f6aa3bba8cb002b243dbdbc55a5afbc98f99f4",
     "url": "https://static.crates.io/crates/protobuf/protobuf-3.7.2.crate"
   },
+  "reference-protobuf-parse-3.7.2": {
+    "reference": "protobuf-parse-3.7.2",
+    "sha256": "b4aeaa1f2460f1d348eeaeed86aea999ce98c1bded6f089ff8514c9d9dbdc973",
+    "url": "https://static.crates.io/crates/protobuf-parse/protobuf-parse-3.7.2.crate"
+  },
   "reference-protobuf-support-3.7.2": {
     "reference": "protobuf-support-3.7.2",
     "sha256": "3e36c2f31e0a47f9280fb347ef5e461ffcd2c52dd520d8e216b52f93b0b0d7d6",
     "url": "https://static.crates.io/crates/protobuf-support/protobuf-support-3.7.2.crate"
+  },
+  "reference-pxfm-0.1.30": {
+    "reference": "pxfm-0.1.30",
+    "sha256": "d55d956fa96f5ec02be2e13af0e20391a5aa83d6a074e3ad368959d0fab299ea",
+    "url": "https://static.crates.io/crates/pxfm/pxfm-0.1.30.crate"
   },
   "reference-pyo3-0.18.3": {
     "reference": "pyo3-0.18.3",
@@ -5321,6 +6625,31 @@
     "sha256": "229ca13b8a15bb0d1487b81ab975bfcd97513416499a8312011b6036e42e0de4",
     "url": "https://static.crates.io/crates/pyo3/pyo3-0.30.1.crate"
   },
+  "reference-pyo3-async-runtimes-0.29.0": {
+    "reference": "pyo3-async-runtimes-0.29.0",
+    "sha256": "b3ef68daa7316a3fac65e5e18b2203f010346de1c1c53456811a2624673ab046",
+    "url": "https://static.crates.io/crates/pyo3-async-runtimes/pyo3-async-runtimes-0.29.0.crate"
+  },
+  "reference-pyo3-async-runtimes-macros-0.29.0": {
+    "reference": "pyo3-async-runtimes-macros-0.29.0",
+    "sha256": "faf75ff3922e6830adcaa30f3a359ce861326f6161f16a13d97adb40ba6a744a",
+    "url": "https://static.crates.io/crates/pyo3-async-runtimes-macros/pyo3-async-runtimes-macros-0.29.0.crate"
+  },
+  "reference-pyo3-build-config-0.28.3": {
+    "reference": "pyo3-build-config-0.28.3",
+    "sha256": "e368e7ddfdeb98c9bca7f8383be1648fd84ab466bf2bc015e94008db6d35611e",
+    "url": "https://static.crates.io/crates/pyo3-build-config/pyo3-build-config-0.28.3.crate"
+  },
+  "reference-pyo3-build-config-0.29.2": {
+    "reference": "pyo3-build-config-0.29.2",
+    "sha256": "f41027e41b4bd03f6e60f9f417fe24a6341a6bb744edd62b6f709f2a52ea30e9",
+    "url": "https://static.crates.io/crates/pyo3-build-config/pyo3-build-config-0.29.2.crate"
+  },
+  "reference-pyo3-build-config-0.30.1": {
+    "reference": "pyo3-build-config-0.30.1",
+    "sha256": "70130e2b6dd1ee589a8788026a429561ca5c40fa7a2fa7914c2282eddae24700",
+    "url": "https://static.crates.io/crates/pyo3-build-config/pyo3-build-config-0.30.1.crate"
+  },
   "reference-pyo3-ffi-0.25.1": {
     "reference": "pyo3-ffi-0.25.1",
     "sha256": "7114fe5457c61b276ab77c5055f206295b812608083644a5c5b2640c3102565c",
@@ -5346,6 +6675,93 @@
     "sha256": "26c2ec80932c5c3b2d4fbc578c9b56b2d4502098587edb8bef5b6bfcad43682e",
     "url": "https://static.crates.io/crates/pyo3-log/pyo3-log-0.13.3.crate"
   },
+  "reference-pyo3-log-0.13.4": {
+    "reference": "pyo3-log-0.13.4",
+    "sha256": "f64083bd3a16a353d9d62335808e8e13d0552d2a2b83fdb084496192dcfa9fcd",
+    "url": "https://static.crates.io/crates/pyo3-log/pyo3-log-0.13.4.crate"
+  },
+  "reference-pyo3-macros-0.28.3": {
+    "reference": "pyo3-macros-0.28.3",
+    "sha256": "df6e520eff47c45997d2fc7dd8214b25dd1310918bbb2642156ef66a67f29813",
+    "url": "https://static.crates.io/crates/pyo3-macros/pyo3-macros-0.28.3.crate"
+  },
+  "reference-pyo3-macros-0.29.2": {
+    "reference": "pyo3-macros-0.29.2",
+    "sha256": "73225868fc1cd84eef2c3c230ddb91273bf1de46aeb8a4248da76d32a0924a1c",
+    "url": "https://static.crates.io/crates/pyo3-macros/pyo3-macros-0.29.2.crate"
+  },
+  "reference-pyo3-macros-0.30.1": {
+    "reference": "pyo3-macros-0.30.1",
+    "sha256": "c46d2e5862c7bb8207e3b639f713dda3c499933444784154c11d013c5a691b60",
+    "url": "https://static.crates.io/crates/pyo3-macros/pyo3-macros-0.30.1.crate"
+  },
+  "reference-pyo3-macros-backend-0.28.3": {
+    "reference": "pyo3-macros-backend-0.28.3",
+    "sha256": "c4cdc218d835738f81c2338f822078af45b4afdf8b2e33cbb5916f108b813acb",
+    "url": "https://static.crates.io/crates/pyo3-macros-backend/pyo3-macros-backend-0.28.3.crate"
+  },
+  "reference-pyo3-macros-backend-0.29.2": {
+    "reference": "pyo3-macros-backend-0.29.2",
+    "sha256": "571575aa3749fa6216757dd47d2a3e7ef360f329a40f0666a9fbd14889024952",
+    "url": "https://static.crates.io/crates/pyo3-macros-backend/pyo3-macros-backend-0.29.2.crate"
+  },
+  "reference-pyo3-macros-backend-0.30.1": {
+    "reference": "pyo3-macros-backend-0.30.1",
+    "sha256": "38b89f066f2ae72a2aef52d1537ca2fcd104440ebfadee06e97aa90738a25b9b",
+    "url": "https://static.crates.io/crates/pyo3-macros-backend/pyo3-macros-backend-0.30.1.crate"
+  },
+  "reference-quick-error-2.0.1": {
+    "reference": "quick-error-2.0.1",
+    "sha256": "a993555f31e5a609f617c12db6250dedcac1b0a85076912c436e6fc9b2c8e6a3",
+    "url": "https://static.crates.io/crates/quick-error/quick-error-2.0.1.crate"
+  },
+  "reference-quote-1.0.42": {
+    "reference": "quote-1.0.42",
+    "sha256": "a338cc41d27e6cc6dce6cefc13a0729dfbb81c262b1f519331575dd80ef3067f",
+    "url": "https://static.crates.io/crates/quote/quote-1.0.42.crate"
+  },
+  "reference-quote-1.0.44": {
+    "reference": "quote-1.0.44",
+    "sha256": "21b2ebcf727b7760c461f091f9f0f539b77b8e87f2fd88131e7f1b433b3cece4",
+    "url": "https://static.crates.io/crates/quote/quote-1.0.44.crate"
+  },
+  "reference-quote-1.0.46": {
+    "reference": "quote-1.0.46",
+    "sha256": "dfbc457d0c7a0759a614551b11a6409e5951f6c7537be1f1b7682b9ae9230368",
+    "url": "https://static.crates.io/crates/quote/quote-1.0.46.crate"
+  },
+  "reference-quote-1.0.47": {
+    "reference": "quote-1.0.47",
+    "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+    "url": "https://static.crates.io/crates/quote/quote-1.0.47.crate"
+  },
+  "reference-r-efi-5.2.0": {
+    "reference": "r-efi-5.2.0",
+    "sha256": "74765f6d916ee2faa39bc8e68e4f3ed8949b48cccdac59983d287a7cb71ce9c5",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/r-efi/r-efi-5.2.0.crate"
+  },
+  "reference-r-efi-6.0.0": {
+    "reference": "r-efi-6.0.0",
+    "sha256": "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/r-efi/r-efi-6.0.0.crate"
+  },
+  "reference-radium-0.7.0": {
+    "reference": "radium-0.7.0",
+    "sha256": "dc33ff2d4973d518d823d61aa239014831e521c75da58e3df4840d3f47749d09",
+    "url": "https://static.crates.io/crates/radium/radium-0.7.0.crate"
+  },
+  "reference-rand-0.10.2": {
+    "reference": "rand-0.10.2",
+    "sha256": "c7f5fa3a058cd35567ef9bfa5e75732bee0f9e4c55fa90477bef2dfcdbc4be80",
+    "url": "https://static.crates.io/crates/rand/rand-0.10.2.crate"
+  },
+  "reference-rand_core-0.10.1": {
+    "reference": "rand_core-0.10.1",
+    "sha256": "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69",
+    "url": "https://static.crates.io/crates/rand_core/rand_core-0.10.1.crate"
+  },
   "reference-rayon-1.11.0": {
     "reference": "rayon-1.11.0",
     "sha256": "368f01d005bf8fd9b1206fb6fa653e6c4a81ceb1466406b81792d87c5677a58f",
@@ -5360,6 +6776,11 @@
     "reference": "rayon-core-1.13.0",
     "sha256": "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91",
     "url": "https://static.crates.io/crates/rayon-core/rayon-core-1.13.0.crate"
+  },
+  "reference-redox_syscall-0.5.18": {
+    "reference": "redox_syscall-0.5.18",
+    "sha256": "ed2bf2547551a7053d6fdfafda3f938979645c44812fbfcda098faae3f1a362d",
+    "url": "https://static.crates.io/crates/redox_syscall/redox_syscall-0.5.18.crate"
   },
   "reference-regalloc2-0.15.2": {
     "reference": "regalloc2-0.15.2",
@@ -5391,6 +6812,11 @@
     "sha256": "6e1dd4122fc1595e8162618945476892eefca7b88c52820e74af6262213cae8f",
     "url": "https://static.crates.io/crates/regex-automata/regex-automata-0.4.14.crate"
   },
+  "reference-regex-automata-0.4.16": {
+    "reference": "regex-automata-0.4.16",
+    "sha256": "8fcfdb36bda0c880c5931cdc7a2bcdc8ba4556847b9d912bca70bc94708711ad",
+    "url": "https://static.crates.io/crates/regex-automata/regex-automata-0.4.16.crate"
+  },
   "reference-regex-automata-0.4.18": {
     "reference": "regex-automata-0.4.18",
     "sha256": "ad8553b9b26413251cbf30e620595c7a41b3887f03da04579c0e6b0d6a06b4b2",
@@ -5416,6 +6842,26 @@
     "sha256": "a96887878f22d7bad8a3b6dc5b7440e0ada9a245242924394987b21cf2210a4c",
     "url": "https://static.crates.io/crates/regex-syntax/regex-syntax-0.8.9.crate"
   },
+  "reference-resolv-conf-0.7.6": {
+    "reference": "resolv-conf-0.7.6",
+    "sha256": "1e061d1b48cb8d38042de4ae0a7a6401009d6143dc80d2e2d6f31f0bdd6470c7",
+    "url": "https://static.crates.io/crates/resolv-conf/resolv-conf-0.7.6.crate"
+  },
+  "reference-ring-0.17.14": {
+    "reference": "ring-0.17.14",
+    "sha256": "a4689e6c2294d81e88dc6261c768b63bc4fcdb852be6d1352498b114f61383b7",
+    "url": "https://static.crates.io/crates/ring/ring-0.17.14.crate"
+  },
+  "reference-rmp-0.8.15": {
+    "reference": "rmp-0.8.15",
+    "sha256": "4ba8be72d372b2c9b35542551678538b562e7cf86c3315773cae48dfbfe7790c",
+    "url": "https://static.crates.io/crates/rmp/rmp-0.8.15.crate"
+  },
+  "reference-rmp-serde-1.3.1": {
+    "reference": "rmp-serde-1.3.1",
+    "sha256": "72f81bee8c8ef9b577d1681a70ebbc962c232461e397b22c208c43c04b67a155",
+    "url": "https://static.crates.io/crates/rmp-serde/rmp-serde-1.3.1.crate"
+  },
   "reference-roxmltree-0.21.2": {
     "reference": "roxmltree-0.21.2",
     "sha256": "9da7f59328b09405b181fee1018925fad50f157afb43c0c0f5c522c256dd5907",
@@ -5425,6 +6871,11 @@
     "reference": "rsa-0.10.0",
     "sha256": "23e77fd77e0dea28b3011fd62d15445b7de7959333b0276d930e03be0f755699",
     "url": "https://static.crates.io/crates/rsa/rsa-0.10.0.crate"
+  },
+  "reference-rtnetlink-0.23.0": {
+    "reference": "rtnetlink-0.23.0",
+    "sha256": "90f60a3ee149005c5819e03e3d73ba4a470bc18b52b0c8422cfe1bea2cae63c6",
+    "url": "https://static.crates.io/crates/rtnetlink/rtnetlink-0.23.0.crate"
   },
   "reference-rustc-demangle-0.1.21": {
     "reference": "rustc-demangle-0.1.21",
@@ -5451,35 +6902,85 @@
     "sha256": "b74b56ffa8bb2830709a538c2cbcae9aa062db0d2a42563bfb09bdaae44020eb",
     "url": "https://static.crates.io/crates/rustc-demangle/rustc-demangle-0.1.28.crate"
   },
+  "reference-rustix-0.38.44": {
+    "reference": "rustix-0.38.44",
+    "sha256": "fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154",
+    "url": "https://static.crates.io/crates/rustix/rustix-0.38.44.crate"
+  },
+  "reference-rustix-1.1.4": {
+    "reference": "rustix-1.1.4",
+    "sha256": "b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190",
+    "url": "https://static.crates.io/crates/rustix/rustix-1.1.4.crate"
+  },
   "reference-rustix-1.1.5": {
     "reference": "rustix-1.1.5",
     "sha256": "891efababe418670775f199f0d233d84843c227a0949a883ce15b37c78d6629d",
     "url": "https://static.crates.io/crates/rustix/rustix-1.1.5.crate"
+  },
+  "reference-rustversion-1.0.23": {
+    "reference": "rustversion-1.0.23",
+    "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f",
+    "url": "https://static.crates.io/crates/rustversion/rustversion-1.0.23.crate"
   },
   "reference-ruzstd-0.9.1": {
     "reference": "ruzstd-0.9.1",
     "sha256": "69e4ce4a039f42bf25920b95667e4d789e98749ab11bbb8d2c2936f788421bb5",
     "url": "https://static.crates.io/crates/ruzstd/ruzstd-0.9.1.crate"
   },
+  "reference-ryu-1.0.23": {
+    "reference": "ryu-1.0.23",
+    "sha256": "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f",
+    "url": "https://static.crates.io/crates/ryu/ryu-1.0.23.crate"
+  },
   "reference-scoped-tls-1.0.1": {
     "reference": "scoped-tls-1.0.1",
     "sha256": "e1cf6437eb19a8f4a6cc0f7dca544973b0b78843adbfeb3683d1a94a0024a294",
     "url": "https://static.crates.io/crates/scoped-tls/scoped-tls-1.0.1.crate"
+  },
+  "reference-scopeguard-1.2.0": {
+    "reference": "scopeguard-1.2.0",
+    "sha256": "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49",
+    "url": "https://static.crates.io/crates/scopeguard/scopeguard-1.2.0.crate"
   },
   "reference-sec1-0.8.1": {
     "reference": "sec1-0.8.1",
     "sha256": "d56d437c2f19203ce5f7122e507831de96f3d2d4d3be5af44a0b0a09d8a80e4d",
     "url": "https://static.crates.io/crates/sec1/sec1-0.8.1.crate"
   },
+  "reference-security-framework-3.7.0": {
+    "reference": "security-framework-3.7.0",
+    "sha256": "b7f4bc775c73d9a02cde8bf7b2ec4c9d12743edf609006c7facc23998404cd1d",
+    "url": "https://static.crates.io/crates/security-framework/security-framework-3.7.0.crate"
+  },
+  "reference-security-framework-sys-2.17.0": {
+    "reference": "security-framework-sys-2.17.0",
+    "sha256": "6ce2691df843ecc5d231c0b14ece2acc3efb62c0a398c7e1d875f3983ce020e3",
+    "url": "https://static.crates.io/crates/security-framework-sys/security-framework-sys-2.17.0.crate"
+  },
+  "reference-self_cell-1.3.0": {
+    "reference": "self_cell-1.3.0",
+    "sha256": "2ab42ca02749e120097e328d91d415325bdf43b1c72c4c8badf37375fe40a813",
+    "url": "https://static.crates.io/crates/self_cell/self_cell-1.3.0.crate"
+  },
   "reference-semver-1.0.28": {
     "reference": "semver-1.0.28",
     "sha256": "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd",
     "url": "https://static.crates.io/crates/semver/semver-1.0.28.crate"
   },
+  "reference-serde-1.0.229": {
+    "reference": "serde-1.0.229",
+    "sha256": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+    "url": "https://static.crates.io/crates/serde/serde-1.0.229.crate"
+  },
   "reference-serde_core-1.0.229": {
     "reference": "serde_core-1.0.229",
     "sha256": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
     "url": "https://static.crates.io/crates/serde_core/serde_core-1.0.229.crate"
+  },
+  "reference-serde_derive-1.0.229": {
+    "reference": "serde_derive-1.0.229",
+    "sha256": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
+    "url": "https://static.crates.io/crates/serde_derive/serde_derive-1.0.229.crate"
   },
   "reference-serde_json-1.0.149": {
     "reference": "serde_json-1.0.149",
@@ -5496,10 +6997,35 @@
     "sha256": "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6",
     "url": "https://static.crates.io/crates/serde_json/serde_json-1.0.154.crate"
   },
+  "reference-serde_yaml-0.9.34+deprecated": {
+    "reference": "serde_yaml-0.9.34+deprecated",
+    "sha256": "6a8b1a1a2ebf674015cc02edccce75287f1a0130d394307b36743c2f5d504b47",
+    "url": "https://static.crates.io/crates/serde_yaml/serde_yaml-0.9.34+deprecated.crate"
+  },
   "reference-sharded-slab-0.1.7": {
     "reference": "sharded-slab-0.1.7",
     "sha256": "f40ca3c46823713e0d4209592e8d6e826aa57e928f09752619fc696c499637f6",
     "url": "https://static.crates.io/crates/sharded-slab/sharded-slab-0.1.7.crate"
+  },
+  "reference-shlex-2.0.1": {
+    "reference": "shlex-2.0.1",
+    "sha256": "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba",
+    "url": "https://static.crates.io/crates/shlex/shlex-2.0.1.crate"
+  },
+  "reference-signal-hook-registry-1.4.8": {
+    "reference": "signal-hook-registry-1.4.8",
+    "sha256": "c4db69cba1110affc0e9f7bcd48bbf87b3f4fc7c61fc9155afd4c469eb3d6c1b",
+    "url": "https://static.crates.io/crates/signal-hook-registry/signal-hook-registry-1.4.8.crate"
+  },
+  "reference-simd-adler32-0.3.10": {
+    "reference": "simd-adler32-0.3.10",
+    "sha256": "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea",
+    "url": "https://static.crates.io/crates/simd-adler32/simd-adler32-0.3.10.crate"
+  },
+  "reference-simd_cesu8-1.2.0": {
+    "reference": "simd_cesu8-1.2.0",
+    "sha256": "11031e251abf8611c80f460e19dbdeb54a66db918e49c65a7065b46ac7aec520",
+    "url": "https://static.crates.io/crates/simd_cesu8/simd_cesu8-1.2.0.crate"
   },
   "reference-simdutf8-0.1.5": {
     "reference": "simdutf8-0.1.5",
@@ -5510,6 +7036,11 @@
     "reference": "similar-2.7.0",
     "sha256": "bbbb5d9659141646ae647b42fe094daf6c6192d1620870b449d9557f748b2daa",
     "url": "https://static.crates.io/crates/similar/similar-2.7.0.crate"
+  },
+  "reference-slab-0.4.12": {
+    "reference": "slab-0.4.12",
+    "sha256": "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5",
+    "url": "https://static.crates.io/crates/slab/slab-0.4.12.crate"
   },
   "reference-slotmap-1.1.1": {
     "reference": "slotmap-1.1.1",
@@ -5526,10 +7057,25 @@
     "sha256": "67b1b7a3b5fe4f1376887184045fcf45c69e92af734b7aaddc05fb777b6fbd03",
     "url": "https://static.crates.io/crates/smallvec/smallvec-1.15.1.crate"
   },
+  "reference-smallvec-1.15.2": {
+    "reference": "smallvec-1.15.2",
+    "sha256": "8ed6a63f02c8539c91a8685a86f4099661ba3da017932f6ebbea6de3f0fa7c90",
+    "url": "https://static.crates.io/crates/smallvec/smallvec-1.15.2.crate"
+  },
   "reference-smallvec-1.16.2": {
     "reference": "smallvec-1.16.2",
     "sha256": "f9395f0f0eee849a9b707b2f06bb92a6a422090e2123bb2ef8e87a0e61892a8e",
     "url": "https://static.crates.io/crates/smallvec/smallvec-1.16.2.crate"
+  },
+  "reference-smoltcp-0.13.1": {
+    "reference": "smoltcp-0.13.1",
+    "sha256": "5f73d40463bba65efc9adc6370b56df76d563cc46e2482bba58351b4afb7535e",
+    "url": "https://static.crates.io/crates/smoltcp/smoltcp-0.13.1.crate"
+  },
+  "reference-socket2-0.6.5": {
+    "reference": "socket2-0.6.5",
+    "sha256": "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4",
+    "url": "https://static.crates.io/crates/socket2/socket2-0.6.5.crate"
   },
   "reference-sourcemap-9.3.2": {
     "reference": "sourcemap-9.3.2",
@@ -5541,10 +7087,35 @@
     "sha256": "da8f8c5f7f7ea2811a17f99bca4fec7f9ef0b0734713a5cbfc9baee203eba8eb",
     "url": "https://static.crates.io/crates/speedate/speedate-0.18.0.crate"
   },
+  "reference-stable_deref_trait-1.2.0": {
+    "reference": "stable_deref_trait-1.2.0",
+    "sha256": "a8f112729512f8e442d81f95a8a7ddf2b7c6b8a1a6f509a95864142b30cab2d3",
+    "url": "https://static.crates.io/crates/stable_deref_trait/stable_deref_trait-1.2.0.crate"
+  },
+  "reference-stable_deref_trait-1.2.1": {
+    "reference": "stable_deref_trait-1.2.1",
+    "sha256": "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596",
+    "url": "https://static.crates.io/crates/stable_deref_trait/stable_deref_trait-1.2.1.crate"
+  },
   "reference-statrs-0.18.0": {
     "reference": "statrs-0.18.0",
     "sha256": "2a3fe7c28c6512e766b0874335db33c94ad7b8f9054228ae1c2abd47ce7d335e",
     "url": "https://static.crates.io/crates/statrs/statrs-0.18.0.crate"
+  },
+  "reference-streaming-iterator-0.1.9": {
+    "reference": "streaming-iterator-0.1.9",
+    "sha256": "2b2231b7c3057d5e4ad0156fb3dc807d900806020c5ffa3ee6ff2c8c76fb8520",
+    "url": "https://static.crates.io/crates/streaming-iterator/streaming-iterator-0.1.9.crate"
+  },
+  "reference-strum-0.28.0": {
+    "reference": "strum-0.28.0",
+    "sha256": "9628de9b8791db39ceda2b119bbe13134770b56c138ec1d3af810d045c04f9bd",
+    "url": "https://static.crates.io/crates/strum/strum-0.28.0.crate"
+  },
+  "reference-strum_macros-0.28.0": {
+    "reference": "strum_macros-0.28.0",
+    "sha256": "ab85eea0270ee17587ed4156089e10b9e6880ee688791d45a905f5b1ca36f664",
+    "url": "https://static.crates.io/crates/strum_macros/strum_macros-0.28.0.crate"
   },
   "reference-subtle-2.6.1": {
     "reference": "subtle-2.6.1",
@@ -5587,15 +7158,150 @@
     "supplement": "rea/licenses/Apache-2.0.txt",
     "url": "https://static.crates.io/crates/swc_ecma_utils/swc_ecma_utils-35.0.2.crate"
   },
+  "reference-syn-2.0.111": {
+    "reference": "syn-2.0.111",
+    "sha256": "390cc9a294ab71bdb1aa2e99d13be9c753cd2d7bd6560c77118597410c4d2e87",
+    "url": "https://static.crates.io/crates/syn/syn-2.0.111.crate"
+  },
+  "reference-syn-2.0.119": {
+    "reference": "syn-2.0.119",
+    "sha256": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297",
+    "url": "https://static.crates.io/crates/syn/syn-2.0.119.crate"
+  },
+  "reference-syn-2.0.82": {
+    "reference": "syn-2.0.82",
+    "sha256": "83540f837a8afc019423a8edb95b52a8effe46957ee402287f4292fae35be021",
+    "url": "https://static.crates.io/crates/syn/syn-2.0.82.crate"
+  },
+  "reference-syn-3.0.4": {
+    "reference": "syn-3.0.4",
+    "sha256": "e6275cddf4610d1775e6d1fe9469b2e77d0f39fd98fb7450901b821e0c53649f",
+    "url": "https://static.crates.io/crates/syn/syn-3.0.4.crate"
+  },
+  "reference-syn-3.0.6": {
+    "reference": "syn-3.0.6",
+    "sha256": "8593e8e72159ed2257d083c7a454a85cbf854f37a0966d8d483aff8c8a3ebcee",
+    "url": "https://static.crates.io/crates/syn/syn-3.0.6.crate"
+  },
+  "reference-synstructure-0.13.1": {
+    "reference": "synstructure-0.13.1",
+    "sha256": "c8af7666ab7b6390ab78131fb5b0fce11d6b7a6951602017c35fa82800708971",
+    "url": "https://static.crates.io/crates/synstructure/synstructure-0.13.1.crate"
+  },
+  "reference-synstructure-0.13.2": {
+    "reference": "synstructure-0.13.2",
+    "sha256": "728a70f3dbaf5bab7f0c4b1ac8d7ae5ea60a4b5549c8a5914361c99147a709d2",
+    "url": "https://static.crates.io/crates/synstructure/synstructure-0.13.2.crate"
+  },
+  "reference-sysinfo-0.39.6": {
+    "reference": "sysinfo-0.39.6",
+    "sha256": "d2071df9448915b71c4fe6d25deaf1c22f12bd234f01540b77312bb8e41361e6",
+    "url": "https://static.crates.io/crates/sysinfo/sysinfo-0.39.6.crate"
+  },
+  "reference-system-configuration-0.7.0": {
+    "reference": "system-configuration-0.7.0",
+    "sha256": "a13f3d0daba03132c0aa9767f98351b3488edc2c100cda2d2ec2b04f3d8d3c8b",
+    "url": "https://static.crates.io/crates/system-configuration/system-configuration-0.7.0.crate"
+  },
+  "reference-system-configuration-sys-0.6.0": {
+    "reference": "system-configuration-sys-0.6.0",
+    "sha256": "8e1d1b10ced5ca923a1fcb8d03e96b8d3268065d724548c0211415ff6ac6bac4",
+    "url": "https://static.crates.io/crates/system-configuration-sys/system-configuration-sys-0.6.0.crate"
+  },
+  "reference-tagptr-0.2.0": {
+    "reference": "tagptr-0.2.0",
+    "sha256": "7b2093cf4c8eb1e67749a6762251bc9cd836b6fc171623bd0a9d324d37af2417",
+    "url": "https://static.crates.io/crates/tagptr/tagptr-0.2.0.crate"
+  },
+  "reference-tap-1.0.1": {
+    "reference": "tap-1.0.1",
+    "sha256": "55937e1799185b12863d447f42597ed69d9928686b8d88a1df17376a097d8369",
+    "url": "https://static.crates.io/crates/tap/tap-1.0.1.crate"
+  },
+  "reference-tar-0.4.46": {
+    "reference": "tar-0.4.46",
+    "sha256": "3f6221d9a6003c78398e3b239969f352578258df48c8eb051caadae0015bc840",
+    "url": "https://static.crates.io/crates/tar/tar-0.4.46.crate"
+  },
+  "reference-target-lexicon-0.13.3": {
+    "reference": "target-lexicon-0.13.3",
+    "sha256": "df7f62577c25e07834649fc3b39fafdc597c0a3527dc1c60129201ccfcbaa50c",
+    "url": "https://static.crates.io/crates/target-lexicon/target-lexicon-0.13.3.crate"
+  },
+  "reference-target-lexicon-0.13.4": {
+    "reference": "target-lexicon-0.13.4",
+    "sha256": "b1dd07eb858a2067e2f3c7155d54e929265c264e6f37efe3ee7a8d1b5a1dd0ba",
+    "url": "https://static.crates.io/crates/target-lexicon/target-lexicon-0.13.4.crate"
+  },
   "reference-target-lexicon-0.13.5": {
     "reference": "target-lexicon-0.13.5",
     "sha256": "adb6935a6f5c20170eeceb1a3835a49e12e19d792f6dd344ccc76a985ca5a6ca",
     "url": "https://static.crates.io/crates/target-lexicon/target-lexicon-0.13.5.crate"
   },
+  "reference-tempfile-3.27.0": {
+    "reference": "tempfile-3.27.0",
+    "sha256": "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd",
+    "url": "https://static.crates.io/crates/tempfile/tempfile-3.27.0.crate"
+  },
+  "reference-thiserror-1.0.69": {
+    "reference": "thiserror-1.0.69",
+    "sha256": "b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52",
+    "url": "https://static.crates.io/crates/thiserror/thiserror-1.0.69.crate"
+  },
+  "reference-thiserror-2.0.18": {
+    "reference": "thiserror-2.0.18",
+    "sha256": "4288b5bcbc7920c07a1149a35cf9590a2aa808e0bc1eafaade0b80947865fbc4",
+    "url": "https://static.crates.io/crates/thiserror/thiserror-2.0.18.crate"
+  },
+  "reference-thiserror-2.0.21": {
+    "reference": "thiserror-2.0.21",
+    "sha256": "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e",
+    "url": "https://static.crates.io/crates/thiserror/thiserror-2.0.21.crate"
+  },
+  "reference-thiserror-impl-1.0.69": {
+    "reference": "thiserror-impl-1.0.69",
+    "sha256": "4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1",
+    "url": "https://static.crates.io/crates/thiserror-impl/thiserror-impl-1.0.69.crate"
+  },
+  "reference-thiserror-impl-2.0.18": {
+    "reference": "thiserror-impl-2.0.18",
+    "sha256": "ebc4ee7f67670e9b64d05fa4253e753e016c6c95ff35b89b7941d6b856dec1d5",
+    "url": "https://static.crates.io/crates/thiserror-impl/thiserror-impl-2.0.18.crate"
+  },
+  "reference-thiserror-impl-2.0.21": {
+    "reference": "thiserror-impl-2.0.21",
+    "sha256": "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524",
+    "url": "https://static.crates.io/crates/thiserror-impl/thiserror-impl-2.0.21.crate"
+  },
   "reference-thread_local-1.1.9": {
     "reference": "thread_local-1.1.9",
     "sha256": "f60246a4944f24f6e018aa17cdeffb7818b76356965d03b07d6a9886e8962185",
     "url": "https://static.crates.io/crates/thread_local/thread_local-1.1.9.crate"
+  },
+  "reference-tiff-0.11.3": {
+    "reference": "tiff-0.11.3",
+    "sha256": "b63feaf3343d35b6ca4d50483f94843803b0f51634937cc2ec519fc32232bc52",
+    "url": "https://static.crates.io/crates/tiff/tiff-0.11.3.crate"
+  },
+  "reference-tinystr-0.7.6": {
+    "reference": "tinystr-0.7.6",
+    "sha256": "9117f5d4db391c1cf6927e7bea3db74b9a1c1add8f7eda9ffd5364f40f57b82f",
+    "url": "https://static.crates.io/crates/tinystr/tinystr-0.7.6.crate"
+  },
+  "reference-tinystr-0.8.3": {
+    "reference": "tinystr-0.8.3",
+    "sha256": "c8323304221c2a851516f22236c5722a72eaa19749016521d6dff0824447d96d",
+    "url": "https://static.crates.io/crates/tinystr/tinystr-0.8.3.crate"
+  },
+  "reference-tinyvec-1.12.0": {
+    "reference": "tinyvec-1.12.0",
+    "sha256": "bb4ebadaa0af04fab11ae01eb5f9fdb5f9c5b875506e210e71c07873528baa7f",
+    "url": "https://static.crates.io/crates/tinyvec/tinyvec-1.12.0.crate"
+  },
+  "reference-tinyvec_macros-0.1.1": {
+    "reference": "tinyvec_macros-0.1.1",
+    "sha256": "1f3ccbac311fea05f86f61904b462b55fb3df8837a366dfc601a0161d0532f20",
+    "url": "https://static.crates.io/crates/tinyvec_macros/tinyvec_macros-0.1.1.crate"
   },
   "reference-tinyzip-0.4.0": {
     "reference": "tinyzip-0.4.0",
@@ -5603,10 +7309,25 @@
     "supplement": "rea/licenses/MIT-template.txt",
     "url": "https://static.crates.io/crates/tinyzip/tinyzip-0.4.0.crate"
   },
+  "reference-tokio-1.53.1": {
+    "reference": "tokio-1.53.1",
+    "sha256": "202caea871b69668250d242070849eb495be178ed697a3e98aebce5bc81a0bed",
+    "url": "https://static.crates.io/crates/tokio/tokio-1.53.1.crate"
+  },
   "reference-tokio-1.54.1": {
     "reference": "tokio-1.54.1",
     "sha256": "b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3",
     "url": "https://static.crates.io/crates/tokio/tokio-1.54.1.crate"
+  },
+  "reference-tokio-macros-2.7.0": {
+    "reference": "tokio-macros-2.7.0",
+    "sha256": "385a6cb71ab9ab790c5fe8d67f1645e6c450a7ce006a33de03daa956cf70a496",
+    "url": "https://static.crates.io/crates/tokio-macros/tokio-macros-2.7.0.crate"
+  },
+  "reference-tokio-util-0.7.19": {
+    "reference": "tokio-util-0.7.19",
+    "sha256": "494815d09bf52b5548659851081238f0ca39ff638363907596da739561c62c52",
+    "url": "https://static.crates.io/crates/tokio-util/tokio-util-0.7.19.crate"
   },
   "reference-toml_edit-0.22.27": {
     "reference": "toml_edit-0.22.27",
@@ -5617,6 +7338,16 @@
     "reference": "toml_write-0.1.2",
     "sha256": "5d99f8c9a7727884afe522e9bd5edbfc91a3312b36a77b5fb8926e4c31a41801",
     "url": "https://static.crates.io/crates/toml_write/toml_write-0.1.2.crate"
+  },
+  "reference-tracing-0.1.44": {
+    "reference": "tracing-0.1.44",
+    "sha256": "63e71662fa4b2a2c3a26f570f037eb95bb1f85397f3cd8076caed2f026a6d100",
+    "url": "https://static.crates.io/crates/tracing/tracing-0.1.44.crate"
+  },
+  "reference-tracing-attributes-0.1.31": {
+    "reference": "tracing-attributes-0.1.31",
+    "sha256": "7490cfa5ec963746568740651ac6781f701c9c5ea257c58e057f3ba8cf69e8da",
+    "url": "https://static.crates.io/crates/tracing-attributes/tracing-attributes-0.1.31.crate"
   },
   "reference-tracing-chrome-0.7.2": {
     "reference": "tracing-chrome-0.7.2",
@@ -5633,10 +7364,56 @@
     "sha256": "cb7f578e5945fb242538965c2d0b04418d38ec25c79d160cd279bf0731c8d319",
     "url": "https://static.crates.io/crates/tracing-subscriber/tracing-subscriber-0.3.23.crate"
   },
+  "reference-tree-sitter-0.26.12": {
+    "reference": "tree-sitter-0.26.12",
+    "sha256": "83c567a8e18ae93f20982c90370b16fd24023aeaf52f6052b96957ab253a0fec",
+    "url": "https://static.crates.io/crates/tree-sitter/tree-sitter-0.26.12.crate"
+  },
+  "reference-tree-sitter-css-0.25.0": {
+    "reference": "tree-sitter-css-0.25.0",
+    "sha256": "a5cbc5e18f29a2c6d6435891f42569525cf95435a3e01c2f1947abcde178686f",
+    "url": "https://static.crates.io/crates/tree-sitter-css/tree-sitter-css-0.25.0.crate"
+  },
+  "reference-tree-sitter-highlight-0.26.12": {
+    "reference": "tree-sitter-highlight-0.26.12",
+    "sha256": "12bf7c298789885e63e7c1c9c86976875136064d23f541007bae3a02a23a74f9",
+    "url": "https://static.crates.io/crates/tree-sitter-highlight/tree-sitter-highlight-0.26.12.crate"
+  },
+  "reference-tree-sitter-javascript-0.25.0": {
+    "reference": "tree-sitter-javascript-0.25.0",
+    "sha256": "68204f2abc0627a90bdf06e605f5c470aa26fdcb2081ea553a04bdad756693f5",
+    "url": "https://static.crates.io/crates/tree-sitter-javascript/tree-sitter-javascript-0.25.0.crate"
+  },
+  "reference-tree-sitter-language-0.1.7": {
+    "reference": "tree-sitter-language-0.1.7",
+    "sha256": "009994f150cc0cd50ff54917d5bc8bffe8cad10ca10d81c34da2ec421ae61782",
+    "url": "https://static.crates.io/crates/tree-sitter-language/tree-sitter-language-0.1.7.crate"
+  },
+  "reference-tree-sitter-xml-0.7.0": {
+    "reference": "tree-sitter-xml-0.7.0",
+    "sha256": "e670041f591d994f54d597ddcd8f4ebc930e282c4c76a42268743b71f0c8b6b3",
+    "supplement": "legal/notices/reference-tree-sitter-xml-0.7.0-license",
+    "url": "https://static.crates.io/crates/tree-sitter-xml/tree-sitter-xml-0.7.0.crate"
+  },
+  "reference-tree-sitter-xml-0.7.0-license": {
+    "sha256": "3297073719030b7261afd78b7267931ccc03a27f7a65ca6fc644316180f71bf6",
+    "url": "https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-xml/4b64dd3a03ec002258d6268d712fd93716d6ab57/LICENSE"
+  },
+  "reference-tree-sitter-yaml-0.7.2": {
+    "reference": "tree-sitter-yaml-0.7.2",
+    "sha256": "53c223db85f05e34794f065454843b0668ebc15d240ada63e2b5939f43ce7c97",
+    "url": "https://static.crates.io/crates/tree-sitter-yaml/tree-sitter-yaml-0.7.2.crate"
+  },
   "reference-triomphe-0.1.15": {
     "reference": "triomphe-0.1.15",
     "sha256": "dd69c5aa8f924c7519d6372789a74eac5b94fb0f8fcf0d4a97eb0bfc3e785f39",
     "url": "https://static.crates.io/crates/triomphe/triomphe-0.1.15.crate"
+  },
+  "reference-tun-0.8.14": {
+    "header": "src/lib.rs",
+    "reference": "tun-0.8.14",
+    "sha256": "8bb55e468c585e02ef89ba7a1a9848871ac942dfc64547ad4d1166b0f61a98be",
+    "url": "https://static.crates.io/crates/tun/tun-0.8.14.crate"
   },
   "reference-twox-hash-2.1.5": {
     "reference": "twox-hash-2.1.5",
@@ -5648,10 +7425,30 @@
     "sha256": "9ce898823d8cd0f028662d2f349694b1af0a5cc9be83f1d213a00d3147445e1e",
     "url": "https://static.crates.io/crates/typed-path/typed-path-0.13.0.crate"
   },
+  "reference-typenum-1.20.1": {
+    "reference": "typenum-1.20.1",
+    "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+    "url": "https://static.crates.io/crates/typenum/typenum-1.20.1.crate"
+  },
   "reference-undname-2.1.2": {
     "reference": "undname-2.1.2",
     "sha256": "39c24bc2141770ebc4a3703143f0cbdf275ed8d03cf7f5dda754c2f60c758ed4",
     "url": "https://static.crates.io/crates/undname/undname-2.1.2.crate"
+  },
+  "reference-unicode-ident-1.0.12": {
+    "reference": "unicode-ident-1.0.12",
+    "sha256": "3354b9ac3fae1ff6755cb6db53683adb661634f67557942dea4facebec0fee4b",
+    "url": "https://static.crates.io/crates/unicode-ident/unicode-ident-1.0.12.crate"
+  },
+  "reference-unicode-ident-1.0.22": {
+    "reference": "unicode-ident-1.0.22",
+    "sha256": "9312f7c4f6ff9069b165498234ce8be658059c6728633667c526e27dc2cf1df5",
+    "url": "https://static.crates.io/crates/unicode-ident/unicode-ident-1.0.22.crate"
+  },
+  "reference-unicode-ident-1.0.24": {
+    "reference": "unicode-ident-1.0.24",
+    "sha256": "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75",
+    "url": "https://static.crates.io/crates/unicode-ident/unicode-ident-1.0.24.crate"
   },
   "reference-unicode-width-0.2.2": {
     "reference": "unicode-width-0.2.2",
@@ -5663,15 +7460,55 @@
     "sha256": "ca718471876992059f251e33aafc334346ada08042b7661dd1fe313a9bced557",
     "url": "https://static.crates.io/crates/unicode-width/unicode-width-0.2.3.crate"
   },
+  "reference-universal-hash-0.5.1": {
+    "reference": "universal-hash-0.5.1",
+    "sha256": "fc1de2c688dc15305988b563c3854064043356019f97a4b46276fe734c4f07ea",
+    "url": "https://static.crates.io/crates/universal-hash/universal-hash-0.5.1.crate"
+  },
+  "reference-unsafe-libyaml-0.2.11": {
+    "reference": "unsafe-libyaml-0.2.11",
+    "sha256": "673aac59facbab8a9007c7f6108d11f63b603f7cabff99fabf650fea5c32b861",
+    "url": "https://static.crates.io/crates/unsafe-libyaml/unsafe-libyaml-0.2.11.crate"
+  },
+  "reference-untrusted-0.9.0": {
+    "reference": "untrusted-0.9.0",
+    "sha256": "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1",
+    "url": "https://static.crates.io/crates/untrusted/untrusted-0.9.0.crate"
+  },
   "reference-url-2.5.8": {
     "reference": "url-2.5.8",
     "sha256": "ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed",
     "url": "https://static.crates.io/crates/url/url-2.5.8.crate"
   },
+  "reference-utf16_iter-1.0.5": {
+    "reference": "utf16_iter-1.0.5",
+    "sha256": "c8232dd3cdaed5356e0f716d285e4b40b932ac434100fe9b7e0e8e935b9e6246",
+    "url": "https://static.crates.io/crates/utf16_iter/utf16_iter-1.0.5.crate"
+  },
+  "reference-utf8_iter-1.0.4": {
+    "reference": "utf8_iter-1.0.4",
+    "sha256": "b6c140620e7ffbb22c2dee59cafe6084a59b5ffc27a8859a5f0d494b5d52b6be",
+    "url": "https://static.crates.io/crates/utf8_iter/utf8_iter-1.0.4.crate"
+  },
   "reference-uuid-1.23.4": {
     "reference": "uuid-1.23.4",
     "sha256": "bf80a72845275afea99e7f2b434723d3bc7e38470fcd1c7ed39a599c73319a53",
     "url": "https://static.crates.io/crates/uuid/uuid-1.23.4.crate"
+  },
+  "reference-uuid-1.24.0": {
+    "reference": "uuid-1.24.0",
+    "sha256": "bf3923a6f5c4c6382e0b653c4117f48d631ea17f38ed86e2a828e6f7412f5239",
+    "url": "https://static.crates.io/crates/uuid/uuid-1.24.0.crate"
+  },
+  "reference-vcpkg-0.2.15": {
+    "reference": "vcpkg-0.2.15",
+    "sha256": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426",
+    "url": "https://static.crates.io/crates/vcpkg/vcpkg-0.2.15.crate"
+  },
+  "reference-version_check-0.9.5": {
+    "reference": "version_check-0.9.5",
+    "sha256": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+    "url": "https://static.crates.io/crates/version_check/version_check-0.9.5.crate"
   },
   "reference-walkdir-2.5.1": {
     "reference": "walkdir-2.5.1",
@@ -5682,6 +7519,61 @@
     "reference": "walrus-0.29.0",
     "sha256": "66edfb5aaf62ab41ecf5ad14eb5baa6d443367e6e231648e073079b8b71981d7",
     "url": "https://static.crates.io/crates/walrus/walrus-0.29.0.crate"
+  },
+  "reference-wasi-0.11.1+wasi-snapshot-preview1": {
+    "reference": "wasi-0.11.1+wasi-snapshot-preview1",
+    "sha256": "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b",
+    "url": "https://static.crates.io/crates/wasi/wasi-0.11.1+wasi-snapshot-preview1.crate"
+  },
+  "reference-wasi-0.14.2+wasi-0.2.4": {
+    "reference": "wasi-0.14.2+wasi-0.2.4",
+    "sha256": "9683f9a5a998d873c0d21fcbe3c083009670149a8fab228644b8bd36b2c48cb3",
+    "url": "https://static.crates.io/crates/wasi/wasi-0.14.2+wasi-0.2.4.crate"
+  },
+  "reference-wasm-bindgen-0.2.100": {
+    "reference": "wasm-bindgen-0.2.100",
+    "sha256": "1edc8929d7499fc4e8f0be2262a241556cfc54a0bea223790e71446f2aab1ef5",
+    "url": "https://static.crates.io/crates/wasm-bindgen/wasm-bindgen-0.2.100.crate"
+  },
+  "reference-wasm-bindgen-0.2.126": {
+    "reference": "wasm-bindgen-0.2.126",
+    "sha256": "4b067c0c11094aef6b7a801c1e34a26affafdf3d051dba08456b868789aaf9a4",
+    "url": "https://static.crates.io/crates/wasm-bindgen/wasm-bindgen-0.2.126.crate"
+  },
+  "reference-wasm-bindgen-backend-0.2.100": {
+    "reference": "wasm-bindgen-backend-0.2.100",
+    "sha256": "2f0a0651a5c2bc21487bde11ee802ccaf4c51935d0d3d42a6101f98161700bc6",
+    "url": "https://static.crates.io/crates/wasm-bindgen-backend/wasm-bindgen-backend-0.2.100.crate"
+  },
+  "reference-wasm-bindgen-macro-0.2.100": {
+    "reference": "wasm-bindgen-macro-0.2.100",
+    "sha256": "7fe63fc6d09ed3792bd0897b314f53de8e16568c2b3f7982f468c0bf9bd0b407",
+    "url": "https://static.crates.io/crates/wasm-bindgen-macro/wasm-bindgen-macro-0.2.100.crate"
+  },
+  "reference-wasm-bindgen-macro-0.2.126": {
+    "reference": "wasm-bindgen-macro-0.2.126",
+    "sha256": "167ce5e579f6bcf889c4f7175a8a5a585de84e8ff93976ce393efa5f2837aab1",
+    "url": "https://static.crates.io/crates/wasm-bindgen-macro/wasm-bindgen-macro-0.2.126.crate"
+  },
+  "reference-wasm-bindgen-macro-support-0.2.100": {
+    "reference": "wasm-bindgen-macro-support-0.2.100",
+    "sha256": "8ae87ea40c9f689fc23f209965b6fb8a99ad69aeeb0231408be24920604395de",
+    "url": "https://static.crates.io/crates/wasm-bindgen-macro-support/wasm-bindgen-macro-support-0.2.100.crate"
+  },
+  "reference-wasm-bindgen-macro-support-0.2.126": {
+    "reference": "wasm-bindgen-macro-support-0.2.126",
+    "sha256": "f3997c7839262f4ef12cf90b818d6340c18e80f263f1a94bf157d0ec4420380e",
+    "url": "https://static.crates.io/crates/wasm-bindgen-macro-support/wasm-bindgen-macro-support-0.2.126.crate"
+  },
+  "reference-wasm-bindgen-shared-0.2.100": {
+    "reference": "wasm-bindgen-shared-0.2.100",
+    "sha256": "1a05d73b933a847d6cccdda8f838a22ff101ad9bf93e33684f39c1f5f0eece3d",
+    "url": "https://static.crates.io/crates/wasm-bindgen-shared/wasm-bindgen-shared-0.2.100.crate"
+  },
+  "reference-wasm-bindgen-shared-0.2.126": {
+    "reference": "wasm-bindgen-shared-0.2.126",
+    "sha256": "dc1b4cb0cc549fcf58d7dfc081778139b3d283a081644e833e84682ad71cea24",
+    "url": "https://static.crates.io/crates/wasm-bindgen-shared/wasm-bindgen-shared-0.2.126.crate"
   },
   "reference-wasm-encoder-0.245.1": {
     "reference": "wasm-encoder-0.245.1",
@@ -5724,25 +7616,318 @@
     "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5",
     "url": "https://raw.githubusercontent.com/bytecodealliance/wasmtime/0a4c15b6890cc1aaa28d97e1a560b2dbd21dbd6d/LICENSE"
   },
+  "reference-weezl-0.1.12": {
+    "reference": "weezl-0.1.12",
+    "sha256": "a28ac98ddc8b9274cb41bb4d9d4d5c425b6020c50c46f25559911905610b4a88",
+    "url": "https://static.crates.io/crates/weezl/weezl-0.1.12.crate"
+  },
+  "reference-which-4.4.2": {
+    "reference": "which-4.4.2",
+    "sha256": "87ba24419a2078cd2b0f2ede2691b6c66d8e47836da3b6db8265ebad47afbfc7",
+    "url": "https://static.crates.io/crates/which/which-4.4.2.crate"
+  },
+  "reference-which-8.0.5": {
+    "reference": "which-8.0.5",
+    "sha256": "8f3ef584124b911bcc3875c2f1472e80f24361ceb789bd1c62b3e9a3df9ff43c",
+    "url": "https://static.crates.io/crates/which/which-8.0.5.crate"
+  },
+  "reference-widestring-1.2.1": {
+    "reference": "widestring-1.2.1",
+    "sha256": "72069c3113ab32ab29e5584db3c6ec55d416895e60715417b5b883a357c3e471",
+    "url": "https://static.crates.io/crates/widestring/widestring-1.2.1.crate"
+  },
+  "reference-winapi-0.3.9": {
+    "reference": "winapi-0.3.9",
+    "sha256": "5c839a674fcd7a98952e593242ea400abe93992746761e38641405d28b00f419",
+    "url": "https://static.crates.io/crates/winapi/winapi-0.3.9.crate"
+  },
+  "reference-winapi-i686-pc-windows-gnu-0.4.0": {
+    "reference": "winapi-i686-pc-windows-gnu-0.4.0",
+    "sha256": "ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/winapi-i686-pc-windows-gnu/winapi-i686-pc-windows-gnu-0.4.0.crate"
+  },
+  "reference-winapi-util-0.1.11": {
+    "reference": "winapi-util-0.1.11",
+    "sha256": "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22",
+    "url": "https://static.crates.io/crates/winapi-util/winapi-util-0.1.11.crate"
+  },
+  "reference-winapi-x86_64-pc-windows-gnu-0.4.0": {
+    "reference": "winapi-x86_64-pc-windows-gnu-0.4.0",
+    "sha256": "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/winapi-x86_64-pc-windows-gnu/winapi-x86_64-pc-windows-gnu-0.4.0.crate"
+  },
+  "reference-windows-0.62.2": {
+    "reference": "windows-0.62.2",
+    "sha256": "527fadee13e0c05939a6a05d5bd6eec6cd2e3dbd648b9f8e447c6518133d8580",
+    "url": "https://static.crates.io/crates/windows/windows-0.62.2.crate"
+  },
+  "reference-windows-collections-0.3.2": {
+    "reference": "windows-collections-0.3.2",
+    "sha256": "23b2d95af1a8a14a3c7367e1ed4fc9c20e0a26e79551b1454d72583c97cc6610",
+    "url": "https://static.crates.io/crates/windows-collections/windows-collections-0.3.2.crate"
+  },
+  "reference-windows-core-0.62.2": {
+    "reference": "windows-core-0.62.2",
+    "sha256": "b8e83a14d34d0623b51dce9581199302a221863196a1dde71a7663a4c2be9deb",
+    "url": "https://static.crates.io/crates/windows-core/windows-core-0.62.2.crate"
+  },
+  "reference-windows-future-0.3.2": {
+    "reference": "windows-future-0.3.2",
+    "sha256": "e1d6f90251fe18a279739e78025bd6ddc52a7e22f921070ccdc67dde84c605cb",
+    "url": "https://static.crates.io/crates/windows-future/windows-future-0.3.2.crate"
+  },
+  "reference-windows-implement-0.60.2": {
+    "reference": "windows-implement-0.60.2",
+    "sha256": "053e2e040ab57b9dc951b72c264860db7eb3b0200ba345b4e4c3b14f67855ddf",
+    "url": "https://static.crates.io/crates/windows-implement/windows-implement-0.60.2.crate"
+  },
+  "reference-windows-interface-0.59.3": {
+    "reference": "windows-interface-0.59.3",
+    "sha256": "3f316c4a2570ba26bbec722032c4099d8c8bc095efccdc15688708623367e358",
+    "url": "https://static.crates.io/crates/windows-interface/windows-interface-0.59.3.crate"
+  },
+  "reference-windows-link-0.2.1": {
+    "reference": "windows-link-0.2.1",
+    "sha256": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5",
+    "url": "https://static.crates.io/crates/windows-link/windows-link-0.2.1.crate"
+  },
+  "reference-windows-numerics-0.3.1": {
+    "reference": "windows-numerics-0.3.1",
+    "sha256": "6e2e40844ac143cdb44aead537bbf727de9b044e107a0f1220392177d15b0f26",
+    "url": "https://static.crates.io/crates/windows-numerics/windows-numerics-0.3.1.crate"
+  },
+  "reference-windows-registry-0.6.1": {
+    "reference": "windows-registry-0.6.1",
+    "sha256": "02752bf7fbdcce7f2a27a742f798510f3e5ad88dbe84871e5168e2120c3d5720",
+    "url": "https://static.crates.io/crates/windows-registry/windows-registry-0.6.1.crate"
+  },
+  "reference-windows-result-0.4.1": {
+    "reference": "windows-result-0.4.1",
+    "sha256": "7781fa89eaf60850ac3d2da7af8e5242a5ea78d1a11c49bf2910bb5a73853eb5",
+    "url": "https://static.crates.io/crates/windows-result/windows-result-0.4.1.crate"
+  },
+  "reference-windows-strings-0.5.1": {
+    "reference": "windows-strings-0.5.1",
+    "sha256": "7837d08f69c77cf6b07689544538e017c1bfcf57e34b4c0ff58e6c2cd3b37091",
+    "url": "https://static.crates.io/crates/windows-strings/windows-strings-0.5.1.crate"
+  },
+  "reference-windows-sys-0.52.0": {
+    "reference": "windows-sys-0.52.0",
+    "sha256": "282be5f36a8ce781fad8c8ae18fa3f9beff57ec1b52cb3de0789201425d9a33d",
+    "url": "https://static.crates.io/crates/windows-sys/windows-sys-0.52.0.crate"
+  },
+  "reference-windows-sys-0.59.0": {
+    "reference": "windows-sys-0.59.0",
+    "sha256": "1e38bc4d79ed67fd075bcc251a1c39b32a1776bbe92e5bef1f0bf1f8c531853b",
+    "url": "https://static.crates.io/crates/windows-sys/windows-sys-0.59.0.crate"
+  },
+  "reference-windows-sys-0.61.2": {
+    "reference": "windows-sys-0.61.2",
+    "sha256": "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc",
+    "url": "https://static.crates.io/crates/windows-sys/windows-sys-0.61.2.crate"
+  },
+  "reference-windows-targets-0.52.6": {
+    "reference": "windows-targets-0.52.6",
+    "sha256": "9b724f72796e036ab90c1021d4780d4d3d648aca59e491e6b98e725b84e99973",
+    "url": "https://static.crates.io/crates/windows-targets/windows-targets-0.52.6.crate"
+  },
+  "reference-windows-threading-0.2.1": {
+    "reference": "windows-threading-0.2.1",
+    "sha256": "3949bd5b99cafdf1c7ca86b43ca564028dfe27d66958f2470940f73d86d75b37",
+    "url": "https://static.crates.io/crates/windows-threading/windows-threading-0.2.1.crate"
+  },
+  "reference-windows_aarch64_gnullvm-0.52.6": {
+    "reference": "windows_aarch64_gnullvm-0.52.6",
+    "sha256": "32a4622180e7a0ec044bb555404c800bc9fd9ec262ec147edd5989ccd0c02cd3",
+    "url": "https://static.crates.io/crates/windows_aarch64_gnullvm/windows_aarch64_gnullvm-0.52.6.crate"
+  },
+  "reference-windows_aarch64_msvc-0.52.6": {
+    "reference": "windows_aarch64_msvc-0.52.6",
+    "sha256": "09ec2a7bb152e2252b53fa7803150007879548bc709c039df7627cabbd05d469",
+    "url": "https://static.crates.io/crates/windows_aarch64_msvc/windows_aarch64_msvc-0.52.6.crate"
+  },
+  "reference-windows_i686_gnu-0.52.6": {
+    "reference": "windows_i686_gnu-0.52.6",
+    "sha256": "8e9b5ad5ab802e97eb8e295ac6720e509ee4c243f69d781394014ebfe8bbfa0b",
+    "url": "https://static.crates.io/crates/windows_i686_gnu/windows_i686_gnu-0.52.6.crate"
+  },
+  "reference-windows_i686_gnullvm-0.52.6": {
+    "reference": "windows_i686_gnullvm-0.52.6",
+    "sha256": "0eee52d38c090b3caa76c563b86c3a4bd71ef1a819287c19d586d7334ae8ed66",
+    "url": "https://static.crates.io/crates/windows_i686_gnullvm/windows_i686_gnullvm-0.52.6.crate"
+  },
+  "reference-windows_i686_msvc-0.52.6": {
+    "reference": "windows_i686_msvc-0.52.6",
+    "sha256": "240948bc05c5e7c6dabba28bf89d89ffce3e303022809e73deaefe4f6ec56c66",
+    "url": "https://static.crates.io/crates/windows_i686_msvc/windows_i686_msvc-0.52.6.crate"
+  },
+  "reference-windows_x86_64_gnu-0.52.6": {
+    "reference": "windows_x86_64_gnu-0.52.6",
+    "sha256": "147a5c80aabfbf0c7d901cb5895d1de30ef2907eb21fbbab29ca94c5b08b1a78",
+    "url": "https://static.crates.io/crates/windows_x86_64_gnu/windows_x86_64_gnu-0.52.6.crate"
+  },
+  "reference-windows_x86_64_gnullvm-0.52.6": {
+    "reference": "windows_x86_64_gnullvm-0.52.6",
+    "sha256": "24d5b23dc417412679681396f2b49f3de8c1473deb516bd34410872eff51ed0d",
+    "url": "https://static.crates.io/crates/windows_x86_64_gnullvm/windows_x86_64_gnullvm-0.52.6.crate"
+  },
+  "reference-windows_x86_64_msvc-0.52.6": {
+    "reference": "windows_x86_64_msvc-0.52.6",
+    "sha256": "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec",
+    "url": "https://static.crates.io/crates/windows_x86_64_msvc/windows_x86_64_msvc-0.52.6.crate"
+  },
   "reference-winnow-0.7.15": {
     "reference": "winnow-0.7.15",
     "sha256": "df79d97927682d2fd8adb29682d1140b343be4ac0f08fd68b7765d9c059d3945",
     "url": "https://static.crates.io/crates/winnow/winnow-0.7.15.crate"
+  },
+  "reference-wintun-bindings-0.7.39": {
+    "reference": "wintun-bindings-0.7.39",
+    "sha256": "fc4494d02357537af05cf526be7b817a51752b688a78926af57379abd840d911",
+    "url": "https://static.crates.io/crates/wintun-bindings/wintun-bindings-0.7.39.crate"
+  },
+  "reference-wit-bindgen-rt-0.39.0": {
+    "reference": "wit-bindgen-rt-0.39.0",
+    "sha256": "6f42320e61fe2cfd34354ecb597f86f413484a798ba44a8ca1165c58d42da6c1",
+    "supplement": "rea/licenses/Apache-2.0.txt",
+    "url": "https://static.crates.io/crates/wit-bindgen-rt/wit-bindgen-rt-0.39.0.crate"
   },
   "reference-wnaf-0.14.1": {
     "reference": "wnaf-0.14.1",
     "sha256": "795ca18b3fdb5e62bf982199278341ddcf7ebf7d32e25e212ad05d496e95f6fa",
     "url": "https://static.crates.io/crates/wnaf/wnaf-0.14.1.crate"
   },
+  "reference-write16-1.0.0": {
+    "reference": "write16-1.0.0",
+    "sha256": "d1890f4022759daae28ed4fe62859b1236caebfc61ede2f63ed4e695f3f6d936",
+    "url": "https://static.crates.io/crates/write16/write16-1.0.0.crate"
+  },
+  "reference-writeable-0.5.5": {
+    "reference": "writeable-0.5.5",
+    "sha256": "1e9df38ee2d2c3c5948ea468a8406ff0db0b29ae1ffde1bcf20ef305bcc95c51",
+    "url": "https://static.crates.io/crates/writeable/writeable-0.5.5.crate"
+  },
+  "reference-writeable-0.6.3": {
+    "reference": "writeable-0.6.3",
+    "sha256": "1ffae5123b2d3fc086436f8834ae3ab053a283cfac8fe0a0b8eaae044768a4c4",
+    "url": "https://static.crates.io/crates/writeable/writeable-0.6.3.crate"
+  },
   "reference-wyz-0.5.1": {
     "reference": "wyz-0.5.1",
     "sha256": "05f360fc0b24296329c78fda852a1e9ae82de9cf7b27dae4b7f62f118f77b9ed",
     "url": "https://static.crates.io/crates/wyz/wyz-0.5.1.crate"
   },
+  "reference-x25519-dalek-2.0.1": {
+    "reference": "x25519-dalek-2.0.1",
+    "sha256": "c7e468321c81fb07fa7f4c636c3972b9100f0346e5b6a9f2bd0603a52f7ed277",
+    "url": "https://static.crates.io/crates/x25519-dalek/x25519-dalek-2.0.1.crate"
+  },
   "reference-x509-parser-0.18.1": {
     "reference": "x509-parser-0.18.1",
     "sha256": "d43b0f71ce057da06bc0851b23ee24f3f86190b07203dd8f567d0b706a185202",
     "url": "https://static.crates.io/crates/x509-parser/x509-parser-0.18.1.crate"
+  },
+  "reference-xattr-1.6.1": {
+    "reference": "xattr-1.6.1",
+    "sha256": "32e45ad4206f6d2479085147f02bc2ef834ac85886624a23575ae137c8aa8156",
+    "url": "https://static.crates.io/crates/xattr/xattr-1.6.1.crate"
+  },
+  "reference-yoke-0.7.4": {
+    "reference": "yoke-0.7.4",
+    "sha256": "6c5b1314b079b0930c31e3af543d8ee1757b1951ae1e1565ec704403a7240ca5",
+    "url": "https://static.crates.io/crates/yoke/yoke-0.7.4.crate"
+  },
+  "reference-yoke-0.8.3": {
+    "reference": "yoke-0.8.3",
+    "sha256": "709fe23a0424b6a435d82152b1bd3fdfb0833487d5fa90d05d42762a9891fef5",
+    "url": "https://static.crates.io/crates/yoke/yoke-0.8.3.crate"
+  },
+  "reference-yoke-derive-0.7.4": {
+    "reference": "yoke-derive-0.7.4",
+    "sha256": "28cc31741b18cb6f1d5ff12f5b7523e3d6eb0852bbbad19d73905511d9849b95",
+    "url": "https://static.crates.io/crates/yoke-derive/yoke-derive-0.7.4.crate"
+  },
+  "reference-yoke-derive-0.8.2": {
+    "reference": "yoke-derive-0.8.2",
+    "sha256": "de844c262c8848816172cef550288e7dc6c7b7814b4ee56b3e1553f275f1858e",
+    "url": "https://static.crates.io/crates/yoke-derive/yoke-derive-0.8.2.crate"
+  },
+  "reference-zerocopy-0.8.25": {
+    "reference": "zerocopy-0.8.25",
+    "sha256": "a1702d9583232ddb9174e01bb7c15a2ab8fb1bc6f227aa1233858c351a3ba0cb",
+    "url": "https://static.crates.io/crates/zerocopy/zerocopy-0.8.25.crate"
+  },
+  "reference-zerocopy-0.8.54": {
+    "reference": "zerocopy-0.8.54",
+    "sha256": "b7cbbc0a705a0fd05cc3676525980d2bf5a9bc4adac6d6475209a7887cf59d19",
+    "url": "https://static.crates.io/crates/zerocopy/zerocopy-0.8.54.crate"
+  },
+  "reference-zerocopy-derive-0.8.25": {
+    "reference": "zerocopy-derive-0.8.25",
+    "sha256": "28a6e20d751156648aa063f3800b706ee209a32c0b4d9f24be3d980b01be55ef",
+    "url": "https://static.crates.io/crates/zerocopy-derive/zerocopy-derive-0.8.25.crate"
+  },
+  "reference-zerocopy-derive-0.8.54": {
+    "reference": "zerocopy-derive-0.8.54",
+    "sha256": "e2e817b7b52d0c7358d3246da9d69935ebb18116b2b102b4230dac079b4862f5",
+    "url": "https://static.crates.io/crates/zerocopy-derive/zerocopy-derive-0.8.54.crate"
+  },
+  "reference-zerofrom-0.1.4": {
+    "reference": "zerofrom-0.1.4",
+    "sha256": "91ec111ce797d0e0784a1116d0ddcdbea84322cd79e5d5ad173daeba4f93ab55",
+    "url": "https://static.crates.io/crates/zerofrom/zerofrom-0.1.4.crate"
+  },
+  "reference-zerofrom-0.1.8": {
+    "reference": "zerofrom-0.1.8",
+    "sha256": "0ec05a11813ea801ff6d75110ad09cd0824ddba17dfe17128ea0d5f68e6c5272",
+    "url": "https://static.crates.io/crates/zerofrom/zerofrom-0.1.8.crate"
+  },
+  "reference-zerofrom-derive-0.1.4": {
+    "reference": "zerofrom-derive-0.1.4",
+    "sha256": "0ea7b4a3637ea8669cedf0f1fd5c286a17f3de97b8dd5a70a6c167a1730e63a5",
+    "url": "https://static.crates.io/crates/zerofrom-derive/zerofrom-derive-0.1.4.crate"
+  },
+  "reference-zerofrom-derive-0.1.7": {
+    "reference": "zerofrom-derive-0.1.7",
+    "sha256": "11532158c46691caf0f2593ea8358fed6bbf68a0315e80aae9bd41fbade684a1",
+    "url": "https://static.crates.io/crates/zerofrom-derive/zerofrom-derive-0.1.7.crate"
+  },
+  "reference-zeroize-1.9.0": {
+    "reference": "zeroize-1.9.0",
+    "sha256": "e13c156562582aa81c60cb29407084cdb54c4164760106ab78e6c5b0858cf64e",
+    "url": "https://static.crates.io/crates/zeroize/zeroize-1.9.0.crate"
+  },
+  "reference-zeroize_derive-1.5.0": {
+    "reference": "zeroize_derive-1.5.0",
+    "sha256": "3c50655cbb0fe3fc43170059e702f1ce5e19b84cec58dc87b037a09935c2f328",
+    "url": "https://static.crates.io/crates/zeroize_derive/zeroize_derive-1.5.0.crate"
+  },
+  "reference-zerotrie-0.2.4": {
+    "reference": "zerotrie-0.2.4",
+    "sha256": "0f9152d31db0792fa83f70fb2f83148effb5c1f5b8c7686c3459e361d9bc20bf",
+    "url": "https://static.crates.io/crates/zerotrie/zerotrie-0.2.4.crate"
+  },
+  "reference-zerovec-0.10.4": {
+    "reference": "zerovec-0.10.4",
+    "sha256": "aa2b893d79df23bfb12d5461018d408ea19dfafe76c2c7ef6d4eba614f8ff079",
+    "url": "https://static.crates.io/crates/zerovec/zerovec-0.10.4.crate"
+  },
+  "reference-zerovec-0.11.6": {
+    "reference": "zerovec-0.11.6",
+    "sha256": "90f911cbc359ab6af17377d242225f4d75119aec87ea711a880987b18cd7b239",
+    "url": "https://static.crates.io/crates/zerovec/zerovec-0.11.6.crate"
+  },
+  "reference-zerovec-derive-0.10.3": {
+    "reference": "zerovec-derive-0.10.3",
+    "sha256": "6eafa6dfb17584ea3e2bd6e76e0cc15ad7af12b09abdd1ca55961bed9b1063c6",
+    "url": "https://static.crates.io/crates/zerovec-derive/zerovec-derive-0.10.3.crate"
+  },
+  "reference-zerovec-derive-0.11.3": {
+    "reference": "zerovec-derive-0.11.3",
+    "sha256": "625dc425cab0dca6dc3c3319506e6593dcb08a9f387ea3b284dbd52a92c40555",
+    "url": "https://static.crates.io/crates/zerovec-derive/zerovec-derive-0.11.3.crate"
   },
   "reference-zip-9.8.2": {
     "reference": "zip-9.8.2",
@@ -5753,6 +7938,26 @@
     "reference": "zlib-rs-0.6.8",
     "sha256": "b268e58e7c693d7c271f93ffc4ba3b380412554231c85bf61ca7af91042a4112",
     "url": "https://static.crates.io/crates/zlib-rs/zlib-rs-0.6.8.crate"
+  },
+  "reference-zmij-1.0.23": {
+    "reference": "zmij-1.0.23",
+    "sha256": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b",
+    "url": "https://static.crates.io/crates/zmij/zmij-1.0.23.crate"
+  },
+  "reference-zmij-1.0.6": {
+    "reference": "zmij-1.0.6",
+    "sha256": "aac060176f7020d62c3bcc1cdbcec619d54f48b07ad1963a3f80ce7a0c17755f",
+    "url": "https://static.crates.io/crates/zmij/zmij-1.0.6.crate"
+  },
+  "reference-zune-core-0.5.1": {
+    "reference": "zune-core-0.5.1",
+    "sha256": "cb8a0807f7c01457d0379ba880ba6322660448ddebc890ce29bb64da71fb40f9",
+    "url": "https://static.crates.io/crates/zune-core/zune-core-0.5.1.crate"
+  },
+  "reference-zune-jpeg-0.5.15": {
+    "reference": "zune-jpeg-0.5.15",
+    "sha256": "27bc9d5b815bc103f142aa054f561d9187d191692ec7c2d1e2b4737f8dbd7296",
+    "url": "https://static.crates.io/crates/zune-jpeg/zune-jpeg-0.5.15.crate"
   },
   "rich-15.0.0-py3-none-any.whl": {
     "license": "See wheel metadata",

@@ -12,6 +12,7 @@ import tempfile
 import android
 import crates
 import evidence
+import frozen
 import managed
 from fetch import ROOT, digest, verify
 from catalog import (JDK_COMMANDS, WABT_COMMANDS, check_credits, check_payload, check_scope,
@@ -284,6 +285,7 @@ def assemble(cache, lock, app, work):
             copy(cache / name, app / 'legal/sources' / name)
 
     android.install(app, lock, cache)
+    frozen.install(app, lock, cache)
     evidence.rust_notices(cache, lock, app)
     evidence.wheel_notices(app, lock, cache)
     managed.install_notices(app, lock, cache)

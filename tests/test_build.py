@@ -1,14 +1,17 @@
 from contextlib import redirect_stdout
+import hashlib
 import io
 import json
 import os
 from pathlib import Path
 import shutil
+import struct
 import subprocess
 import sys
 import tarfile
 import tempfile
 import unittest
+import zlib
 from unittest.mock import patch
 from zipfile import ZipFile
 
@@ -19,6 +22,7 @@ import evidence
 import catalog
 import component_licenses
 import fetch
+import frozen
 import managed
 import providers
 import update
@@ -70,6 +74,26 @@ class PackageTests(unittest.TestCase):
         for change in ({'input': 'wrong'}, {'member': 'wrong'}, {'sha256': ''}):
             with self.assertRaises(ValueError):
                 evidence.check_native({key: pkg}, {'native/bin/adb': row | change})
+
+    def test_frozen_archive_member_integrity(self):
+        raw = b'test member'
+        data = zlib.compress(raw)
+        name = b'example.so\0'
+        record = struct.pack('!IIIIBc', 18+len(name), 0, len(data), len(raw), 1, b'b') + name
+
+        def bundle(payload, index):
+            cookie = struct.pack('!8sIIII64s', b'MEI\014\013\012\013\016', len(payload)+len(index)+88,
+                                 len(payload), len(index), 315, b'libpython3.15.so.1.0')
+            return b'executable'+payload+index+cookie+b'trailing ELF data'
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/'binary'
+            path.write_bytes(bundle(data, record))
+            self.assertEqual(frozen.native_members(path), {'example.so': hashlib.sha256(raw).hexdigest()})
+            for bad in (bundle(data, record*2), bundle(data[:-1], record), bundle(data, b'\0'*18), b''):
+                path.write_bytes(bad)
+                with self.assertRaises(ValueError):
+                    frozen.native_members(path)
 
     def test_maven_coordinates_require_consistent_identity(self):
         with tempfile.TemporaryDirectory() as folder, ZipFile(Path(folder)/'test.jar', 'w') as jar:
