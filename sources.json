@@ -12506,19 +12506,19 @@
   },
   "yr-glibc_2.43-2ubuntu2.7.debian.tar.xz-src": {
     "sha256": "d25b1964036d124e55f6852c93825c5bce5e5db0a0b76b2e8409e314fb99fcbf",
-    "url": "https://snapshot.ubuntu.com/ubuntu/20261126T120000Z/pool/main/g/glibc/glibc_2.43-2ubuntu2.7.debian.tar.xz"
+    "url": "https://launchpadlibrarian.net/883876556/glibc_2.43-2ubuntu2.7.debian.tar.xz"
   },
   "yr-glibc_2.43-2ubuntu2.7.dsc-src": {
     "sha256": "f2ef1d49c67efaf54870b87f858ec8b7a97fa1d3be31ce1b91314697b3f080d5",
-    "url": "https://snapshot.ubuntu.com/ubuntu/20261126T120000Z/pool/main/g/glibc/glibc_2.43-2ubuntu2.7.dsc"
+    "url": "https://launchpadlibrarian.net/883876559/glibc_2.43-2ubuntu2.7.dsc"
   },
   "yr-glibc_2.43.orig.tar.xz-src": {
     "sha256": "d9c86c6b5dbddb43a3e08270c5844fc5177d19442cf5b8df4be7c07cd5fa3831",
-    "url": "https://snapshot.ubuntu.com/ubuntu/20261126T120000Z/pool/main/g/glibc/glibc_2.43.orig.tar.xz"
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43.orig.tar.xz"
   },
   "yr-glibc_2.43.orig.tar.xz.asc-src": {
     "sha256": "0a725eb20ceb526abf52d3129f03e0399afa0d97ffa1dd779bed42958ab23326",
-    "url": "https://snapshot.ubuntu.com/ubuntu/20261126T120000Z/pool/main/g/glibc/glibc_2.43.orig.tar.xz.asc"
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43.orig.tar.xz.asc"
   },
   "yr-license": {
     "sha256": "fdf05444c9178e662fa28810d94a1fa6ec32d7be798241c98094213317265880",

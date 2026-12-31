@@ -44,7 +44,7 @@ def check_runtime(lock, cache):
                 raise ValueError(f'Alpine source mismatch for {path}')
 
 
-def crate_notices(lock, app):
+def crate_notices(lock, app, sources):
     if digest(app/crates.APACHE_TEXT) != lock['rea']['apache_sha256']:
         raise ValueError('Review the Apache license text for crc32c')
     paths = ['legal/notices/' + key for key in crates.PATHFINDER_LICENSES]
@@ -52,7 +52,7 @@ def crate_notices(lock, app):
         if digest(app/path) != lock[Path(path).name]['sha256']:
             raise ValueError(f'Unexpected Pathfinder license {path}')
     extra = {crates.crate_key(lock, 'pathfinder_simd'): paths}
-    for key, expected in crates.supplements(app/'legal/sources', lock).items():
+    for key, expected in crates.supplements(sources, lock).items():
         path = crates.notice_path(key)
         if (app/path).read_bytes() != expected.encode():
             raise ValueError(f'Supplement does not match {key}')
@@ -60,13 +60,12 @@ def crate_notices(lock, app):
     return extra
 
 
-def binwalk(lock, app):
+def binwalk(lock, app, sources):
     binary = app/'firmware/bin/binwalk'
-    sources = app/'legal/sources'
     if crates.pins(binary, sources/'binwalk-src') != {k: v for k, v in lock.items() if 'crate' in v}:
         raise ValueError('Review Binwalk Rust dependencies and refresh the crate lock')
     packages = crates.graph(binary)
-    supplements = crate_notices(lock, app)
+    supplements = crate_notices(lock, app, sources)
     result = {}
     for node in packages:
         if node.get('root'):
@@ -114,14 +113,14 @@ def wheel_binaries(app, lock):
     return result
 
 
-def wheel_sources(app, packages, binaries):
+def wheel_sources(sources, packages, binaries):
     """Source-level leads only. A Cargo lock can also describe tests and other platforms."""
     result = {}
     for key in sorted({row['wheel'] for row in binaries.values()}):
         result[key] = {}
         for name in packages[key]['sources']:
             notices, locks, submodules, headers = {}, {}, {}, {}
-            with tarfile.open(app/'legal/sources'/name) as archive:
+            with tarfile.open(sources/name) as archive:
                 for member in archive:
                     if not member.isfile():
                         continue
@@ -263,8 +262,7 @@ def check_signatures(app, cache, excluded):
         (root/missing).unlink()
 
 
-def native_files(app, lock):
-    files = json.loads((app/'legal/native-files.json').read_text())
+def native_files(app, lock, files):
     paths = {str(p.relative_to(app)): p for p in (app/'native').rglob('*')
              if p.is_file() and not p.is_symlink() and not p.is_relative_to(app/'native/wheels')}
     if files.keys() != paths.keys():
@@ -345,7 +343,7 @@ def rust_references(app, lock, binaries):
     def observe(name, path, expected=None):
         if name in crates_by_name:
             key = crates_by_name[name]
-            files = ['legal/sources/'+key]
+            files = [crates.notice_path(key)]
         elif name in refs:
             key = refs[name]
             files = ['legal/notices/rust/'+name+'.txt']

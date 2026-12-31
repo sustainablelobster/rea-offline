@@ -8,17 +8,28 @@
       inherit (pkgs) lib;
       firmware = import ./packaging/firmware.nix { inherit pkgs; };
       tools = with pkgs; [
-        python3 curl cacert dpkg unzip zip squashfsTools xz zstd _7zz
+        python3 curl cacert dpkg unzip zip squashfsTools xz zstd
         binutils gnumake jq git
       ];
       entries = builtins.fromJSON (builtins.readFile ./sources.json);
+      # Maven Central rate-limits shared runners. Try Google's mirror first.
+      mavenCentral = "https://repo.maven.apache.org/maven2/";
+      mavenMirror = "https://maven-central.storage-download.googleapis.com/maven2/";
+      fetchUrls = url:
+        lib.optional (lib.hasPrefix mavenCentral url)
+          (mavenMirror + lib.removePrefix mavenCentral url)
+        ++ [ url ];
       inputs = pkgs.linkFarm "rea-sources" (lib.mapAttrsToList (name: entry: {
         inherit name;
-        path = pkgs.fetchurl { name = lib.replaceStrings ["~"] ["-"] name; inherit (entry) url sha256; };
+        path = pkgs.fetchurl {
+          name = lib.replaceStrings ["~"] ["-"] name;
+          urls = fetchUrls entry.url;
+          inherit (entry) sha256;
+        };
       }) entries);
       src = lib.fileset.toSource {
         root = ./.;
-        fileset = lib.fileset.unions [ ./scripts ./packaging ./sources.json ./inventory.json ./tests ./discovery.json ./flake.nix ./flake.lock ];
+        fileset = lib.fileset.unions [ ./LICENSE ./NOTICE ./scripts ./packaging ./sources.json ./inventory.json ./tests ./discovery.json ./flake.nix ./flake.lock ];
       };
       image = pkgs.runCommand "rea-offline" {
         nativeBuildInputs = tools ++ [ pkgs.jdk25_headless ];

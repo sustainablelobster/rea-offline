@@ -1,57 +1,29 @@
-"""Check an extracted AppDir before running its commands in a clean container."""
+"""Verify the runnable image against the checkout and the build's external reports."""
 from pathlib import Path
 import argparse
 import json
-import os
+
 from fetch import ROOT, digest
-from catalog import check_payload, check_scope, licensing, report as make_sbom
+from catalog import check_payload, check_scope, report_errors
+from release import tree_digest
 
 
 def verify_image(app, sbom):
-    app = app.resolve()
-    for path in app.rglob('*'):
-        if path.is_symlink():
-            if os.path.isabs(os.readlink(path)) or not path.resolve(strict=True).is_relative_to(app):
-                raise ValueError(f'Non-relocatable link {path}')
-    files = ['inventory.json', 'discovery.json', 'sources.json', 'flake.lock', 'flake.nix']
-    for directory in ('scripts', 'packaging', 'tests'):
-        files.extend(p.relative_to(ROOT) for p in (ROOT/directory).rglob('*')
-                     if p.is_file() and '__pycache__' not in p.parts)
-    for name in files:
-        if digest(app/'legal'/name) != digest(ROOT/name):
-            raise ValueError(f"Image and checkout disagree on {name}")
     lock = json.loads((ROOT/'sources.json').read_text())
-    inventory = json.loads((ROOT/'inventory.json').read_text())
-    check_scope(lock, inventory)
+    check_scope(lock, json.loads((ROOT/'inventory.json').read_text()))
     check_payload(app)
-    reviewed = licensing(lock, app)
-    if make_sbom(lock, inventory, app, reviewed) != json.loads(sbom.read_text()):
-        raise ValueError('SBOM does not match installed components')
+    errors = report_errors(lock, sbom.parent)
+    if errors:
+        raise ValueError(errors)
+    report = json.loads(sbom.with_name('licensing.json').read_text())
     if digest(app/'legal/sbom.json') != digest(sbom):
         raise ValueError('SBOM mismatch')
-    if digest(app/'legal/licensing.json') != digest(sbom.with_name('licensing.json')):
-        raise ValueError('Licensing report mismatch')
-    report = json.loads((app/'legal/licensing.json').read_text())
-    reviewed['sbom_sha256'] = digest(sbom)
-    if reviewed != report:
-        raise ValueError('Rebuilt license evidence does not match the packaged report')
-    sources = notices = 0
-    for name, entry in lock.items():
-        if name.endswith(('-license', '-notice')) and digest(app/'legal/notices'/name) != entry.get('payload_sha256', entry['sha256']):
-            raise ValueError(f'Unexpected notice {name}')
-        if 'package' in entry:
-            notice = app/'legal/notices'/entry['package']
-            if notice.stat().st_size == 0 or digest(notice) != report['packages'][name]['sha256']:
-                raise ValueError(f'Missing or changed native notice for {name}')
-            notices += 1
-        if name in ('nativeaot', 'upstream') or 'sdist' in entry or name.endswith('-src') or ('source' in entry and 'package' not in entry):
-            expected = entry['payload_sha256'] if name == 'yr-src' else entry['sha256']
-            if digest(app/'legal/sources'/name) != expected:
-                raise ValueError(f'Unexpected embedded source {name}')
-            sources += 1
-    if sources != len(list((app/'legal/sources').iterdir())):
-        raise ValueError('Unexpected source files')
-    print(f'Verified {sources} source files, {notices} native notices and embedded manifests')
+    for path, expected in report['notice_files'].items():
+        if digest(app/path) != expected:
+            raise ValueError(f'Missing or changed notice for {path}')
+    if tree_digest(app) != report['payload_sha256']:
+        raise ValueError('AppImage contents differ from the verified build')
+    print(f"Verified runtime files, SBOM and {len(report['notice_files'])} notices")
 
 
 if __name__ == '__main__':

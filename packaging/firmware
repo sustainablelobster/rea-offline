@@ -3,4 +3,4 @@ set -eu
 root=$(CDPATH='' cd -- "${0%/*}/.." && pwd -P)
 export PATH="$root/bin:$PATH"
 exec "$root/firmware/lib/ld-linux-x86-64.so.2" \
-    --library-path "$root/firmware/lib:$root/native/lib:/lib/x86_64-linux-gnu:/usr/lib/x86_64-linux-gnu" "$root/firmware/bin/${0##*/}" "$@"
+    --library-path "$root/firmware/lib:$root/native/lib:/lib/x86_64-linux-gnu:/usr/lib/x86_64-linux-gnu:/lib64:/usr/lib64:/lib:/usr/lib" "$root/firmware/bin/${0##*/}" "$@"

@@ -14,6 +14,7 @@ import frozen
 import managed
 import notices as upstream_notices
 import npm
+import release
 from fetch import ROOT, digest
 
 HOST_SETTINGS = {
@@ -91,7 +92,10 @@ def check_scope(lock, inventory):
 
 def check_payload(app):
     from zipfile import ZipFile
-    for name in ('agent', 'desktop', 'chromium', 'cutter', 'jadx', 'node/lib', 'node/include',
+    if {p.name for p in (app/'legal').iterdir()} - {'LICENSE', 'NOTICE', 'notices', 'sbom.json'}:
+        raise ValueError('Unexpected build files in the AppImage')
+    for name in ('firmware/sources', 'ghidra/Ghidra/Features/BSim/support', 'agent', 'desktop',
+                 'chromium', 'cutter', 'jadx', 'node/lib', 'node/include',
                  'jdk/include', 'jdk/lib/src.zip', 'jdk/jmods', 'wabt/include', 'wabt/lib',
                  'rea/native/windows', 'ghidra/docker', 'ghidra/ghidraRun', 'ghidra/Extensions',
                  'ghidra/server', 'ghidra/Ghidra/Features/GhidraServer'):
@@ -102,9 +106,9 @@ def check_payload(app):
             raise ValueError(f'Unexpected command set in {folder}')
     for path in app.rglob('*'):
         parts = path.relative_to(app).parts
-        if parts[0] == 'legal' or parts[:2] == ('firmware', 'sources'):
+        if parts[0] == 'legal':
             continue
-        if path.suffix.lower() in ('.exe', '.dylib', '.whl', '.bat', '.nupkg'):
+        if path.name.endswith('-src.zip') or path.suffix.lower() in ('.exe', '.dylib', '.whl', '.bat', '.nupkg'):
             raise ValueError(f'Unexpected platform file {path}')
         if path.name.lower() in EXCLUDED_COMMANDS and path.is_file() and path.stat().st_mode & 0o111:
             raise ValueError(f'Unexpected executable {path}')
@@ -204,10 +208,7 @@ def report(lock, inventory, app, evidence_report):
 def input_digest():
     # Cover both dependency locks and all code that determines the payload.
     h = hashlib.sha256()
-    paths = [ROOT/name for name in ('sources.json', 'discovery.json', 'inventory.json', 'flake.nix', 'flake.lock')]
-    for folder in ('scripts', 'packaging', 'tests'):
-        paths.extend(p for p in (ROOT/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts)
-    for path in sorted(paths):
+    for path in release.project_files():
         h.update(f'{path.relative_to(ROOT)} {digest(path)}\n'.encode())
     return h.hexdigest()
 
@@ -253,7 +254,7 @@ def check_sources(lock, cache):
                 raise ValueError(f'{name} does not match {filename}')
 
 
-def licensing(lock, app):
+def licensing(lock, app, source_dir, native_files):
     from email.parser import BytesParser
     from zipfile import ZipFile
     from collections import defaultdict
@@ -303,7 +304,8 @@ def licensing(lock, app):
                     for root in ('legal/notices', 'jdk/legal', 'ghidra/licenses', 'ghidra/GPL/licenses',
                                  'rea/licenses', 'native/share/common-licenses')
                     for p in sorted((app/root).rglob('*')) if p.is_file()}
-    notice_files['node/LICENSE'] = digest(app/'node/LICENSE')
+    for name in ('node/LICENSE', 'legal/LICENSE', 'legal/NOTICE'):
+        notice_files[name] = digest(app/name)
     for manifest in (app/'native/wheels').glob('*.dist-info/sboms/*.json'):
         notice_files[str(manifest.relative_to(app))] = digest(manifest)
     for pkg in records.values():
@@ -314,14 +316,14 @@ def licensing(lock, app):
     return dict(packages=records, jars=archives, firmware=firmware, input_digest=input_digest(),
                 aapt2_libraries={name: 'legal/notices/aapt2-'+suffix
                                  for name, suffix in upstream_notices.AAPT2.items()},
-                native_files=evidence.native_files(app, lock), firmware_links=evidence.firmware_links(app),
+                native_files=evidence.native_files(app, lock, native_files), firmware_links=evidence.firmware_links(app),
                 frozen=frozen.inventory(app, lock),
                 android=android.inventory(app, lock), rust_references=evidence.rust_references(app, lock, binaries),
                 signatures={str(p.relative_to(app)): digest(p)
                             for p in sorted((app/'rizin/share/rizin/sigdb').rglob('*.sig'))},
-                binwalk=evidence.binwalk(lock, app), unmapped_jars=unmapped, rea=evidence.rea(app, lock, notice_files),
+                binwalk=evidence.binwalk(lock, app, source_dir), unmapped_jars=unmapped, rea=evidence.rea(app, lock, notice_files),
                 ilspy=managed.inventory(app, lock), dotnet=managed.dotnet(app), jdk_modules=evidence.jdk_modules(app),
-                wheel_binaries=binaries, wheel_sources=evidence.wheel_sources(app, records, binaries),
+                wheel_binaries=binaries, wheel_sources=evidence.wheel_sources(source_dir, records, binaries),
                 runtime_sources=[k for k in sorted(lock) if k.startswith('runtime-') and k.endswith('-src')],
                 notice_files=notice_files,
                 missing_wheel_notices=[k for k,v in records.items() if v.get('notices') == []])
@@ -353,6 +355,9 @@ def audit(lock, inventory):
 def check_component_evidence(lock, data, sbom):
     if 'apktool' in lock or any('package' in row or 'maven' in row for row in lock.values()):
         upstream_notices.check(lock, data['notice_files'])
+        for name in ('LICENSE', 'NOTICE'):
+            if data['notice_files'].get('legal/'+name) != digest(ROOT/name):
+                raise ValueError(f'Unexpected packaging {name}')
         if data['aapt2_libraries'] != {name: 'legal/notices/aapt2-'+suffix
                                       for name, suffix in upstream_notices.AAPT2.items()}:
             raise ValueError('Incomplete aapt2 license mapping')
