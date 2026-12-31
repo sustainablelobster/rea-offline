@@ -96,7 +96,8 @@ flake locks, inventory, discovery data, packaging, scripts and tests.
 The [release workflow](.github/workflows/candidate.yml) checks that the
 tag matches REA, the commit belongs to the history of `main`, and the
 published assets come from the tested build. See the
-[release and restore instructions](README.md#github-maintenance-and-releases).
+[publishing instructions](CONTRIBUTING.md#github-maintenance-and-releases) and
+[download instructions](README.md#download).
 
 ## Evidence from the headless development image
 
