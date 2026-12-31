@@ -36,7 +36,14 @@ and [Gum](https://github.com/frida/frida-gum/blob/17.31.1/COPYING) notices.
 The [release](https://github.com/frida/frida/releases/tag/17.31.1) identifies
 a separate Linux Node prebuild. Its name and digest are in the decision.
 The release metadata does not map all linked code to the notices that
-apply to that archive. This is a packaging decision for that binary.
+apply to that archive. The pinned
+[Frida dependency list](https://github.com/frida/releng/blob/c710aeeba3a6d4e00864acb354760f9ea2f7d991/deps.toml)
+names 35 SDK projects and three toolchain projects. The builder checks
+each reference against the exact fork and commit. The reference set in
+`legal/notices/frida-*` includes the SQLite public domain dedication,
+GLib terms, Capstone notices, V8 third-party notices, the Node manifest
+and the Frida license. The SDK list spans several platforms. Its entries
+are excluded from the installed software inventory.
 
 **pwntools stays in the caller's environment.** The
 [project license](https://github.com/Gallopsled/pwntools/blob/4.15.0/LICENSE-pwntools.txt)
@@ -300,9 +307,19 @@ offline runtime prerequisite.
   binaries. All four match the [tagged resources](https://github.com/iBotPeaches/Apktool/tree/v3.0.3/brut.apktool/apktool-lib/src/main/resources/prebuilt).
   The [binary update](https://github.com/iBotPeaches/Apktool/pull/4119)
   identifies the Android framework fork. Its NOTICE and the libpng 1.6.44
-  text are pinned. The outstanding question is which other third-party
-  notices accompany these linked builds. The platform binaries are nested
-  in the original JAR and are not launcher commands.
+  text are pinned. The [build file](https://github.com/iBotPeaches/platform_frameworks_base/blob/7d48cfa62609bcc242a1534adb1d355ebe5138a6/tools/aapt2/Android.bp)
+  declares 12 static libraries and static libc++. The builder checks that
+  list and records the corresponding files under `aapt2_libraries`.
+  [Apktool's build notes](https://github.com/iBotPeaches/Apktool/blob/v3.0.3/INTERNAL.md)
+  identify Android 16. The reference texts come from the
+  [Android 16 release manifest](https://android.googlesource.com/platform/manifest/+/refs/tags/android-16.0.0_r1/default.xml)
+  and include the core libraries, logging, Expat, zlib, Protobuf, fmt,
+  Abseil, libc++, compiler runtime, the Linux and Darwin Clang notices
+  and the MinGW distribution notice. The Android framework NOTICE covers
+  Android-specific Apache code. Gitiles downloads and decoded notices
+  have separate hashes. These files document the declared dependencies.
+  No exact build environment or linker map was supplied for the three
+  nested host binaries.
 - **mitmdump** contains a frozen Python 3.15.1 interpreter with OpenSSL
   3.5.9. Their license texts are preserved. The archive reader hashes nine
   members against eight original wheels in the [mitmproxy lock](https://github.com/mitmproxy/mitmproxy/blob/v12.3.1/uv.lock).
@@ -312,18 +329,35 @@ offline runtime prerequisite.
   also supplies the separate ls-qpack MIT notice. MarkupSafe has its own
   metadata and license in the frozen archive. Its locally built extension
   has a separate digest and no claimed wheel match.
-- **Rust binaries** contain paths identifying 227 distinct package versions.
-  Six upstream CycloneDX files also supply SHA-256 checksums for 489
-  distinct registry packages, including build and platform-specific inputs.
-  Together the observations cover 651 versions. Of these, 17 reuse Binwalk
-  sources and 634 use pinned reference archives. The verifier checks registry
-  hashes against the lock. Original manifests and license texts are under `legal/notices/rust`. Supplemental texts cover
-  missing archive files. The [tinyzip manifest](https://github.com/lovasoa/tinyzip/blob/26cdbc441d5db08ac26bfbd7ba23557707d8524a/Cargo.toml)
-  supplies an MIT declaration only. These paths can include compiler
-  dependencies and omit linked code. A complete check still needs build
-  manifests for the remaining MIT and BSD notices. These observations
-  remain separate from the installed SBOM.
+- **Rust binaries** contain paths identifying 227 package versions. Six
+  wheel SBOMs identify 489 registry versions. The build also checks the
+  [Wakaru](https://github.com/pionxzh/wakaru/blob/v1.14.0/Cargo.lock),
+  [Kuna](https://github.com/Noelo-Lab/kuna/blob/v1.1000/decompiler/Cargo.lock)
+  and [YARA-X](https://github.com/VirusTotal/yara-x/blob/v1.25.0/Cargo.lock)
+  locks and six native wheel source locks. Wakaru's 16 Oxc workspace
+  dependencies use the [pinned Git license](https://github.com/oxc-project/oxc/blob/c1a7d478bda2203b08bc62eaf472b30f4aa7db53/LICENSE).
+  The union covers 1,239 distinct registry versions. Of those, 24 reuse
+  Binwalk archives and 1,215 have extracted texts or references to
+  supplements in `legal/notices/rust`. These lists include build and
+  other-platform dependencies and stay separate from the installed SBOM.
+- **LZMA 1.5.3** ships without a Cargo lock. The
+  [npm provenance](https://registry.npmjs.org/-/npm/v1/attestations/@napi-rs%2flzma-linux-x64-gnu@1.5.3)
+  identifies the [release run](https://github.com/Brooooooklyn/lzma/actions/runs/41617292933).
+  Its Linux job reused a cache. The [Linux job that populated it](https://github.com/Brooooooklyn/lzma/actions/runs/41418934637/job/125189840331)
+  and the release lint and FreeBSD jobs report identical package lists.
+  [The record](packaging/lzma-build.json) stores the job IDs and checksums
+  for 48 registry inputs. The normalized list hashes sorted, unique
+  `name version` lines, including the workspace crate, each with a final LF.
+  This is a record of build observations, separate from a Cargo lock.
+- **Supplemental attribution** includes [Debian's copyright file](https://dfsg-new-queue.debian.org/reviews/rust-ascii-tree/0.1.1-1)
+  for ascii_tree 0.1.1 and [Crunchy's MIT license](https://github.com/Vurich/crunchy/blob/313e516a63d460ae504131ecbbd36aa971df6c83/LICENSE).
+  The [tinyzip 0.4.0 manifest](https://github.com/lovasoa/tinyzip/blob/26cdbc441d5db08ac26bfbd7ba23557707d8524a/Cargo.toml)
+  declares MIT. Neither that archive nor the pinned source tree supplies
+  a standalone copyright notice. `tinyzip-MIT.txt` labels the terms
+  taken from REA's MIT template and credits the author shown in the
+  [release history](https://github.com/lovasoa/tinyzip/commits/26cdbc441d5db08ac26bfbd7ba23557707d8524a/).
+  No original copyright line or year is asserted.
 
-These findings are tied to the development inputs. Recompute the reports on
-each candidate and keep publication blocked until the outstanding evidence is
-reviewed.
+The inventory records the evidence collected for this candidate. A reviewer
+must still approve the exact lock before sharing it. A fresh input or
+notice change invalidates any earlier approval.

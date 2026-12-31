@@ -108,10 +108,7 @@
     "dtc": "Upstream uses the device-tree compiler to verify its parser.",
     "mke2fs": "Upstream generates filesystem fixtures with mke2fs. The image still needs debugfs for Unblob."
   },
-  "pending": {
-    "Apktool 3.0.3 aapt2": "The four prebuilt resources match the tagged blobs. The framework NOTICE and libpng 1.6.44 license are included. Establish the static dependency list and accompanying notices for the Linux, macOS and Windows aapt2 builds, including the Apache 2.0 section 4 notices for Android code.",
-    "Rust prebuilds": "Upstream wheel SBOMs account for 489 registry versions. Wakaru, Kuna, yr, the REA LZMA addon and the remaining native wheels still have only partial linkage evidence. Verify the remaining MIT and BSD notices against their exact build manifests. tinyzip 0.4.0 declares MIT without an original copyright document."
-  },
+  "pending": {},
   "upstream_credits": {
     "bundled": [
       "Android Debug Bridge (adb)",
@@ -158,12 +155,13 @@
       "version": "17.31.1",
       "decision": "excluded",
       "license": "LGPL-2.0 WITH WxWindows-exception-3.1",
-      "reason": "Clause 2 permits distribution of covered binaries. The optional Node installer fetches a separate native archive. Its release digest identifies the build but supplies no component inventory for the independently licensed code. Keep only the adapter and reference notices in this candidate.",
+      "reason": "Clause 2 permits distribution of covered binaries. Reference notices cover all 38 projects in the release dependency manifest, including build tools. That list covers multiple platforms and does not specify which libraries are linked into the separately downloaded Linux Node archive. Only the adapter and reference materials are included.",
       "evidence": [
         "https://github.com/frida/frida-node/blob/17.31.1/package.json",
         "https://github.com/frida/frida/blob/17.31.1/COPYING#L24-L44",
         "https://github.com/frida/frida-gum/blob/17.31.1/COPYING#L52-L106",
-        "https://github.com/frida/frida/releases/tag/17.31.1"
+        "https://github.com/frida/frida/releases/tag/17.31.1",
+        "https://github.com/frida/releng/blob/c710aeeba3a6d4e00864acb354760f9ea2f7d991/deps.toml"
       ],
       "asset": "frida-v17.31.1-napi-v8-linux-x64.tar.gz",
       "sha256": "30df0da5d7bb30f9d252f3dcf5a9fd8ef09b6a38972530368d66c8fa59ef4f0f"
@@ -197,7 +195,7 @@
       "version": "2026.09.15",
       "decision": "host",
       "license": "MIT with separate dependency licenses",
-      "reason": "REA expects the caller\u2019s checkout and virtual environment. Its lock selects pwntools 4.14.1 and Unicorn 2.1.4. The separate ELF profile pins pwntools 4.15.0, which rejects Unicorn 2.1.4. Keep the profiles separate.",
+      "reason": "REA expects the caller’s checkout and virtual environment. Its lock selects pwntools 4.14.1 and Unicorn 2.1.4. The separate ELF profile pins pwntools 4.15.0, which rejects Unicorn 2.1.4. Keep the profiles separate.",
       "evidence": [
         "https://github.com/pwndbg/pwndbg/blob/55596aa676a2756efb8d67034f31675170eabe48/LICENSE.md",
         "https://github.com/pwndbg/pwndbg/blob/55596aa676a2756efb8d67034f31675170eabe48/pyproject.toml",
@@ -214,8 +212,10 @@
     "ILSpy and .NET": "52 DLLs matched to four projects and 42 NuGet packages. MIT and Apache notices include the 31 package third-party files, supplemental licenses and the runtime license and third-party notices.",
     "Rizin": "The release source tar includes the static build subprojects and LGPL/GPL texts. Each retained sigdb entry matches the reference database and has a pattern source. The unmatched ARM Visual Studio 2010 entry is excluded.",
     "REA manifest notices": "Keep the published Apache-2.0 and MIT declarations, available author metadata, source snapshots and license texts. The MIT template is explicitly marked. No missing copyright holder or year was inferred.",
-    "Native wheel libraries": "The CFFI Linux workflow selects static libffi 3.4.6. The pyperscan 0.3.0 Linux recipe selects Vectorscan 5.4.9. The LZ4, Zstandard, libyaml, LIEF and OpenSSL versions match the observed wheel builds. Remaining Rust attribution is tracked separately.",
+    "Native wheel libraries": "The CFFI Linux workflow selects static libffi 3.4.6. The pyperscan 0.3.0 Linux recipe selects Vectorscan 5.4.9. The LZ4, Zstandard, libyaml, LIEF and OpenSSL versions match the observed wheel builds. Rust source locks and license references are tracked separately.",
     "YARA-X static runtime": "The executable identifies Ubuntu glibc 2.43-2ubuntu2.7. The image includes that exact source, distribution patches and the YARA-X Cargo workspace, lockfile and release workflow. The source subset excludes test data, editor assets, website and playground. See legal/packaging/RELINK.md.",
-    "mitmdump native extensions": "Nine members match eight reference wheels locked in mitmproxy 12.3.1. Original license files, wheel SBOMs and the vendored ls-qpack MIT text accompany them. MarkupSafe was built separately and retains its own notices. CPython 3.15.1 and OpenSSL 3.5.9 license copies are included."
+    "mitmdump native extensions": "Nine members match eight reference wheels locked in mitmproxy 12.3.1. Original license files, wheel SBOMs and the vendored ls-qpack MIT text accompany them. MarkupSafe was built separately and retains its own notices. CPython 3.15.1 and OpenSSL 3.5.9 license copies are included.",
+    "Apktool 3.0.3 aapt2": "The tagged Android.bp declares 12 static library dependencies and static libc++. The image includes the Android framework NOTICE, Android 16 project notices and host toolchain notices for Linux, macOS and Windows. The records cover declared build inputs and do not assert a byte-for-byte rebuild.",
+    "Rust prebuilds": "The release locks for Wakaru, Kuna and YARA-X, six wheel source locks, six wheel SBOMs and LZMA job inventories supplement the binary paths. Check the original texts, the Debian ascii_tree attribution and the explicitly identified tinyzip MIT terms and author credit when approving the lock."
   }
 }

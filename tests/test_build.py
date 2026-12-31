@@ -24,6 +24,7 @@ import component_licenses
 import fetch
 import frozen
 import managed
+import notices
 import providers
 import update
 
@@ -40,6 +41,55 @@ class PackageTests(unittest.TestCase):
             self.assertEqual(Path(name).name, name)
         self.assertEqual(self.lock['jadx-mcp']['sha256'],
                          '4b9a01c23845c123c217840182d2b5f2c26a7ca20dec3d08810b310fc80a2372')
+
+    def test_original_notice_checksums(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source, dest = Path(tmp)/'raw', Path(tmp)/'notice'
+            source.write_bytes(b'bGljZW5zZQo=')
+            pin = dict(notice_format='gitiles', sha256=fetch.digest(source),
+                       payload_sha256=hashlib.sha256(b'license\n').hexdigest())
+            notices.install_text(source, dest, pin)
+            self.assertEqual(dest.read_bytes(), b'license\n')
+            with self.assertRaises(ValueError):
+                notices.install_text(source, dest, pin | {'payload_sha256': '0'*64})
+            source.write_bytes(b'/* The author disclaims copyright. */\nint main();')
+            header = b'/* The author disclaims copyright. */\n'
+            notices.install_text(source, dest, dict(
+                notice_format='header', sha256=fetch.digest(source),
+                payload_sha256=hashlib.sha256(header).hexdigest()))
+            self.assertEqual(dest.read_bytes(), header)
+
+    def test_notice_coverage_includes_supplements(self):
+        files = {'legal/notices/'+name: pin.get('payload_sha256', pin['sha256'])
+                 for name, pin in self.lock.items() if name.endswith(('-notice', '-license'))}
+        files['legal/notices/lzma-build.json'] = fetch.digest(fetch.ROOT/'packaging/lzma-build.json')
+        for name in notices.WHEEL_LOCKS:
+            files['legal/notices/'+name+'-wheel.lock'] = '1'*64
+        notices.check(self.lock, files)
+        for name in ('aapt2-system-core-libutils-notice', 'frida-deps-notice', 'frida-ref-v8-LICENSE-notice',
+                     'reference-oxc-license', 'reference-ascii_tree-0.1.1-license',
+                     'kuna-cargo-notice', 'lzma-build.json', 'lzallright-wheel.lock'):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                notices.check(self.lock, files | {'legal/notices/'+name: ''})
+
+    def test_cargo_evidence_rejects_unreviewed_sources(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)/'legal/notices'
+            folder.mkdir(parents=True)
+            for key in ('kuna', 'wakaru', 'yr'):
+                (folder/(key+'-cargo-notice')).write_text('package = []')
+            for key in notices.WHEEL_LOCKS:
+                (folder/(key+'-wheel.lock')).write_text('package = []')
+            lzma = fetch.ROOT/'packaging/lzma-build.json'
+            shutil.copyfile(lzma, folder/'lzma-build.json')
+            items = list(notices.build_manifests(Path(tmp), self.lock))
+            self.assertEqual(len(items), 48)
+            with self.assertRaisesRegex(ValueError, 'LZMA'):
+                list(notices.build_manifests(Path(tmp), self.lock | {'lzma': {'sha256': '0'*64}}))
+            (folder/'wakaru-cargo-notice').write_text(
+                '[[package]]\nname="new"\nversion="1.0.0"\nsource="git+https://example.org/unknown"')
+            with self.assertRaisesRegex(ValueError, 'Unreviewed Cargo'):
+                list(notices.build_manifests(Path(tmp), self.lock))
 
     def test_release_gates_are_independent(self):
         self.inventory['pending'] = {'unknown': 'review required'}

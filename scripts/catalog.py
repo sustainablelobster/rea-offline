@@ -12,6 +12,7 @@ import crates
 import evidence
 import frozen
 import managed
+import notices as upstream_notices
 from fetch import ROOT, digest
 
 HOST_SETTINGS = {
@@ -340,7 +341,11 @@ def licensing(lock, app):
     for pkg in records.values():
         for path in pkg.get('notices', []):
             notice_files[path] = digest(app/path)
+    upstream_notices.check(lock, notice_files)
     return dict(packages=records, jars=archives, firmware=firmware, review_digest=review_digest(),
+                frida_reference_projects=upstream_notices.validate_upstream(app, lock),
+                aapt2_libraries={name: 'legal/notices/aapt2-'+suffix
+                                 for name, suffix in upstream_notices.AAPT2.items()},
                 native_files=evidence.native_files(app, lock), firmware_links=evidence.firmware_links(app),
                 frozen=frozen.inventory(app, lock),
                 android=android.inventory(app, lock), rust_references=evidence.rust_references(app, lock, binaries),
@@ -381,6 +386,13 @@ def audit(lock, inventory):
 
 def check_component_evidence(lock, data, sbom):
     if 'apktool' in lock or any('package' in row or 'maven' in row for row in lock.values()):
+        upstream_notices.check(lock, data['notice_files'])
+        if data['aapt2_libraries'] != {name: 'legal/notices/aapt2-'+suffix
+                                      for name, suffix in upstream_notices.AAPT2.items()}:
+            raise ValueError('Incomplete aapt2 license mapping')
+        projects = {v['project'] for v in lock.values() if v.get('project') and v.get('notice_for') == 'Frida'}
+        if data['frida_reference_projects'] != sorted(projects - {'frida', 'frida-node'}):
+            raise ValueError('Incomplete Frida reference inventory')
         android.check(lock, data, sbom)
         frozen.check(lock, data, sbom)
         evidence.check_native(lock, data['native_files'])

@@ -14,6 +14,7 @@ import crates
 import evidence
 import frozen
 import managed
+import notices
 from fetch import ROOT, digest, verify
 from catalog import (JDK_COMMANDS, WABT_COMMANDS, check_credits, check_payload, check_scope,
                      check_sources, discover, licensing, report)
@@ -275,7 +276,7 @@ def assemble(cache, lock, app, work):
         if 'wheel' in entry:
             unzip(cache / name, app / 'native/wheels')
         elif name.endswith(('-license', '-notice')):
-            copy(cache / name, app / 'legal/notices' / name)
+            notices.install_text(cache/name, app/'legal/notices'/name, entry)
         elif name == 'yr-src':
             output = app/'legal/sources'/name
             evidence.yr_sources(cache/name, output)
@@ -286,6 +287,7 @@ def assemble(cache, lock, app, work):
 
     android.install(app, lock, cache)
     frozen.install(app, lock, cache)
+    notices.install_inputs(app, lock, cache)
     evidence.rust_notices(cache, lock, app)
     evidence.wheel_notices(app, lock, cache)
     managed.install_notices(app, lock, cache)

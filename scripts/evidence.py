@@ -11,6 +11,7 @@ import tomllib
 
 import component_licenses
 import crates
+import notices
 from fetch import digest
 
 
@@ -316,6 +317,9 @@ def rust_notices(cache, lock, app):
                 raise ValueError(f'Unexpected reference archive {key}')
             parts = [manifest]
             for item in archive:
+                # Files such as src/copying.rs implement code, not terms.
+                if Path(item.name).suffix.lower() in {'.rs', '.yml'}:
+                    continue
                 if item.isfile() and item.size and re.match(
                         'licen[cs]e|copying|notice|copyright|unlicense', Path(item.name).name, re.I):
                     parts.extend([item.name.encode(), archive.extractfile(item).read()])
@@ -371,6 +375,8 @@ def rust_references(app, lock, binaries):
                 continue  # First-party workspace sources, not registry packages.
             sha, = (h['content'] for h in component['hashes'] if h['alg'] == 'SHA-256')
             observe(component['name']+'-'+component['version'], path, sha)
+    for path, identity, sha in notices.build_manifests(app, lock):
+        observe(identity, path, sha)
     if refs.keys() - result.keys():
         raise ValueError('Stale Rust notice references')
     return result

@@ -112,7 +112,8 @@ preserves caller-supplied paths and leaves installation to the operator.
 
 Frida 17.31.1 is absent from this candidate. Its license permits covered
 binary redistribution. The image retains the REA adapter, wxWindows
-exception, LGPL text, Core and Gum notices. The separate Node prebuild
+exception, LGPL text, Core and Gum notices, and reference material for
+all 38 projects in the Frida SDK and toolchain manifest. The separate Node prebuild
 still lacks a verified inventory of third-party components.
 
 The ELF and pwndbg integrations use caller-supplied environments. Their
@@ -205,6 +206,11 @@ unrecognized upstream registration code and changed discovery metadata.
   `rea:license-scope` and `rea:license-evidence` for the basis of a label.
   A parent license or a list of terms from a package notice can cover files
   outside the installed subset. See [release review](REVIEW.md).
+- `legal/notices/aapt2-*` contains the Android build declarations and
+  matching notices. `legal/notices/rust` holds extracted Rust manifests and
+  license texts. The licensing report links each registry version to the
+  source locks, SBOMs or binary paths where it was observed. A dependency
+  change can require new reference archives or replacement notices.
 - When updating ILSpy, compare `ilspycmd.deps.json` to the locked NuGet
   package identities and content hashes. Verify new archives with NuGet,
   update their SHA-256 pins and review the supplemental license revisions.

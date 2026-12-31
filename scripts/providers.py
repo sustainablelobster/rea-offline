@@ -62,7 +62,13 @@ def propose(folder):
             if name == 'apktool':
                 # Compare the new nested resources with the last reviewed set.
                 entry['resources'] = lock[name]['resources']
+                if 'aapt2-build-notice' in lock:
+                    guide = lock['aapt2-build-notice']
+                    guide.update(pin(guide['url'].replace(old, version)))
             if name == 'yr':
+                if 'yr-cargo-notice' in lock:
+                    cargo = lock['yr-cargo-notice']
+                    cargo.update(pin(cargo['url'].replace(old, version)))
                 lock['yr-src'] = pin_yr_source(lock['yr-src']['url'].replace(old, version))
             key = name + '-license'
             lock[key] = pin(lock[key]['url'].replace(old, version))

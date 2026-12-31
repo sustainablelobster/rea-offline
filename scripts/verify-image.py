@@ -37,7 +37,7 @@ def verify_image(app, sbom):
         raise ValueError('Rebuilt license evidence does not match the packaged report')
     sources = notices = 0
     for name, entry in lock.items():
-        if name.endswith(('-license', '-notice')) and digest(app/'legal/notices'/name) != entry['sha256']:
+        if name.endswith(('-license', '-notice')) and digest(app/'legal/notices'/name) != entry.get('payload_sha256', entry['sha256']):
             raise ValueError(f'Unexpected notice {name}')
         if 'package' in entry:
             notice = app/'legal/notices'/entry['package']
