@@ -168,9 +168,20 @@ jobs:
           tag=$GITHUB_REF_NAME
           remote=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .object.sha)
           [[ "$remote" == "$(git rev-parse "refs/tags/$tag")" ]]
-          gh release create "$tag" --verify-tag --generate-notes \
-            --title "REA Offline ${tag#v}" --draft \
-            --notes "Download REA-x86_64.AppImage and SHA256SUMS. [GPLv2-only sources]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$tag/REA-GPLv2-only-sources.tar.xz) · [Other component sources and relinking]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$tag/packaging/RELINK.md)" \
+          previous=$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 \
+            --json tagName --jq '.[0].tagName // empty')
+          notes="$RUNNER_TEMP/changes.md"
+          if [[ -n "$previous" ]]; then
+            git log --no-merges --format='- %s' "refs/tags/$previous..$GITHUB_SHA" |
+              sed -E 's/ \(#[0-9]+\)$//' > "$notes"
+          else
+            version=$(jq -er '.tools.rea.version' inventory.json)
+            printf '%s\n' \
+              "- Packaged REA $version and its tools in a single offline AppImage for x86-64 Linux." \
+              '- Added setup and uninstall commands for the REA skill and MCP server.' > "$notes"
+          fi
+          gh release create "$tag" --verify-tag --draft \
+            --title "REA Offline ${tag#v}" --notes-file "$notes" \
             candidate/REA-x86_64.AppImage candidate/SHA256SUMS candidate/REA-GPLv2-only-sources.tar.xz \
             candidate/{coverage,discovery,inventory,licensing,provenance,sbom,sources}.json candidate/flake.lock
           gh release edit "$tag" --draft=false

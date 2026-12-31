@@ -54,3 +54,7 @@ commit reachable from `main` triggers the [release workflow](.github/workflows/c
 The [tag check](scripts/check-tag.sh) expects `v<version>` using
 `tools.rea.version` from the inventory. For another release of the same
 REA version, append `-<revision>` with a positive integer.
+
+After the first release, the workflow lists commit subjects since the
+previous release. Write squash commit subjects as short descriptions of
+the changes users will see.
