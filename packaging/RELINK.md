@@ -5,8 +5,9 @@ Use the repository tag matching your AppImage. The release asset
 distribution source package for e2fsprogs (debugfs).
 
 For other components, [sources.json](../sources.json) lists download URLs
-and SHA-256 hashes. The release's `licensing.json` maps native packages
-and wheels to their source filenames under `packages`. For firmware, see
+and SHA-256 hashes. Match native packages to the files with the same
+`source` field. For Python wheels, match `wheel` to `sdist` and check
+the version. For firmware, see
 [the Nix recipes](firmware.nix) and the nixpkgs revision in [flake.lock](../flake.lock).
 
 From the checkout, download just the inputs you need. For example, to

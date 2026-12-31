@@ -105,6 +105,12 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             release.tree_digest(self.dist)
 
+    def test_reject_embedded_release_sbom(self):
+        (self.dist/'legal').mkdir()
+        (self.dist/'legal/sbom.json').write_text('{}')
+        with self.assertRaisesRegex(ValueError, 'build files'):
+            catalog.check_payload(self.dist)
+
     def test_reject_build_tree_in_appimage(self):
         (self.dist/'legal/sources').mkdir(parents=True)
         with self.assertRaisesRegex(ValueError, 'build files'):
