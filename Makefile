@@ -7,7 +7,7 @@ build:
 	mkdir -p dist
 	cp -Lf result/* dist/
 	chmod +x dist/REA-x86_64.AppImage
-	cd dist && sha256sum -c SHA256SUMS
+	python3 scripts/release.py dist
 
 repro: build
 	nix build --offline --rebuild --no-link .\#firmware.scanner
@@ -25,8 +25,7 @@ test:
 	nix flake check
 
 smoke:
-	scripts/test-image.sh dist/REA-x86_64.AppImage ubuntu:22.04
-	scripts/test-image.sh dist/REA-x86_64.AppImage debian:12-slim
+	scripts/test-image.sh dist/REA-x86_64.AppImage
 
 update:
 	python3 scripts/update.py

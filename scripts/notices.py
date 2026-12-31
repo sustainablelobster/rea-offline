@@ -5,6 +5,8 @@ import json
 import re
 import tarfile
 import tomllib
+from pathlib import Path
+from zipfile import ZipFile
 
 import crates
 from fetch import ROOT, digest
@@ -133,3 +135,49 @@ def check(lock, files):
         raise ValueError('Unrecognized LZMA build record')
     if any(not files.get('legal/notices/'+name+'-wheel.lock') for name in WHEEL_LOCKS):
         raise ValueError('Missing wheel Cargo lock')
+
+
+def ghidra_licenses(ghidra, target):
+    for path in ghidra.rglob('*-src.zip'):
+        with ZipFile(path) as archive:
+            for name in archive.namelist():
+                if not name.endswith('/') and re.match(r'license|notice|copying|copyright', Path(name).name, re.I):
+                    dest = target/path.name/Path(name).name
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    with dest.open('xb') as f:
+                        f.write(archive.read(name))
+
+
+def firmware_licenses(sources, target):
+    """Keep the firmware notices when the Nix sources move out of the image."""
+    for name in ('libdeflate/COPYING', 'sasquatch/COPYING', 'sasquatch/squashfs-tools/LICENSE',
+                 'sasquatch/debian/copyright', 'nixpkgs/COPYING'):
+        (target/name).parent.mkdir(parents=True, exist_ok=True)
+        (target/name).write_bytes((sources/name).read_bytes())
+    for package in ('xz', 'glibc', 'erofs-utils'):
+        archive, = sources.glob(package + '-*.tar.*')
+        terms = crates.members(archive, lambda p: '/' not in p and p.startswith(('COPYING', 'LICENSE')))
+        if not terms:
+            raise ValueError(f'Missing {package} notices')
+        (target/package).mkdir()
+        for name, data in terms.items():
+            (target/package/name).write_bytes(data)
+
+
+def crate_licenses(sources, lock, app):
+    """Preserve license files even when a crate has no separate notice download."""
+    supplements = crates.supplements(sources, lock)
+    for key, pin in lock.items():
+        if 'crate' not in pin:
+            continue
+        if key in supplements:
+            text = supplements[key].encode()
+        elif pin['crate'] == 'pathfinder_simd':
+            text = b'\n'.join((app/'legal/notices'/name).read_bytes() for name in crates.PATHFINDER_LICENSES)
+        else:
+            files = crates.members(sources/key, lambda p: re.match(
+                r'licen[cs]e|copying|copyright|unlicense|notice', p.split('/')[-1], re.I))
+            text = b'\n\n'.join(name.encode() + b'\n' + data for name, data in sorted(files.items()))
+        if not text.strip():
+            raise ValueError(f'Missing license for {key}')
+        (app/crates.notice_path(key)).write_bytes(text)

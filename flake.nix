@@ -18,7 +18,7 @@
       }) entries);
       src = lib.fileset.toSource {
         root = ./.;
-        fileset = lib.fileset.unions [ ./scripts ./packaging ./sources.json ./inventory.json ./tests ./discovery.json ./flake.nix ./flake.lock ];
+        fileset = lib.fileset.unions [ ./LICENSE ./NOTICE ./scripts ./packaging ./sources.json ./inventory.json ./tests ./discovery.json ./flake.nix ./flake.lock ];
       };
       image = pkgs.runCommand "rea-offline" {
         nativeBuildInputs = tools ++ [ pkgs.jdk25_headless ];

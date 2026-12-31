@@ -21,11 +21,16 @@ make smoke
 `make fetch` downloads the locked inputs and build tools and compiles
 the patched Binwalk from the Nixpkgs source and pinned Rust dependencies.
 `make build` runs
-`nix build --offline .#appimage`, verifies each input, assembles the image and
-copies the results to `dist/`. The smoke tests use Docker with network access
+`nix build --offline .#appimage`, checks the locked inputs and assembles the
+image. It copies the image, source archive and reports to `dist/` and
+verifies both downloads. The smoke tests use Docker with network access
 disabled and a read-only root. Pull the test images before disconnecting.
-The CI baseline covers Ubuntu 22.04, 24.04 and 26.04, Debian 12 and 13.
-It checks the extracted image against the lock and SBOM, runs REA's
+`make smoke` and CI use [the same list](scripts/test-image.sh) of container
+images for Ubuntu 22.04, 24.04 and 26.04, Debian 12 and 13, Fedora, Arch Linux
+and openSUSE Tumbleweed. To test one base, run
+`scripts/test-image.sh dist/REA-x86_64.AppImage archlinux:base`.
+The script extracts once, verifies the file hashes, links, executable bits,
+SBOM and notices, then runs the installed tools on each base. It runs REA's
 Frida import check, analyzes a generated Java class with headless Ghidra, starts both MCP servers and verifies that
 repeating setup and uninstalling preserve unrelated client configuration.
 The launcher uses the host kernel, glibc, standard C++/GCC runtime and base
@@ -41,7 +46,7 @@ to keep temporary build directory names out of the executable.
 On an x86-64 Ubuntu host with Docker and no local Nix installation,
 `scripts/container-build.sh` uses a temporary container with a hashed
 Determinate installer. It disconnects the builder after fetching, writes
-the image and checksums to `dist/` and removes the container on exit.
+the same outputs to `dist/` and removes the container on exit.
 
 For debugging on a connected build host, `nix develop` supplies the tools.
 Run `python3 scripts/fetch.py`, then
@@ -68,11 +73,18 @@ unrecognized upstream registration code and changed discovery metadata.
   versions can violate REA's version checks or the oldest distribution ABI.
   Review compatibility, replace the relevant URLs and hashes together, update
   inventory and repeat the offline checks.
-- The assembled image keeps source archives in `legal/sources`, package notices
-  in `legal/notices`, common license texts in `native/share/common-licenses`
-  and the component inventory in `legal/sbom.json`. The Nix firmware
-  components carry sources in `firmware/sources`. The accompanying
-  `legal/licensing.json` maps packages to sources and notices. It indexes the
+- The AppImage keeps the [packaging license](LICENSE) and [notice](NOTICE)
+  in `legal/`, component notices in `legal/notices`, common license texts
+  in `native/share/common-licenses` and the inventory in `legal/sbom.json`.
+  Original packaging code uses Apache 2.0. Preserve upstream terms and review
+  changes to third-party code and dependencies in the pull request.
+- The offline build creates `REA-sources.tar` alongside the image. Extract
+  it with `tar xf REA-sources.tar` and enter the `REA-sources` directory.
+  The build checks the archive against the source lock and packaging files.
+  Look under `sources/` for upstream archives and distribution patches,
+  `firmware/sources/` for the Nix firmware inputs, and `ghidra/` for the
+  source ZIPs and build files shipped by Ghidra. The accompanying release
+  report `licensing.json` maps packages to sources and notices. It indexes the
   Binwalk Cargo graph, installed npm packages, JARs, JDK modules, .NET files,
   ILSpy dependencies, native wheel binaries, embedded Android dependencies
   and firmware library paths. See [relinking instructions](packaging/RELINK.md)
@@ -148,7 +160,7 @@ can maintain action and Nix pins when enabled on the repository. No branch
 merges automatically.
 
 The Candidate workflow runs on standard Linux runners and records size, disk
-usage, build time and peak memory. It tests the same image on all five bases.
+usage, build time and peak memory. It tests the same image on all eight bases.
 Pull requests build and test without publishing. A successful `main` build retains a downloadable
 candidate for seven days. To publish, push a new version tag on a commit
 reachable from `main`. For REA 7.2.0, use `v7.2.0` for the first package
@@ -157,10 +169,12 @@ must match `tools.rea.version` in `inventory.json`.
 
 Each tag starts a fresh build and test run. The publish job downloads that
 run's exact candidate, verifies its digest, provenance, locks and reports,
-and checks the tag again before creating a GitHub Release. Images of at
-least 2 GiB ship as numbered parts of up to 1,900 MiB with `PARTSUMS`,
-`SHA256SUMS` and `restore.sh`. Smaller images ship directly. The release
-also includes the inventory, discovery data, locks, provenance, licensing
-report, coverage and CycloneDX SBOM.
+and checks the tag again before creating a GitHub Release.
+The installation files are `REA-x86_64.AppImage` and `SHA256SUMS`. Only
+the image is listed in that checksum file, so verification works offline
+without downloading the sources. The release also provides `REA-sources.tar`
+and its digest in `licensing.json`, the locks, inventory, discovery data,
+provenance, coverage and CycloneDX SBOM. Both downloads must be under
+[GitHub's 2 GiB per-file limit](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases#storage-and-bandwidth-quotas).
 
 See [transport measurements](measurements/README.md) for compression tests and earlier builds.

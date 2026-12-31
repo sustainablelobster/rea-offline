@@ -8,13 +8,19 @@ reported as unsupported for the inner filesystem. Allow space for
 the extracted tree, temporary image, archive and decompressed copy. Run
 `python3 scripts/benchmark.py --fast` to benchmark just the current image.
 
+## REA 7.2.0 runtime and source downloads
+
+Moving source archives and build files out of the AppImage reduced the
+download from 2,158,549,496 bytes at `e22d6d1` to 752,638,456 bytes (65.1%).
+Both builds have identical bills of materials with 688 components.
+The separate `REA-sources.tar` archive is 1,433,118,720 bytes. You only need
+the AppImage and its checksum to install REA.
+
 ## Earlier AppImages
 
 The REA 7.2.0 build at `ee28675` used Zstandard level 9. Additional sources
 and license evidence added 48,152,576 bytes (2.8%) since `03de639`. It fit
 in one release asset with 365 MiB to spare under the 2 GiB threshold.
-A forced multipart test split the same image at 1 GiB and restored it
-byte for byte.
 
 | Measurement | Earlier build `ebd85b1` | Headless build `03de639` | Build `ee28675` |
 |---|---:|---:|---:|

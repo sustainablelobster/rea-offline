@@ -19,6 +19,7 @@ jobs:
     outputs:
       sha256: ${{ steps.provenance.outputs.sha256 }}
       artifact: ${{ steps.provenance.outputs.artifact }}
+      report: ${{ steps.provenance.outputs.report }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     steps:
@@ -50,33 +51,19 @@ jobs:
           mkdir dist
           cp -L result/*.json result/SHA256SUMS dist/
           ln -s "$(realpath result/REA-x86_64.AppImage)" dist/REA-x86_64.AppImage
-          (cd dist && sha256sum -c SHA256SUMS)
+          ln -s "$(realpath result/REA-sources.tar)" dist/REA-sources.tar
+          python3 scripts/release.py dist | tee -a "$GITHUB_STEP_SUMMARY"
           df -h /
           du -sh /nix/store dist
           tee -a "$GITHUB_STEP_SUMMARY" < dist/SHA256SUMS
       - name: Exercise the exact image without networking
-        run: |
-          for os in ubuntu:22.04 debian:12-slim ubuntu:24.04 ubuntu:26.04 debian:13-slim; do
-            scripts/test-image.sh dist/REA-x86_64.AppImage "$os"
-            df -h /
-          done
-      - name: Verify release transport without publishing
-        run: |
-          stage=$(mktemp -d)
-          trap 'rm -rf "$stage"' EXIT
-          cp dist/SHA256SUMS "$stage/"
-          ln -s "$(realpath dist/REA-x86_64.AppImage)" "$stage/REA-x86_64.AppImage"
-          python3 scripts/transport.py "$stage"
-          if [[ -f "$stage/PARTSUMS" ]]; then
-            stat -c '%n %s' "$stage"/*.part* >> "$GITHUB_STEP_SUMMARY"
-          fi
+        run: scripts/test-image.sh dist/REA-x86_64.AppImage
       - name: Validate inventory, license notices and sources
         run: |
           python3 scripts/catalog.py --release --reports dist > dist/coverage.json || {
             jq -r '.release_blockers[]' dist/coverage.json | tee -a "$GITHUB_STEP_SUMMARY"
             exit 1
           }
-          stat -c 'Image size %s bytes' dist/REA-x86_64.AppImage >> "$GITHUB_STEP_SUMMARY"
       - name: Record capacity
         if: always()
         run: |
@@ -96,11 +83,14 @@ jobs:
             --arg evidence "$(sha256sum dist/licensing.json | cut -d' ' -f1)" \
             --arg sha256 "$(cut -d' ' -f1 dist/SHA256SUMS)" \
             '{commit:$commit,run:$run,store:$store,builder:$builder,sha256:$sha256,licensing_sha256:$evidence}' > dist/provenance.json
-          echo "artifact=candidate-$GITHUB_SHA-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
-          echo "sha256=$(jq -er .sha256 dist/provenance.json)" >> "$GITHUB_OUTPUT"
+          {
+            echo "artifact=candidate-$GITHUB_SHA-$GITHUB_RUN_ATTEMPT"
+            echo "sha256=$(jq -er .sha256 dist/provenance.json)"
+            echo "report=$(jq -er .licensing_sha256 dist/provenance.json)"
+          } >> "$GITHUB_OUTPUT"
           cp inventory.json sources.json discovery.json flake.lock dist/
-          unlink dist/REA-x86_64.AppImage
-          cp result/REA-x86_64.AppImage dist/
+          rm dist/REA-x86_64.AppImage dist/REA-sources.tar
+          cp result/REA-x86_64.AppImage result/REA-sources.tar dist/
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.provenance.outcome == 'success'
         with:
@@ -147,22 +137,23 @@ jobs:
       - name: Verify the tested image and prepare release assets
         env:
           DIGEST: ${{ needs.build.outputs.sha256 }}
+          REPORT: ${{ needs.build.outputs.report }}
         run: |
           scripts/check-tag.sh
-          [[ "$DIGEST" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$DIGEST" =~ ^[0-9a-f]{64}$ && "$REPORT" =~ ^[0-9a-f]{64}$ ]]
+          printf '%s  candidate/licensing.json\n' "$REPORT" | sha256sum -c -
+          python3 scripts/release.py candidate
           python3 scripts/catalog.py --release --reports candidate > "$RUNNER_TEMP/coverage.json"
           cmp "$RUNNER_TEMP/coverage.json" candidate/coverage.json
           cd candidate
-          printf '%s  REA-x86_64.AppImage\n' "$DIGEST" | sha256sum -c -
+          [[ "$(cut -d' ' -f1 SHA256SUMS)" == "$DIGEST" ]]
           jq -e --arg commit "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" --arg digest "$DIGEST" \
-            --arg evidence "$(sha256sum licensing.json | cut -d' ' -f1)" '
+            --arg evidence "$REPORT" '
             .commit == $commit and .run == $run and .sha256 == $digest and
             .licensing_sha256 == $evidence' provenance.json
           for file in sources.json flake.lock discovery.json inventory.json; do
             cmp "$file" "../$file"
           done
-          python3 ../scripts/transport.py .
-          if [[ -f PARTSUMS ]]; then rm REA-x86_64.AppImage; fi
       - name: Publish the existing version tag
         env:
           GH_TOKEN: ${{ github.token }}
@@ -171,5 +162,8 @@ jobs:
           remote=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .object.sha)
           [[ "$remote" == "$(git rev-parse "refs/tags/$tag")" ]]
           gh release create "$tag" --verify-tag --generate-notes \
-            --title "REA Offline ${tag#v}" --draft candidate/*
+            --title "REA Offline ${tag#v}" --draft \
+            --notes 'Download REA-x86_64.AppImage and SHA256SUMS. Corresponding source and relinking instructions are available separately in REA-sources.tar.' \
+            candidate/REA-x86_64.AppImage candidate/SHA256SUMS candidate/REA-sources.tar \
+            candidate/{coverage,discovery,inventory,licensing,provenance,sbom,sources}.json candidate/flake.lock
           gh release edit "$tag" --draft=false

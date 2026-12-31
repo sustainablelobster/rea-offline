@@ -48,7 +48,7 @@ in runCommand "rea-firmware" {
   cp -r ${sasquatch.src} $out/sources/sasquatch
   cp -r ${pkgs.path + "/pkgs/development/libraries/glibc"} $out/sources/glibc-nix
   mkdir -p $out/sources/nixpkgs
-  cp ${pkgs.path + "/COPYING"} $out/sources/nixpkgs/
+  cp ${pkgs.path + "/COPYING"} $out/sources/nixpkgs/COPYING
   ${lib.concatMapStringsSep "\n" (name: let
     recipe = pkgs.path + "/pkgs/by-name/${builtins.substring 0 2 name}/${name}";
   in "cp -r ${recipe} $out/sources/nixpkgs/${name}") [ "binwalk" "sasquatch" "erofs-utils" "libdeflate" "xz" ]}

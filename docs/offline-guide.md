@@ -1,6 +1,8 @@
 # Using REA offline
 
-[Download and first use](../README.md#download) · [Check your setup](#check-your-setup) · [Troubleshooting](#troubleshooting) · [Update](#update) · [Uninstall](#uninstall)
+[Download and install](../README.md#download) · [Check your setup](#check-your-setup) · [Troubleshooting](#troubleshooting) · [Update](#update) · [Uninstall](#uninstall)
+
+See the [list of supported agents](https://github.com/morluto/rea/blob/rea-agents-7.2.0/docs/getting-started/installation.md#supported-agents) for client names.
 
 The commands below use the AppImage installed in `~/Applications`. If you
 [extracted it](#run-without-fuse), use the extracted `AppRun` in its place.
@@ -100,7 +102,7 @@ the absolute path of `squashfs-root/bin/yr` after extraction.
 ### Run without FUSE
 
 If Linux cannot mount the AppImage, extract it once to a **new, empty**
-directory on a drive that allows programs to run. Allow about 4 GB of
+directory on a drive that allows programs to run. Allow about 2.5 GB of
 additional space. The command below stops if the directory already exists.
 
 ```sh
@@ -121,13 +123,12 @@ For terminal use, pass the same commands to `AppRun` as to the AppImage.
 The AppImage's `--appimage-extract-and-run` option is also available for
 a single command, but extracts several gigabytes each time.
 
-### The checksum fails or restore.sh reports a missing part
+### The checksum fails
 
-Put all numbered parts, `restore.sh`, `PARTSUMS` and `SHA256SUMS` from the
-same release in a fresh directory. Keep the original filenames. Download
-any missing or damaged part again and run `sh restore.sh` on Linux with
-awk and GNU coreutils. Allow space for both the parts and the restored
-image. The script leaves an existing AppImage untouched.
+Download the AppImage and `SHA256SUMS` from the [same release](https://github.com/sustainablelobster/rea-offline/releases/latest).
+Keep both original filenames. Copy the two files to a clean folder on the
+offline computer and run `sha256sum -c SHA256SUMS` there. Install only after
+you see `REA-x86_64.AppImage: OK`.
 
 ### My agent cannot find REA
 

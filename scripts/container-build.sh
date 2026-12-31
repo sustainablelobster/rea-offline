@@ -9,7 +9,7 @@ cleanup() {
 }
 trap cleanup EXIT
 mkdir -p "$work/src" dist
-cp -r scripts packaging tests flake.nix flake.lock inventory.json discovery.json sources.json "$work/src"
+cp -r LICENSE NOTICE scripts packaging tests flake.nix flake.lock inventory.json discovery.json sources.json "$work/src"
 find "$work/src" -name __pycache__ -type d -prune -exec rm -rf {} +
 curl -fsSL --retry 3 -o "$work/installer" \
     https://install.determinate.systems/nix/tag/v3.26.0/nix-installer-x86_64-linux
@@ -34,4 +34,4 @@ run_project_nix flake check --offline path:/project
 run_project_nix build --offline --out-link /result path:/project#appimage
 docker cp -L "$container:/result/." dist/
 chmod +x dist/REA-x86_64.AppImage
-(cd dist && sha256sum -c SHA256SUMS)
+python3 scripts/release.py dist

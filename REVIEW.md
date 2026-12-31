@@ -1,8 +1,12 @@
 # Packaging and licenses
 
 Review packaging scope and the upstream license when adding or updating a
-tool in a pull request. Keep the applicable notices and corresponding sources
-with the package. CI verifies the locked inputs, files and generated inventories.
+tool in a pull request. Preserve the applicable notices in the AppImage. Publish matching sources
+and relinking materials in `REA-sources.tar` on the same release. Source
+paths below are relative to the extracted `REA-sources` folder. The
+[Apache 2.0 license](LICENSE) covers REA Offline’s own packaging code.
+Third-party works retain their original terms. CI verifies the locked inputs,
+files and generated inventories.
 These notes explain where to find the evidence for each project.
 
 ## Evidence to inspect
@@ -10,8 +14,8 @@ These notes explain where to find the evidence for each project.
 | Component | Evidence | Review needed |
 |---|---|---|
 | REA | [Upstream notices](https://github.com/morluto/rea/blob/rea-agents-7.2.0/THIRD_PARTY_NOTICES.md), `rea/licenses/` | Upstream reports missing original notices for clean-git-ref, minimisted and the LZMA packages. Check the supplements and review local modifications to setup, registration and skill instructions. |
-| Native packages | `sources.json`, `legal/notices/`, `native/share/common-licenses/`, `legal/sources/` | Match each binary to its exact source package, including distribution patches, build instructions and third-party files. |
-| Ghidra and JDK | [Ghidra component notice](https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.2_build/NOTICE), `ghidra/bom.json`, `jdk/legal/` | Inspect the 209 entries in Ghidra's own 12.2 SBOM. Check the embedded source archives, native decompilers and third-party JARs. |
+| Native packages | `sources.json`, `legal/notices/`, `native/share/common-licenses/`, `sources/` | Match each binary to its exact source package, including distribution patches, build instructions and third-party files. |
+| Ghidra and JDK | [Ghidra component notice](https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.2_build/NOTICE), `ghidra/bom.json`, `jdk/legal/` | Inspect the 209 entries in Ghidra's own 12.2 SBOM. Check the matching source archives, native decompilers and third-party JARs. |
 | ILSpy and .NET | `ilspy/ilspycmd.deps.json`, `legal/notices/nuget/`, `dotnet/ThirdPartyNotices.txt` | Review transitive notices, embedded dependencies, source requirements and the runtime distribution. |
 | AppImage, Rizin and standalone providers | Runtime and Rizin source archives, vendor release metadata | Confirm all linked components, bundled runtimes, notices and any required source or relinking materials. |
 | Wheels | `native/wheels/*.dist-info/` | Inspect licenses and vendored native libraries. Some package metadata has no license expression. |
@@ -109,7 +113,7 @@ published assets come from the tested build. See the
 - The source check validates the SHA-256 and size of every member named in
   each locked Debian source descriptor. The lock covers 141 native
   binary packages from 98 source packages. Their notices can include
-  several licenses per package. The image retains the e2fsprogs source
+  several licenses per package. The release includes the e2fsprogs source
   and notice because Unblob still uses debugfs. For 90 packages, the report
   records the distinct short labels in [Debian copyright fields](https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/).
   For the other 51 packages, [37 notice summaries](packaging/native-licenses.json)
@@ -118,11 +122,11 @@ published assets come from the tested build. See the
 - The Nix firmware bundle records its six package versions and declared
   licenses under `firmware/manifest.json`. Its separate loader keeps the
   new libc ABI local to the four firmware commands. Binwalk 3.1.0 counts
-  outstanding scan results using the patch in `legal/packaging/binwalk-workers.patch`.
+  outstanding scan results using the patch in `packaging/binwalk-workers.patch`.
   The build compares the executable’s Cargo dependency graph with
-  `legal/sources/binwalk-src` and the locked SHA-256 of every crate. Of 102
+  `sources/binwalk-src` and the locked SHA-256 of every crate. Of 102
   dependencies, 87 are runtime entries in the SBOM and 15 are build inputs.
-  All 102 source archives are present. The report records license declarations,
+  The separate download includes all 102 archives. The report records license declarations,
   archive notices and source headers for crates missing a notice file.
 - Binwalk embeds paths to vendored Rust sources. The compiler maps its
   temporary build root to `/usr/src/rea-binwalk` and the build rejects
@@ -141,8 +145,8 @@ published assets come from the tested build. See the
   supplies separate MIT and Apache texts. The remaining two crates have
   generated supplements under `legal/notices/binwalk-src/`. The build
   preserves the original declarations and records the paths to the evidence
-  in `legal/licensing.json`. The verifier regenerates the supplements from
-  the shipped source archives and compares their bytes.
+  in the release’s `licensing.json`. The build regenerates the supplements from
+  the pinned source archives and compares their bytes.
 - For `pathfinder_geometry` 0.5.1, the commit recorded in the crate
   (`a5e98fac00f433fe2ff4b2135383d82491b8bfc5`) was unavailable. The
   [matching upstream tree](https://github.com/servo/pathfinder/tree/1cd5966d3d7c3d395b6886d1ed63eb7b306f9be3/geometry)
@@ -194,8 +198,8 @@ published assets come from the tested build. See the
 - Ghidra's upstream BOM lists 209 locations. The merged SBOM hashes the 164
   shipped files. The excluded Ghidra server and Gradle wrapper account for
   44 entries. Upstream lists DMG.jar twice, and only the copy at
-  `GPL/DMG/data/lib/DMG.jar` exists. The retained modules include embedded
-  third-party source packages alongside the full Ghidra source archive.
+  `GPL/DMG/data/lib/DMG.jar` exists. The source download includes the module
+  source ZIPs alongside the full Ghidra source archive.
 - All 168 shipped JARs are indexed. The 139 without an internal notice
   filename have parent evidence. The verifier matches Ghidra file identifiers
   against the upstream BOM and records SHA-256 hashes of shipped files,
@@ -260,7 +264,7 @@ published assets come from the tested build. See the
 
 - The native build compares each binary package version with its source
   descriptor. Of the 141 packages, 138 own the 1,358 regular files listed
-  in `legal/native-files.json`. The three notice-only packages are
+  under `native_files` in `licensing.json`. The three notice-only packages are
   binutils-common, gcc-12-base and p7zip. The verifier recomputes file
   hashes. Firmware includes Nixpkgs recipes and patches. The ELF index
   resolves Binwalk's dynamic bzip2, FreeType and fontconfig libraries to
