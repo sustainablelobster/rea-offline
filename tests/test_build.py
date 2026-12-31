@@ -67,7 +67,8 @@ class PackageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder, redirect_stdout(io.StringIO()):
             project = Path(folder)
             for filename in ('inventory.json', 'sources.json'):
-                shutil.copy(fetch.ROOT/filename, project)
+                # The Nix store is read-only. The updater writes to its temporary checkout.
+                shutil.copyfile(fetch.ROOT/filename, project/filename)
             new_rea = next_patch('rea')
             node = self.inventory['tools']['node']['version'].encode()
             with (patch.object(update, 'release', return_value=(new_rea, {})),
