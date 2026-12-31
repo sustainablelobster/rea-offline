@@ -1,18 +1,6 @@
 # REA Offline
 
-**Ask your coding agent how an app works, even if all you have is the compiled file.**
-
-> Use REA to inspect `photos.apk`. When I share a photo, how does the app decide
-> whether to resize it? Show me the method that makes that decision and the
-> size limit it checks.
-
-[Reverse Engineer Anything (REA)](https://github.com/morluto/rea) lets your agent
-inspect local files and show you the evidence behind its answer. **REA Offline**
-puts the agent skill, terminal commands and analysis tools like Ghidra, JADX
-and Frida in a single executable for Linux. Copy the AppImage to a disconnected
-computer and run it. Node.js and Java are included.
-
-**[Download](#download)** · [Install](#install) · [Connect your agent](#connect-your-agent) · [Try the terminal](#try-the-terminal) · [Troubleshooting](docs/offline-guide.md#troubleshooting)
+REA Offline is a self-contained Linux AppImage that bundles [Reverse Engineer Anything](https://github.com/morluto/rea) and its reverse engineering tools for use on offline systems.
 
 ## Download
 
@@ -113,5 +101,5 @@ Use an isolated environment for untrusted files.
 ## Learn more
 
 - [Included tools and optional software](docs/offline-guide.md#included-tools) · [Supported agents](https://github.com/morluto/rea/blob/rea-agents-7.2.0/docs/getting-started/installation.md#supported-agents)
-- [Check your setup](docs/offline-guide.md#check-your-setup) · [Update](docs/offline-guide.md#update) · [Uninstall](docs/offline-guide.md#uninstall)
+- [Check your setup](docs/offline-guide.md#check-your-setup) · [Troubleshooting](docs/offline-guide.md#troubleshooting) · [Update](docs/offline-guide.md#update) · [Uninstall](docs/offline-guide.md#uninstall)
 - [REA examples and guides](https://rea.tools/guides/) · [Build from source](CONTRIBUTING.md) · [Licenses and notices](REVIEW.md)
