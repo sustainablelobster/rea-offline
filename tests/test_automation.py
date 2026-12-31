@@ -50,6 +50,37 @@ esac
         self.assertEqual(proc.returncode == 0, success, proc.stderr)
         return calls.read_text()
 
+    def test_license_diff_in_update_body(self):
+        (self.work/'inventory.json').write_text('{"tools":{"rea":{"version":"7.2.0","license":"MIT"}}}')
+        (self.work/'sources.json').write_text('{"rea":{"sha256":"abc"},"example":{"license":"ISC"}}')
+        proposal = self.propose()
+        self.assertIn('rea — absent → MIT', proposal)
+        self.assertIn('example — absent → ISC', proposal)
+
+    def test_release_tags(self):
+        commit = self.git('rev-parse', 'HEAD')
+        self.git('update-ref', 'refs/remotes/origin/main', commit)
+        self.git('tag', 'v7.2.0')
+        self.git('-c', 'user.name=Test', '-c', 'user.email=test@example.org',
+                 'tag', '-a', 'v7.2.0-1', '-m', 'packaging revision')
+
+        def valid(tag, sha=commit):
+            result = subprocess.run(['bash', PROPOSE.with_name('check-tag.sh')], cwd=self.work,
+                                    capture_output=True, env=self.env | dict(GITHUB_REF_NAME=tag, GITHUB_SHA=sha))
+            return result.returncode == 0
+
+        self.assertTrue(valid('v7.2.0'))
+        self.assertTrue(valid('v7.2.0-1'))
+        self.assertFalse(valid('v7.2.0', '1'*40))
+        self.assertFalse(valid('v7.2.0-2'))  # missing tag
+        for invalid in ['v7.2.0-0', 'v7.2.0-01', 'v7.2.0-rc1', 'v7.2.1', '7.2.0']:
+            self.git('tag', invalid)
+            self.assertFalse(valid(invalid))
+        self.git('-c', 'user.name=Test', '-c', 'user.email=test@example.org',
+                 'commit', '--allow-empty', '-qm', 'off main')
+        self.git('tag', 'v7.2.0-2')
+        self.assertFalse(valid('v7.2.0-2', self.git('rev-parse', 'HEAD')))
+
     def test_draft_and_dispatch_recovery(self):
         self.assertEqual(self.propose(), '')
         (self.work/'providers.json').write_text('{}')

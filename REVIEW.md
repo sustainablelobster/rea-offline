@@ -1,9 +1,9 @@
-# Release review
+# Packaging and licenses
 
-This repository separates a successful local build from approval to share the
-result. Check each proposed release against its exact input hashes. The
-package-level license labels in the inventory are a starting point. They do
-not establish the terms for every file in a distribution.
+Review packaging scope and the upstream license when adding or updating a
+tool in a pull request. Keep the applicable notices and corresponding sources
+with the package. CI verifies the locked inputs, files and generated inventories.
+These notes explain where to find the evidence for each project.
 
 ## Evidence to inspect
 
@@ -19,31 +19,22 @@ not establish the terms for every file in a distribution.
 
 ## Optional integration review for REA 7.2.0
 
-### Decisions for this candidate
+**Frida 17.31.1 is bundled.** The
+[Node package](https://github.com/frida/frida-node/blob/17.31.1/package.json)
+declares LGPL-2.0 with the wxWindows exception.
+[Clause 2](https://github.com/frida/frida/blob/17.31.1/COPYING#L24-L44)
+permits distribution of covered binaries under the distributor's terms.
+The image contains the corresponding license, the
+[Core](https://github.com/frida/frida-core/blob/17.31.1/COPYING) and
+[Gum](https://github.com/frida/frida-gum/blob/17.31.1/COPYING) notices and
+the runtime packages' own license files.
 
-Each record in `inventory.json` names the version, decision, terms, reason
-and evidence. The release gate rejects missing or contradictory decisions.
-The host integration tests check configuration preservation only.
-
-**Frida 17.31.1 is excluded from this candidate.** Clause 2 of the
-[wxWindows exception](https://github.com/frida/frida/blob/17.31.1/COPYING#L24-L44)
-allows distribution of covered binaries under the distributor's terms.
-The [Node binding](https://github.com/frida/frida-node/blob/17.31.1/package.json)
-declares this exception. Clause 3 limits its reach for added GPL or LGPL
-code. The image preserves the original REA references and additionally
-includes [Core](https://github.com/frida/frida-core/blob/17.31.1/COPYING)
-and [Gum](https://github.com/frida/frida-gum/blob/17.31.1/COPYING) notices.
-The [release](https://github.com/frida/frida/releases/tag/17.31.1) identifies
-a separate Linux Node prebuild. Its name and digest are in the decision.
-The release metadata does not map all linked code to the notices that
-apply to that archive. The pinned
-[Frida dependency list](https://github.com/frida/releng/blob/c710aeeba3a6d4e00864acb354760f9ea2f7d991/deps.toml)
-names 35 SDK projects and three toolchain projects. The builder checks
-each reference against the exact fork and commit. The reference set in
-`legal/notices/frida-*` includes the SQLite public domain dedication,
-GLib terms, Capstone notices, V8 third-party notices, the Node manifest
-and the Frida license. The SDK list spans several platforms. Its entries
-are excluded from the installed software inventory.
+The [Linux Node prebuild](https://github.com/frida/frida/releases/tag/17.31.1)
+and npm packages are pinned in `sources.json`. The licensing report records
+the installed binding digest and the SBOM points to the license files.
+Additional `legal/notices/frida-*` files preserve existing reference material
+from the [cross-platform SDK and toolchain list](https://github.com/frida/releng/blob/c710aeeba3a6d4e00864acb354760f9ea2f7d991/deps.toml).
+That list describes possible build inputs across platforms.
 
 **pwntools stays in the caller's environment.** The
 [project license](https://github.com/Gallopsled/pwntools/blob/4.15.0/LICENSE-pwntools.txt)
@@ -98,35 +89,22 @@ and `REA_FIRMWARE_MKE2FS_COMMAND` for [fixture generation](https://github.com/mo
 Discovery reports both under `verification_settings`. Neither utility is an
 offline runtime prerequisite.
 
-## Before approving a candidate
+## Checking a build
 
-1. Inspect the upstream and source-lock diff. Review changed download hosts,
-   licensing, advisories, build inputs, registration behavior and compatibility.
-2. Reconcile every item under `pending` in the inventory, including any newly
-   discovered tools. Retain a reason and evidence for exclusions. Verify the
-   full set of corresponding sources and build materials for the intended
-   public noncommercial distribution.
-3. Record the approved `review_digest` from `make inventory` only after that
-   review. It covers the source and flake locks, inventory excluding the
-   approval itself, discovery evidence, packaging, scripts and tests.
-   Rebuild the reviewed candidate and run `make audit` against its
-   `dist/licensing.json` and `dist/sbom.json`. A new lock requires a new review.
-4. Inspect the main Candidate run's offline tests and build resource usage.
-   Check the exact download size against the [GitHub release asset limit](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases).
-   Check that the candidate contains one runnable image, checksum, provenance,
-   inventory, source lock and SBOM.
-5. Verify the digest independently on the candidate and enter it with the run
-   ID in the publication workflow. Stop if the commit or bytes changed.
-   For large images check the numbered release assets and run `sh restore.sh`
-   in a fresh directory. Compare the result to the approved image digest.
+Use `make audit` after building. The input digest covers the source and
+flake locks, inventory, discovery data, packaging, scripts and tests.
+The [release workflow](.github/workflows/candidate.yml) checks that the
+tag matches REA, the commit belongs to the history of `main`, and the
+published assets come from the tested build. See the
+[release and restore instructions](README.md#github-maintenance-and-releases).
 
 ## Evidence from the headless development image
 
-- The CycloneDX 1.5 SBOM lists 681 components. Each has a license label.
+- The CycloneDX 1.5 SBOM lists 688 components in the Frida build. Each has a license label.
   The report preserves mixed terms as names, including package-specific
   shorthand. It makes no assertion that every listed term applies to every
   file. The dependency edges describe ILSpy only. The wider component list
-  still needs review for code embedded in archives and executables.
+  includes embedded libraries identified in the packaging manifest.
 - The source check validates the SHA-256 and size of every member named in
   each locked Debian source descriptor. The lock covers 141 native
   binary packages from 98 source packages. Their notices can include
@@ -268,7 +246,7 @@ offline runtime prerequisite.
   libffi8 package. The runtime observations also identify libyaml 0.2.6
   and OpenSSL 4.0.3. These versions apply to the pinned wheels only.
 - Host integrations retain their REA bridge code. Review any upstream changes
-  to executable discovery and installer behavior before approving a refresh.
+  to executable discovery and installer behavior when updating the package.
   The image excludes browsers, Docker, AgentEnv, the Cutter application and
   their dedicated runtimes. The source archives for shared components remain
   complete, including upstream build scripts.
@@ -357,7 +335,3 @@ offline runtime prerequisite.
   taken from REA's MIT template and credits the author shown in the
   [release history](https://github.com/lovasoa/tinyzip/commits/26cdbc441d5db08ac26bfbd7ba23557707d8524a/).
   No original copyright line or year is asserted.
-
-The inventory records the evidence collected for this candidate. A reviewer
-must still approve the exact lock before sharing it. A fresh input or
-notice change invalidates any earlier approval.

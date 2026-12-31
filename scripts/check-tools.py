@@ -1,4 +1,4 @@
-"""Check release feeds without replacing provider pins or admitting new licenses."""
+"""Check release feeds independently of the versions selected by the package locks."""
 from concurrent.futures import ThreadPoolExecutor
 import json
 from urllib.error import HTTPError

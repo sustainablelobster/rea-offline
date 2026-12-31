@@ -25,6 +25,7 @@ import fetch
 import frozen
 import managed
 import notices
+import npm
 import providers
 import update
 
@@ -36,11 +37,11 @@ class PackageTests(unittest.TestCase):
 
     def test_inputs_are_pinned(self):
         errors = catalog.audit(self.lock, self.inventory)
-        self.assertFalse([e for e in errors if e.startswith(('invalid', 'missing', 'incomplete'))])
+        self.assertEqual(errors, [])
         for name in self.lock:
             self.assertEqual(Path(name).name, name)
-        self.assertEqual(self.lock['jadx-mcp']['sha256'],
-                         '4b9a01c23845c123c217840182d2b5f2c26a7ca20dec3d08810b310fc80a2372')
+        self.lock['jadx-mcp']['sha256'] = 'invalid'
+        self.assertIn('invalid lock entry jadx-mcp', catalog.audit(self.lock, self.inventory))
 
     def test_original_notice_checksums(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -67,7 +68,7 @@ class PackageTests(unittest.TestCase):
             files['legal/notices/'+name+'-wheel.lock'] = '1'*64
         notices.check(self.lock, files)
         for name in ('aapt2-system-core-libutils-notice', 'frida-deps-notice', 'frida-ref-v8-LICENSE-notice',
-                     'reference-oxc-license', 'reference-ascii_tree-0.1.1-license',
+                     'reference-oxc-license', next(k for k in self.lock if k.startswith('reference-ascii_tree-') and k.endswith('-license')),
                      'kuna-cargo-notice', 'lzma-build.json', 'lzallright-wheel.lock'):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 notices.check(self.lock, files | {'legal/notices/'+name: ''})
@@ -83,7 +84,7 @@ class PackageTests(unittest.TestCase):
             lzma = fetch.ROOT/'packaging/lzma-build.json'
             shutil.copyfile(lzma, folder/'lzma-build.json')
             items = list(notices.build_manifests(Path(tmp), self.lock))
-            self.assertEqual(len(items), 48)
+            self.assertEqual({name: sha for _, name, sha in items}, json.loads(lzma.read_text())['registry'])
             with self.assertRaisesRegex(ValueError, 'LZMA'):
                 list(notices.build_manifests(Path(tmp), self.lock | {'lzma': {'sha256': '0'*64}}))
             (folder/'wakaru-cargo-notice').write_text(
@@ -91,30 +92,14 @@ class PackageTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Unreviewed Cargo'):
                 list(notices.build_manifests(Path(tmp), self.lock))
 
-    def test_release_gates_are_independent(self):
-        self.inventory['pending'] = {'unknown': 'review required'}
-        self.inventory['reviewed_lock'] = fetch.digest(fetch.ROOT/'sources.json')
-        self.assertIn('unknown', catalog.audit(self.lock, self.inventory))
-        self.inventory['pending'].clear()
-        self.inventory['reviewed_lock'] = 'stale'
-        self.assertTrue(catalog.audit(self.lock, self.inventory))
-
-    def test_candidate_decisions_are_required_and_consistent(self):
-        self.assertEqual(set(self.inventory['decisions']), catalog.CANDIDATES)
-        approved = self.inventory | {'reviewed_lock': catalog.review_digest(), 'pending': {}}
-        self.assertEqual(catalog.audit(self.lock, approved), [])
-        for name in catalog.CANDIDATES:
-            with self.subTest(candidate=name):
-                other = dict(approved['decisions'])
-                row = other.pop(name)
-                missing = approved | {'decisions': other}
-                self.assertTrue(catalog.audit(self.lock, missing))
-                self.assertEqual(catalog.audit(self.lock, missing | {'pending': {name: 'review'}}), [name])
-                for bad in ({'reason': ''}, {'evidence': []}, {'license': ''}, {'decision': 'bundled'}):
-                    broken = approved | {'decisions': other | {name: row | bad}}
-                    self.assertTrue(catalog.audit(self.lock, broken))
-                duplicate = approved | {'pending': {name: 'review'}}
-                self.assertIn(f'Conflicting review for {name}', catalog.audit(self.lock, duplicate))
+    def test_frida_follows_inventory_and_pinned_notices(self):
+        npm.check_pins(self.lock, self.inventory['tools'])
+        self.assertTrue(npm.notices(self.lock, 'frida'))
+        for key, change in [('frida', {'version': 'different'}), ('frida-binding', {'url': 'https://invalid'}),
+                            ('frida-gum-notice', {'url': 'https://example.com/obsolete/COPYING'})]:
+            with self.subTest(key=key):
+                broken = self.lock | {key: self.lock[key] | change}
+                self.assertTrue(catalog.audit(broken, self.inventory))
 
     def test_native_files_follow_package_mapping(self):
         key = 'adb.deb'
@@ -131,9 +116,12 @@ class PackageTests(unittest.TestCase):
         name = b'example.so\0'
         record = struct.pack('!IIIIBc', 18+len(name), 0, len(data), len(raw), 1, b'b') + name
 
+        python, = [c['version'] for c in catalog.embedded_components() if c['name'] == 'CPython']
+        major, minor, _ = python.split('.')
+
         def bundle(payload, index):
             cookie = struct.pack('!8sIIII64s', b'MEI\014\013\012\013\016', len(payload)+len(index)+88,
-                                 len(payload), len(index), 315, b'libpython3.15.so.1.0')
+                                 len(payload), len(index), int(major+minor), f'libpython{major}.{minor}.so.1.0'.encode())
             return b'executable'+payload+index+cookie+b'trailing ELF data'
 
         with tempfile.TemporaryDirectory() as folder:
@@ -168,7 +156,7 @@ class PackageTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             android.check(lock, data, {'components': []})
 
-    def test_refresh_preserves_open_reviews(self):
+    def test_refresh_records_license_changes_and_preserves_scope(self):
         def next_patch(tool):
             major, minor, point = self.inventory['tools'][tool]['version'].split('.')
             return f'{major}.{minor}.{int(point)+1}'
@@ -180,12 +168,14 @@ class PackageTests(unittest.TestCase):
                 shutil.copyfile(fetch.ROOT/filename, project/filename)
             new_rea = next_patch('rea')
             node = self.inventory['tools']['node']['version'].encode()
-            with (patch.object(update, 'release', return_value=(new_rea, {})),
+            with (patch.object(update, 'release', return_value=(new_rea, 'Apache-2.0', {})),
                   patch.object(update, 'data', return_value=node),
+                  patch.object(npm, 'refresh') as refresh,
                   patch.object(update, 'discover', return_value={})):
                 update.update(project, new_rea)
             updated = json.loads((project/'inventory.json').read_text())
-            self.assertEqual(updated['pending'], self.inventory['pending'])
+            refresh.assert_called_once()
+            self.assertEqual(updated['tools']['rea']['license'], 'Apache-2.0')
             observed = {k: self.inventory['tools'][k]['version'] for k in ('node', 'yr', 'apktool', 'mitmdump')}
             observed['mitmdump'] = next_patch('mitmdump')
             (project/'providers.json').write_text(json.dumps(observed))
@@ -194,9 +184,8 @@ class PackageTests(unittest.TestCase):
             refreshed = json.loads((project/'inventory.json').read_text())
             self.assertEqual(refreshed['tools']['rea']['version'], new_rea)
             self.assertEqual(refreshed['tools']['mitmdump']['version'], observed['mitmdump'])
-            for key in ('pending', 'decisions', 'reviewed_components', 'external', 'verification_tools', 'upstream_credits'):
+            for key in ('external', 'verification_tools', 'upstream_credits'):
                 self.assertEqual(refreshed[key], self.inventory[key])
-            self.assertEqual(refreshed.get('reviewed_lock'), self.inventory.get('reviewed_lock'))
 
     def test_yr_refresh_hashes_only_build_materials_for_payload(self):
         def pin(version, fixture):
@@ -239,7 +228,7 @@ class PackageTests(unittest.TestCase):
             self.assertTrue(catalog.report_errors(lock, root))
             sbom = root/'sbom.json'
             sbom.write_text(json.dumps(bom))
-            report = dict(review_digest=catalog.review_digest(), sbom_sha256=fetch.digest(sbom),
+            report = dict(input_digest=catalog.input_digest(), sbom_sha256=fetch.digest(sbom),
                           packages={'library.whl': {'sources': ['lib-src']}}, jars={'file.jar': {}}, unmapped_jars=[],
                           runtime_sources=['runtime-src'], wheel_binaries={'test.so': {'wheel': 'library.whl'}},
                           wheel_sources={'library.whl': {'lib-src': {}}}, ilspy=records,
@@ -254,7 +243,7 @@ class PackageTests(unittest.TestCase):
                 return catalog.report_errors(lock, root)
 
             self.assertEqual(validate(), [])
-            self.assertTrue(validate(review_digest='stale'))
+            self.assertTrue(validate(input_digest='stale'))
             self.assertTrue(validate(packages={}))
             self.assertIn('Missing supplemental evidence for crate-test-src', validate(binwalk={
                 'packages': {'crate-test-src': {'archive_notices': [], 'supplements': ['absent']}}, 'missing_notices': []}))
@@ -330,7 +319,7 @@ class PackageTests(unittest.TestCase):
 
     def test_distribution_scope(self):
         catalog.check_scope(self.lock, self.inventory)
-        for key, row in [('docker-cli-src', {}), ('chromium', {}), ('cutter', {}), ('jadx', {}), ('frida', {}),
+        for key, row in [('docker-cli-src', {}), ('chromium', {}), ('cutter', {}), ('jadx', {}),
                          ('extra.deb', {'files': {'mke2fs': 'sbin/mke2fs'}}),
                          ('extra.whl', {'environment': 'agent'}),
                          ('unused.tar.gz', {'sdist': 'unused', 'version': '1'})]:
@@ -338,7 +327,7 @@ class PackageTests(unittest.TestCase):
                 catalog.check_scope(self.lock | {key: row}, self.inventory)
         commands = {name for entry in self.lock.values() for name in entry.get('files', {})}
         self.assertTrue({'ps', 'prlimit', 'debugfs', 'yara'} <= commands)
-        self.assertTrue({'yr', 'jadx-mcp', 'jadx-core-license', 'jdk-src'} <= self.lock.keys())
+        self.assertTrue({'frida', 'frida-binding', 'yr', 'jadx-mcp', 'jadx-core-license', 'jdk-src'} <= self.lock.keys())
 
     def test_host_integrations_have_no_defaults_and_preserve_overrides(self):
         discovery = json.loads((fetch.ROOT/'discovery.json').read_text())

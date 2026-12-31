@@ -1,6 +1,7 @@
 """Verify native wheel members in mitmdump's PyInstaller archive without executing it."""
 from email.parser import BytesParser
 import hashlib
+import json
 from pathlib import Path
 import struct
 import tarfile
@@ -9,7 +10,7 @@ from zipfile import ZipFile
 import zlib
 
 import component_licenses as terms
-from fetch import digest
+from fetch import ROOT, digest
 
 
 def native_members(path):
@@ -24,7 +25,9 @@ def native_members(path):
     start = pos+cookie.size-size
     cursor = start+offset
     end = cursor+length
-    if version != 315 or start < 0 or not start < cursor < end <= pos:
+    python, = [c['version'] for c in json.loads((ROOT/'packaging/components.json').read_text())
+               if c['parent'] == 'mitmdump' and c['name'] == 'CPython']
+    if version != int(''.join(python.split('.')[:2])) or start < 0 or not start < cursor < end <= pos:
         raise ValueError('Review mitmdump archive layout or interpreter')
     output = {}
     while cursor < end:

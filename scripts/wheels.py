@@ -3,7 +3,6 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import subprocess
-import tempfile
 from packaging.tags import compatible_tags, cpython_tags
 from packaging.utils import parse_wheel_filename
 
@@ -43,9 +42,8 @@ def resolve(line):
 def refresh():
     path = ROOT/'sources.json'
     pins = {k:v for k,v in json.loads(path.read_text()).items() if 'wheel' not in v and 'sdist' not in v}
-    with tempfile.TemporaryDirectory() as folder, ThreadPoolExecutor(max_workers=5) as pool:
-        req = Path(folder)/'requirements.in'
-        req.write_text('unblob==26.6.4\npyelftools==0.33\nsetuptools<81\n')
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        req = ROOT/'packaging/requirements.in'
         result = subprocess.check_output(['uv','pip','compile','--python-version','3.10',
             '--python-platform','x86_64-manylinux_2_28','--only-binary=:all:',
             '--no-annotate','--no-header',req], text=True)

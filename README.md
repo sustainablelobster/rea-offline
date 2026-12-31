@@ -4,13 +4,14 @@ Build a Linux x86-64 [Reverse Engineer Anything](https://github.com/morluto/rea)
 AppImage on a connected machine. The target needs an existing coding agent and
 model. REA's CLI and local MCP server run independently of an agent login.
 
-**Development build.** The current image has outstanding coverage and
-redistribution reviews. See [the inventory](inventory.json) and [release review](REVIEW.md) before sharing it.
-The publication workflow withholds artifacts while any review is pending.
+The [inventory](inventory.json) lists the bundled tools and host requirements.
+Pull requests run the offline tests. Successful builds on `main` produce
+downloadable candidates. [Version tags](#github-maintenance-and-releases)
+publish releases.
 
 ## Offline use
 
-Download the image and `SHA256SUMS` from the same approved release. For a
+Download the image and `SHA256SUMS` from the same GitHub Release. For a
 multipart release, download **all** numbered parts, `PARTSUMS`, `SHA256SUMS`
 and `restore.sh` to a new directory on the connected machine. Check the
 release identity and inspect the script before running it. In that directory run
@@ -110,17 +111,16 @@ preserves caller-supplied paths and leaves installation to the operator.
 
 ### Optional integrations
 
-Frida 17.31.1 is absent from this candidate. Its license permits covered
-binary redistribution. The image retains the REA adapter, wxWindows
-exception, LGPL text, Core and Gum notices, and reference material for
-all 38 projects in the Frida SDK and toolchain manifest. The separate Node prebuild
-still lacks a verified inventory of third-party components.
+REA 7.2.0 includes Frida 17.31.1 with the Linux x86-64 Node binding and its
+runtime dependencies. REA can import the binding offline. The build follows
+REA's npm lock, including its `minimatch` override. It uses the upstream
+prebuild directly and skips the npm installer. The [license notes](REVIEW.md#optional-integration-review-for-rea-720)
+describe the included notices.
 
 The ELF and pwndbg integrations use caller-supplied environments. Their
 pwntools and Unicorn pins conflict. The unchanged pwntools distribution
 also includes data with unclear reuse terms. See the
 [integration decisions](REVIEW.md#optional-integration-review-for-rea-720).
-The build checks each decision independently of the release approval.
 
 ### Tools omitted from the runtime
 
@@ -150,7 +150,8 @@ The second runs
 copies the results to `dist/`. The smoke tests use Docker with network access
 disabled and a read-only root. Pull the test images before disconnecting.
 The CI baseline covers Ubuntu 22.04, 24.04 and 26.04, Debian 12 and 13.
-It checks the extracted image against the lock and SBOM, analyzes a generated
+It checks the extracted image against the lock and SBOM, runs REA's
+Frida import check, analyzes a generated
 Java class with headless Ghidra, starts both MCP servers and verifies that
 repeating setup and uninstalling preserve unrelated client configuration.
 The launcher uses the host kernel, glibc, standard C++/GCC runtime and base
@@ -180,8 +181,9 @@ unrecognized upstream registration code and changed discovery metadata.
 
 - [sources.json](sources.json) locks downloads, including the npm distribution,
   upstream source, native packages, corresponding source files and license texts.
-- [inventory.json](inventory.json) records pinned providers, preliminary license
-  labels, external requirements, verification tools, decisions and open reviews.
+- [inventory.json](inventory.json) records pinned providers, declared licenses,
+  external requirements and verification tools. [Embedded libraries](packaging/components.json)
+  have a separate manifest with versions and notice paths.
   [discovery.json](discovery.json) records upstream manifest fingerprints,
   launcher defaults (`bundled_settings`), optional host integrations
   (`host_settings`) and upstream test settings (`verification_settings`).
@@ -223,24 +225,19 @@ unrecognized upstream registration code and changed discovery metadata.
   `result` pointing at the new `nix build .#firmware` output and the matching
   locked upstream source archive in the cache. Inspect the generated diff
   and repeat the fetch and offline build. The build rejects an unmatched
-  dependency graph or a changed runtime build ID. If crc32c, Pathfinder
+  dependency graph or mismatched runtime and debug build IDs. If crc32c, Pathfinder
   or the zlib source package changes, review the [supplemental notices](REVIEW.md#evidence-from-the-headless-development-image)
   and update the version-specific source comparisons.
-- `make inventory` reports unresolved coverage and the current lock digest.
-  Resolve each pending entry through packaging or a documented exclusion.
-  When changing an optional integration, keep its decision, evidence,
-  upstream credit and payload in sync. Removing a decision blocks release.
-  After reviewing the actual distribution, record `review_digest` in
-  `inventory.json` as `reviewed_lock`. Any lock change invalidates that review.
-  `make audit` checks the reports for the local build under `dist/` and
-  must pass for publication. Use `python3 scripts/catalog.py --reports dist`
-  to inspect blockers without requesting release eligibility.
+- Review packaging choices and license changes in the pull request.
+  `make inventory` checks the source lock and inventory. After building,
+  `make audit` also verifies the generated licensing report, SBOM and notices.
+  The report's `input_digest` identifies the build inputs so stale reports fail.
 
 Run `scripts/refresh-native.sh` to refresh native pins. It uses a temporary
 container, verifies the Wireshark repository key and reads the signed package
 indices. Run `python3 scripts/wheels.py` with uv and the Python packaging
-library available to resolve the embedded Python 3.10 environment and matching
-source distributions. Both commands change the lock. Inspect their diffs before committing.
+library available to resolve [the Python requirements](packaging/requirements.in)
+and their matching sources for the embedded Python 3.10 environment. Both commands change the lock. Inspect their diffs before committing.
 
 The [native resolver](scripts/native.py) reads installed package ownership,
 dynamic library dependencies and signed APT indices in a disposable Ubuntu
@@ -254,7 +251,10 @@ Ubuntu mirrors may retire old builds. Keep an offline copy of verified inputs.
 ## GitHub maintenance and releases
 
 The daily discovery job compares the published npm release to the matching Git
-tag and checks provider feeds, including the Python dependency graph. It proposes same-major
+tag. It resolves Frida from REA's package lock, checks npm integrity and
+the upstream Linux asset digest, and refreshes the matching project notices.
+The draft PR highlights changes to declared licenses. Discovery also checks
+provider feeds, including the Python dependency graph. It proposes same-major
 Node, Apktool, YARA-X and mitmdump upgrades by pull request. Other provider versions are
 reported separately for compatibility review. The Monday run also refreshes
 the Linux package lock. The repository must allow Actions to create pull requests.
@@ -272,20 +272,26 @@ merges automatically.
 
 The Candidate workflow runs on standard Linux runners and records size, disk
 usage, build time and peak memory. It tests the same image on all five bases.
-Only eligible main builds upload a candidate, for seven days. During publication, images
-of at least 2 GiB are split into 1,900 MiB parts. Smaller images are uploaded
-directly. The publish job verifies the combined digest before upload. `make benchmark` compares
+Pull requests only run checks. A successful `main` build retains a downloadable
+candidate for seven days. To publish, push a new version tag on a commit
+reachable from `main`. For REA 7.2.0, use `v7.2.0` for the first package
+or `v7.2.0-1`, `v7.2.0-2` and so on for packaging revisions. The version
+must match `tools.rea.version` in `inventory.json`.
+
+Each tag starts a fresh build and test run. The publish job downloads that
+run's exact candidate, verifies its digest, provenance, locks and reports,
+and checks the tag again before creating a GitHub Release. Images of at
+least 2 GiB ship as numbered parts of up to 1,900 MiB with `PARTSUMS`,
+`SHA256SUMS` and `restore.sh`. Smaller images ship directly. The release
+also includes the inventory, discovery data, locks, provenance, licensing
+report, coverage and CycloneDX SBOM.
+
+`make benchmark` compares
 SquashFS settings and outer archives on a FUSE-capable host. The pinned
 runtime supports Zstandard and zlib. XZ is usable for transport and is
 reported as unsupported for the inner filesystem. Allow space for
 the extracted tree, temporary image, archive and decompressed copy. Run
 `python3 scripts/benchmark.py --fast` to benchmark just the current image.
-
-After reviewing a successful main build, an authorized reviewer dispatches
-**Approve and publish** with its run ID and AppImage SHA-256. The workflow
-checks main's commit, run identity, review status, input locks and digest
-before publishing the same bytes through a draft GitHub Release. Approval
-does not depend on the reviewer's identity type. Older releases are retained.
 
 ## Transport measurements
 

@@ -35,4 +35,4 @@ benchmark:
 	python3 scripts/benchmark.py --matrix
 
 release: test build smoke audit
-	@echo 'Candidate tested locally. Publication requires a reviewed GitHub Actions run.'
+	@echo 'Candidate tested locally. A version tag on main triggers a fresh build and release.'

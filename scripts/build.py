@@ -15,6 +15,7 @@ import evidence
 import frozen
 import managed
 import notices
+import npm
 from fetch import ROOT, digest, verify
 from catalog import (JDK_COMMANDS, WABT_COMMANDS, check_credits, check_payload, check_scope,
                      check_sources, discover, licensing, report)
@@ -182,8 +183,9 @@ def extras(cache, app):
     bundle = Path(os.environ['REA_FIRMWARE_BUNDLE'])
     shutil.copytree(bundle, app/'firmware', copy_function=shutil.copyfile)
     manifest = json.loads((bundle/'manifest.json').read_text())
-    if not any(e['pname'] == 'binwalk' and e['version'] == '3.1.0' for e in manifest):
-        raise ValueError("Review Binwalk version change")
+    version, = [p['version'] for p in crates.graph(bundle/'bin/binwalk') if p.get('root')]
+    if not any(e['pname'] == 'binwalk' and e['version'] == version for e in manifest):
+        raise ValueError("Binwalk and the firmware manifest disagree")
     for name in ('binwalk', 'sasquatch', 'sasquatch-v4be', 'fsck.erofs'):
         (app/'firmware/bin'/name).chmod(0o755)
         copy(ROOT/'packaging/firmware', app/'bin'/name, True)
@@ -252,6 +254,7 @@ def assemble(cache, lock, app, work):
         for path in modules.glob(name + '-*'):
             if path.name != 'node-pty-linux-x64':
                 shutil.rmtree(path)
+    npm.install(cache, modules, lock, unpack)
     unpack(cache / 'lzma', modules / '@napi-rs/lzma-linux-x64-gnu')
     unpack(cache / 'node', app / 'node', select=lambda n: n.partition('/')[2] in ('bin/node', 'LICENSE'))
     unpack(cache / 'jdk', app / 'jdk', select=jdk_member)
@@ -269,7 +272,7 @@ def assemble(cache, lock, app, work):
         unpack(cache / name, app / 'bin', strip=False, select=lambda path: path == name)
     unpack(cache / 'rizin', app / 'rizin', strip=False,
            select=lambda n: n == 'bin/rizin' or n.startswith('share/rizin/'))
-    evidence.check_signatures(app, cache)
+    evidence.check_signatures(app, cache, lock['rizin-sigdb-reference']['excluded'])
     native(cache, lock, app, work)
     extras(cache, app)
     for name, entry in lock.items():
@@ -291,14 +294,16 @@ def assemble(cache, lock, app, work):
     evidence.rust_notices(cache, lock, app)
     evidence.wheel_notices(app, lock, cache)
     managed.install_notices(app, lock, cache)
-    for key, text in crates.supplements(app/'legal/sources').items():
+    for key, text in crates.supplements(app/'legal/sources', lock).items():
         (app/crates.notice_path(key)).write_text(text)
 
     for launcher in (app/'native/wheels/setuptools').glob('*.exe'):
         launcher.unlink()
     check_payload(app)
-    if inventory['tools']['rea']['version'] != json.loads((app/'rea/package.json').read_text())['version']:
-        raise ValueError('Unexpected REA version')
+    package = json.loads((app/'rea/package.json').read_text())
+    if any(inventory['tools']['rea'][k] != package[k] for k in ('version', 'license')):
+        raise ValueError('REA manifest differs from inventory')
+    npm.check_pins(lock, inventory['tools'])
     discovery = discover(cache / 'upstream')
     check_credits(inventory, discovery)
     if discovery != json.loads((ROOT / 'discovery.json').read_text()):

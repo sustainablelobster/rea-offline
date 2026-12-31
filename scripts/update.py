@@ -7,23 +7,16 @@ import json
 from pathlib import Path
 import re
 import subprocess
-import tarfile
 import tempfile
 
+import npm
 from catalog import discover
 from fetch import ROOT, digest
+from npm import data
 
 
 def get(url):
     return subprocess.check_output(['curl', '--proto', '=https', '-fsSL', '--retry', '3', url])
-
-
-def data(archive, suffix):
-    with tarfile.open(archive) as tar:
-        for entry in tar:
-            if entry.name.partition('/')[2] == suffix and entry.isfile():
-                return tar.extractfile(entry).read()
-    raise ValueError(f"Missing {suffix}")
 
 
 def release(requested, folder):
@@ -49,9 +42,11 @@ def release(requested, folder):
         raise ValueError('npm integrity mismatch')
     for key in urls:
         package = json.loads(data(folder/key, 'package.json'))
-        if package['version'] != version or package['name'] != 'rea-agents' or package['license'] != 'MIT':
+        if package['version'] != version or package['name'] != 'rea-agents' or not meta['license'] or package['license'] != meta['license']:
             raise ValueError(f'Package identity or licensing changed in {key}')
-    return version, {k: dict(url=u, sha256=digest(folder/k)) for k, u in urls.items()}
+    pins = {k: dict(url=u, sha256=digest(folder/k)) for k, u in urls.items()}
+    pins['rea']['apache_sha256'] = hashlib.sha256(data(folder/'rea', 'licenses/Apache-2.0.txt')).hexdigest()
+    return version, meta['license'], pins
 
 
 def update(project, requested):
@@ -59,7 +54,7 @@ def update(project, requested):
     lock = json.loads((project/'sources.json').read_text())
     with tempfile.TemporaryDirectory() as d:
         folder = Path(d)
-        version, pins = release(requested, folder)
+        version, license_name, pins = release(requested, folder)
         old = inv['tools']['rea']['version']
         if version == old and any(lock[key] != value for key, value in pins.items()):
             raise ValueError('Upstream changed an already locked release')
@@ -67,7 +62,8 @@ def update(project, requested):
         if data(folder/'upstream', '.nvmrc').decode().strip().lstrip('v') != inv['tools']['node']['version']:
             print("Upstream Node baseline changed. Check engine requirements before publication.")
         print(f"REA {old} -> {version}")
-        inv['tools']['rea']['version'] = version
+        inv['tools']['rea'].update(version=version, license=license_name)
+        npm.refresh(folder, lock, inv['tools'], get)
         lock.update(pins)
         for name, obj in [('sources', lock), ('discovery', info), ('inventory', inv)]:
             (project / (name + '.json')).write_text(json.dumps(obj, indent=2, sort_keys=name != 'inventory')+'\n')

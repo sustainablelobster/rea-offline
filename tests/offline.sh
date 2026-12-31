@@ -21,6 +21,15 @@ test -s "$app/rea/bridge/cutter/rea_bridge.py"
 const root = process.argv[1];
 for (const name of ["@napi-rs/lzma", "@lydell/node-pty"]) require(root + "/rea/node_modules/" + name);
 ' "$app"
+"$app/node/bin/node" --input-type=module - "$app/rea" <<'JS'
+import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
+const root = process.argv[2];
+const { fridaBindingReadiness } = await import(pathToFileURL(root + "/dist/frida/FridaBindingReadiness.js"));
+const result = await fridaBindingReadiness(root, "npm", process.env);
+assert.equal(result.status, "ready", JSON.stringify(result));
+console.log("Frida offline import passed");
+JS
 for tool in 'node/bin/node' 'jdk/bin/java' 'bin/ps' 'bin/prlimit' 'bin/ilspycmd' 'bin/mitmdump' \
     'kuna/kuna' 'bin/adb' 'bin/wakaru' 'bin/yr' 'bin/gdb' 'bin/yara' 'bin/sigrok-cli' \
     'bin/python3' 'bin/unblob' 'bin/binwalk' 'bin/objdump' 'wabt/bin/wasm-validate' 'bin/apktool' 'bin/capinfos' 'bin/tshark'

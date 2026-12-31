@@ -1463,6 +1463,21 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/f/freetype/freetype_2.11.1+dfsg.orig.tar.xz",
     "version": "2.11.1+dfsg-1ubuntu0.4"
   },
+  "frida": {
+    "integrity": "sha512-qEo7Jj3U/AW17hlbOR8H3ek9n4rhFgFebu0X/ETD9KBruwF1IrTY33ALOa+bKE+2dqNSj2jdkTq9wrOrefonHQ==",
+    "license": "LGPL-2.0 WITH WxWindows-exception-3.1",
+    "npm": "frida",
+    "sha256": "f299ad950410da1b2afedad8d908947fdf498bdfc9b63b1618cfa5008fe8f005",
+    "url": "https://registry.npmjs.org/frida/-/frida-17.31.1.tgz",
+    "version": "17.31.1"
+  },
+  "frida-binding": {
+    "napi": 8,
+    "payload_sha256": "ba6ee6062aa2c79b456d382d77e0820f8884665dc95c3baf885f4a5db68de240",
+    "sha256": "30df0da5d7bb30f9d252f3dcf5a9fd8ef09b6a38972530368d66c8fa59ef4f0f",
+    "url": "https://github.com/frida/frida/releases/download/17.31.1/frida-v17.31.1-napi-v8-linux-x64.tar.gz",
+    "version": "17.31.1"
+  },
   "frida-core-notice": {
     "notice_for": "Frida",
     "sha256": "5ea1544b51a28bc823b03159190d4108f9fb4f4ef912389f5137c6d295e175b2",
@@ -4688,10 +4703,72 @@
     "sha256": "6c172a9ab6718f7b801fb5a7bd486af2ee5e32758086a04b84fcce2aa77095e6",
     "url": "https://nodejs.org/dist/v24.22.1/node-v24.22.1-linux-x64.tar.xz"
   },
+  "npm-balanced-match": {
+    "integrity": "sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==",
+    "license": "MIT",
+    "notice": "LICENSE.md",
+    "notice_sha256": "d408f38ffa3355c5faec517153295338892eb0f1ea43f57874bb23c6075979b5",
+    "npm": "balanced-match",
+    "sha256": "9025508d9125eee531bbc49ce3ae560183975ad595f058c378bd56af4152fb16",
+    "url": "https://registry.npmjs.org/balanced-match/-/balanced-match-4.0.4.tgz",
+    "version": "4.0.4"
+  },
+  "npm-bindings": {
+    "integrity": "sha512-p2q/t/mhvuOj/UeLlV6566GD/guowlr0hHxClI0W9m7MWYkL1F0hLo+0Aexs9HSPCtR1SXQ0TD3MMKrXZajbiQ==",
+    "license": "MIT",
+    "notice": "LICENSE.md",
+    "notice_sha256": "85fde19744c84cfacb04aed732c0392ba221231b26090d3271d2ed865bfc0792",
+    "npm": "bindings",
+    "sha256": "d77781178c5bd89a91b1f6c5556acd511b1b5927eb13e2ad8189cac29eeb0907",
+    "url": "https://registry.npmjs.org/bindings/-/bindings-1.5.0.tgz",
+    "version": "1.5.0"
+  },
+  "npm-brace-expansion": {
+    "integrity": "sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==",
+    "license": "MIT",
+    "notice": "LICENSE",
+    "notice_sha256": "9c63a23124d68cd30cd316a94a1a0bca34f032786df6df69fc4b5f136bac8d2e",
+    "npm": "brace-expansion",
+    "sha256": "ef8448ec78f20b692f04fa6d01f39b5ab34c66404bea3429f5a39c6c9e0be8b4",
+    "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.12.tgz",
+    "version": "5.0.12"
+  },
+  "npm-file-uri-to-path": {
+    "integrity": "sha512-0Zt+s3L7Vf1biwWZ29aARiVYLx7iMGnEUl9x33fbB/j3jR81u/O2LbqK+Bm1CDSNDKVtJ/YjwY7TUd5SkeLQLw==",
+    "license": "MIT",
+    "notice": "LICENSE",
+    "notice_sha256": "75070206e4ee2a749be52444cecc05101ca8d314c9d6d335ff914046cbf086a0",
+    "npm": "file-uri-to-path",
+    "sha256": "5440cdf67e75ab96f36a6be63c1d4c3d54255b1d0970273710fecfebfab06fb3",
+    "url": "https://registry.npmjs.org/file-uri-to-path/-/file-uri-to-path-1.0.0.tgz",
+    "version": "1.0.0"
+  },
+  "npm-isaacs-nonrecursive-glob-match": {
+    "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
+    "license": "BlueOak-1.0.0",
+    "notice": "LICENSE.md",
+    "notice_sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
+    "npm": "@isaacs/nonrecursive-glob-match",
+    "sha256": "d8eab172188bcaa83b950160fcd7c0b9dc68f44f7c470660e5d7f4c8a437d658",
+    "url": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
+    "version": "1.1.0"
+  },
+  "npm-minimatch": {
+    "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+    "license": "BlueOak-1.0.0",
+    "notice": "LICENSE.md",
+    "notice_sha256": "2c7c5d22ed5a8ee968c64757710979afcd77438c48b4a265b94e615babd8a901",
+    "npm": "minimatch",
+    "sha256": "d40cebf4cdc8685dc7d4dad80e9da37e37d40a182d23232a9468062a46304258",
+    "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
+    "version": "11.0.10"
+  },
   "nuget-k4os.compression.lz4-1.3.8.nupkg": {
     "content_hash": "sha512-LhwlPa7c1zs1OV2XadMtAWdImjLIsqFJPoRcIWAadSRn0Ri1DepK65UbWLPmt4riLqx2d40xjXRk0ogpqNtK7g==",
+    "license": "MIT",
     "nuget": "K4os.Compression.LZ4/1.3.8",
     "sha256": "3a64f72703b8aa99190cbed7aa216a642cb1c928fae2cf6dfa65dc3754fe2320",
+    "supplement": "ilspy-k4os-license",
     "url": "https://api.nuget.org/v3-flatcontainer/k4os.compression.lz4/1.3.8/k4os.compression.lz4.1.3.8.nupkg"
   },
   "nuget-mcmaster.extensions.commandlineutils-5.1.0.nupkg": {
@@ -4872,6 +4949,7 @@
     "content_hash": "sha512-f33RkDtZO8VlGXCtmQIviOtxgnUdym9xx/b1p9h91CRGOsJFxCFOFK1FDbVt1OCf1aWwYejUFa2MOQyFWTFjbA==",
     "nuget": "Mono.Cecil/0.11.6",
     "sha256": "d2a23832aaa948ba9a01acc42b5726e34c5f995958f1b30d45c0e7c70b3a72d5",
+    "supplement": "ilspy-cecil-license",
     "url": "https://api.nuget.org/v3-flatcontainer/mono.cecil/0.11.6/mono.cecil.0.11.6.nupkg"
   },
   "nuget-newtonsoft.json-13.0.3.nupkg": {
@@ -5528,6 +5606,7 @@
     "wheel": "rarfile"
   },
   "rea": {
+    "apache_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "sha256": "1c49ea2df2187a1dcb80add4a271cc981293d9cb99184128dce89607957d93f8",
     "url": "https://registry.npmjs.org/rea-agents/-/rea-agents-7.2.0.tgz"
   },
@@ -10418,6 +10497,7 @@
   },
   "reference-tinyzip-0.4.0": {
     "reference": "tinyzip-0.4.0",
+    "revision": "26cdbc441d5db08ac26bfbd7ba23557707d8524a",
     "sha256": "6847a2bf223d67c916a25d5fb8d197fc1c7c3205421e05d50f3373e092034146",
     "supplement": "legal/notices/tinyzip-MIT.txt",
     "url": "https://static.crates.io/crates/tinyzip/tinyzip-0.4.0.crate"
@@ -11829,7 +11909,11 @@
     "url": "https://github.com/rizinorg/rizin/releases/download/v0.9.1/rizin-v0.9.1-static-x86_64.tar.xz"
   },
   "rizin-sigdb-reference": {
+    "excluded": [
+      "pe/arm/32/VisualStudio2010.sig"
+    ],
     "sha256": "95e7e0b394c87b29b30ee34178e847c52c5208a06b786a5599a1f603ebee22b1",
+    "signatures_sha256": "b3aa32264a9ae85b49423fdf1e7989b426a57b5099e792bbcbe6ba3805fc685d",
     "url": "https://codeload.github.com/rizinorg/sigdb/tar.gz/4addbed50cd3b50eeef5a41d72533d079ebbfbf8"
   },
   "rizin-sigdb-src": {
@@ -11859,6 +11943,14 @@
     "version": "2.4+20151223.gitfa8646d.1-2build4"
   },
   "runtime": {
+    "libraries": [
+      "libfuse",
+      "mimalloc",
+      "musl",
+      "squashfuse",
+      "zlib",
+      "zstd"
+    ],
     "sha256": "2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d",
     "url": "https://github.com/AppImage/type2-runtime/releases/download/20251108/runtime-x86_64"
   },

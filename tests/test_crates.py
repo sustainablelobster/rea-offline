@@ -20,6 +20,10 @@ def archive(path, files):
 
 
 class CrateNotices(unittest.TestCase):
+    lock = {'crc': {'crate': 'crc32c', 'version': '1'},
+            'geometry': {'crate': 'pathfinder_geometry', 'version': '1'},
+            'zlib.orig.tar.gz': {'source': 'zlib'}}
+
     def test_geometry_requires_matching_source_and_both_texts(self):
         with tempfile.TemporaryDirectory() as folder:
             cache = Path(folder)
@@ -27,35 +31,35 @@ class CrateNotices(unittest.TestCase):
                 (cache/key).write_text(key)
             sources = {f'src/{n}.rs': f'// {n} The Pathfinder Project Developers LICENSE-APACHE LICENSE-MIT\n\ncode'
                        for n in range(9)}
-            archive(cache/crates.GEOMETRY, sources | {'Cargo.toml.orig': 'original', 'Cargo.toml': 'generated'})
+            archive(cache/'geometry', sources | {'Cargo.toml.orig': 'original', 'Cargo.toml': 'generated'})
             reference = {'geometry/'+name: data for name, data in sources.items()}
             reference.update({'geometry/Cargo.toml': 'original', 'LICENSE-MIT': crates.PATHFINDER_LICENSES[0],
                               'LICENSE-APACHE': crates.PATHFINDER_LICENSES[1]})
             ref = cache/'pathfinder-geometry-reference'
             archive(ref, reference)
-            crates.check_pathfinder(cache)
-            self.assertEqual(crates.geometry_notice(cache).count('The Pathfinder Project Developers'), 9)
+            crates.check_pathfinder(cache, self.lock)
+            self.assertEqual(crates.geometry_notice(cache, self.lock).count('The Pathfinder Project Developers'), 9)
             for name in ('geometry/Cargo.toml', 'geometry/src/1.rs', 'LICENSE-MIT', 'LICENSE-APACHE'):
                 archive(ref, reference | {name: 'changed'})
                 with self.subTest(name=name), self.assertRaises(ValueError):
-                    crates.check_pathfinder(cache)
+                    crates.check_pathfinder(cache, self.lock)
 
     def test_crc_requires_upstream_grant_and_matched_zlib_notice(self):
         with tempfile.TemporaryDirectory() as folder:
             cache = Path(folder)
             grant = '## License\nhttps://www.apache.org/licenses/LICENSE-2.0 at your option'
             translation = '//! translation\n//! Original notice\n\ncode'
-            archive(cache/crates.CRC, {'README.md': grant, 'src/combine.rs': translation})
+            archive(cache/'crc', {'README.md': grant, 'src/combine.rs': translation})
             original = {'crc32.c': '/* Original notice\n */', 'zlib.h': '/* This notice may not be removed */'}
-            archive(cache/crates.ZLIB, original)
-            notice = crates.crc_notice(cache)
+            archive(cache/'zlib.orig.tar.gz', original)
+            notice = crates.crc_notice(cache, self.lock)
             self.assertIn('//! Original notice', notice)
             self.assertIn(original['zlib.h'], notice)
             for name in original:
-                archive(cache/crates.ZLIB, original | {name: 'changed'})
+                archive(cache/'zlib.orig.tar.gz', original | {name: 'changed'})
                 with self.subTest(name=name), self.assertRaises(ValueError):
-                    crates.crc_notice(cache)
-            archive(cache/crates.ZLIB, original)
-            archive(cache/crates.CRC, {'README.md': 'changed', 'src/combine.rs': translation})
+                    crates.crc_notice(cache, self.lock)
+            archive(cache/'zlib.orig.tar.gz', original)
+            archive(cache/'crc', {'README.md': 'changed', 'src/combine.rs': translation})
             with self.assertRaises(ValueError):
-                crates.crc_notice(cache)
+                crates.crc_notice(cache, self.lock)

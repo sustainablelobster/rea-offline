@@ -32,9 +32,22 @@ state=$(gh pr list --head "$branch" --base main --state all --limit 1 --json sta
 case "$state" in
   CLOSED|MERGED) exit 0 ;;
   OPEN) ;;
-  '') gh pr create --draft --base main --head "$branch" \
+  '')
+    changes=$(jq -rs '
+      def licenses:
+        with_entries(select(.value.license != null) | .value = .value.license);
+      ((.[0].tools | licenses) + (.[1] | licenses)) as $old |
+      ((.[2].tools | licenses) + (.[3] | licenses)) as $new |
+      (($old + $new) | keys[]) as $name |
+      select($old[$name] != $new[$name]) |
+      "- \($name) — \($old[$name] // "absent") → \($new[$name] // "absent")"
+    ' <(git show HEAD:inventory.json) <(git show HEAD:sources.json) inventory.json sources.json)
+    gh pr create --draft --base main --head "$branch" \
         --title "Review REA $version and provider updates" \
-        --body "Review dependency discovery, licensing and offline checks. providers.json tracks available releases independently of the tested pins in sources.json." ;;
+        --body "Review dependency discovery, licensing and offline checks. providers.json tracks available releases independently of the tested pins in sources.json.
+
+### Declared license changes
+${changes:-No changes to declared licenses.}" ;;
   *) echo "Unexpected pull request state $state" >&2; exit 1 ;;
 esac
 

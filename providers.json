@@ -2,6 +2,7 @@
   "apktool": "v3.0.3",
   "binwalk": "v3.1.0",
   "dotnet": "v10.0.16",
+  "frida": "17.32.3",
   "ghidra": "Ghidra_12.2_build",
   "ida-pro-mcp": "1.4.0",
   "ilspycmd": "11.3.0.10298",

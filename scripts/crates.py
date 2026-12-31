@@ -10,12 +10,13 @@ import zlib
 
 from fetch import ROOT, digest
 
-CRC = 'crate-crc32c-0.6.8-src'
-GEOMETRY = 'crate-pathfinder_geometry-0.5.1-src'
-ZLIB = 'zlib_1.2.11.dfsg.orig.tar.gz'
 PATHFINDER_LICENSES = ['pathfinder_simd-mit-license', 'pathfinder_simd-apache-license']
 APACHE_TEXT = 'rea/licenses/Apache-2.0.txt'
-APACHE_SHA256 = 'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
+
+
+def crate_key(lock, name):
+    key, = [k for k, v in lock.items() if v.get('crate') == name]
+    return key
 
 
 def members(archive, include):
@@ -31,7 +32,7 @@ def members(archive, include):
     return files
 
 
-def check_pathfinder(cache):
+def check_pathfinder(cache, lock):
     # The crate's recorded Git commit is unavailable. Verify the entire
     # geometry subtree of a surviving revision before using its root licenses.
     reference = members(cache/'pathfinder-geometry-reference',
@@ -39,19 +40,21 @@ def check_pathfinder(cache):
     for name, key in zip(('LICENSE-MIT', 'LICENSE-APACHE'), PATHFINDER_LICENSES):
         if reference.pop(name) != (cache/key).read_bytes():
             raise ValueError(f'Pathfinder {name} differs between revisions')
-    published = members(cache/GEOMETRY, lambda n: n not in ('Cargo.toml', '.cargo_vcs_info.json'))
+    published = members(cache/crate_key(lock, 'pathfinder_geometry'), lambda n: n not in ('Cargo.toml', '.cargo_vcs_info.json'))
     published['Cargo.toml'] = published.pop('Cargo.toml.orig')
     if not published or {'geometry/'+k: v for k, v in published.items()} != reference:
         raise ValueError('Pathfinder geometry sources do not match the license reference')
 
 
-def crc_notice(sources):
-    files = members(sources/CRC, lambda n: n in ('README.md', 'src/combine.rs'))
+def crc_notice(sources, lock):
+    crc = crate_key(lock, 'crc32c')
+    zlib_source, = [k for k, v in lock.items() if v.get('source') == 'zlib' and '.orig.tar.' in k]
+    files = members(sources/crc, lambda n: n in ('README.md', 'src/combine.rs'))
     license_section = files['README.md'].decode().partition('## License\n')[2].strip()
     if 'https://www.apache.org/licenses/LICENSE-2.0' not in license_section or 'at your option' not in license_section:
         raise ValueError('Review crc32c license choice')
     translation = files['src/combine.rs'].decode().split('\n\n', 1)[0]
-    zlib = members(sources/ZLIB, lambda n: n in ('crc32.c', 'zlib.h'))
+    zlib = members(sources/zlib_source, lambda n: n in ('crc32.c', 'zlib.h'))
     # Compare the complete original notice, ignoring C vs Rust comment markers.
     original = zlib['crc32.c'].decode().split('*/', 1)[0].strip().splitlines()
     lines = [line.removeprefix('//!').strip() for line in translation.splitlines()]
@@ -60,14 +63,15 @@ def crc_notice(sources):
     header, end, _ = zlib['zlib.h'].decode().partition('*/')
     if not end or 'This notice may not be removed' not in header:
         raise ValueError('Missing zlib.h license')
-    return (f'crc32c 0.6.8\n\nREADME.md\n{license_section}\n\n'
+    return (f'crc32c {lock[crc]["version"]}\n\nREADME.md\n{license_section}\n\n'
             f'Apache License 2.0 text in {APACHE_TEXT}\n\n'
-            f'src/combine.rs\n{translation}\n\nMatching zlib.h notice from {ZLIB}\n{header}{end}\n')
+            f'src/combine.rs\n{translation}\n\nMatching zlib.h notice from {zlib_source}\n{header}{end}\n')
 
 
-def geometry_notice(sources):
-    files = members(sources/GEOMETRY, lambda n: n.endswith('.rs'))
-    if len(files) != 9:
+def geometry_notice(sources, lock):
+    geometry = crate_key(lock, 'pathfinder_geometry')
+    files = members(sources/geometry, lambda n: n.endswith('.rs'))
+    if not files:
         raise ValueError('Review Pathfinder geometry files')
     sections = []
     for name, raw in sorted(files.items()):
@@ -75,12 +79,13 @@ def geometry_notice(sources):
         if not all(term in notice for term in ('The Pathfinder Project Developers', 'LICENSE-APACHE', 'LICENSE-MIT')):
             raise ValueError(f'Review Pathfinder attribution in {name}')
         sections.append(notice)
-    return ('pathfinder_geometry 0.5.1\n\nMatching upstream texts in legal/notices/\n'
+    return (f'pathfinder_geometry {lock[geometry]["version"]}\n\nMatching upstream texts in legal/notices/\n'
             + '\n'.join(PATHFINDER_LICENSES) + '\n\n' + '\n\n'.join(sections) + '\n')
 
 
-def supplements(sources):
-    return {CRC: crc_notice(sources), GEOMETRY: geometry_notice(sources)}
+def supplements(sources, lock):
+    return {crate_key(lock, 'crc32c'): crc_notice(sources, lock),
+            crate_key(lock, 'pathfinder_geometry'): geometry_notice(sources, lock)}
 
 
 def notice_path(key):

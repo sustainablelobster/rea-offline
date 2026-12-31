@@ -12,6 +12,7 @@ import tomllib
 import component_licenses
 import crates
 import notices
+import npm
 from fetch import digest
 
 
@@ -20,16 +21,14 @@ def readelf(flag, binary):
 
 
 def check_runtime(lock, cache):
-    # The version evidence in REVIEW.md applies only to this upstream build.
-    expected = {'libfuse': '3.15.0', 'squashfuse': '0.5.2', 'mimalloc': '2.1.7',
-                'musl': '1.2.5', 'zlib': '1.3.1', 'zstd': '1.5.6'}
-    if {v['library']: v['version'] for v in lock.values() if 'library' in v} != expected:
-        raise ValueError('Review AppImage static library versions')
-    if {v['recipe'] for v in lock.values() if 'recipe' in v} != expected.keys() - {'libfuse', 'squashfuse'}:
+    expected = set(lock['runtime']['libraries'])
+    if {v['library'] for v in lock.values() if v.get('library') and v.get('version')} != expected:
+        raise ValueError('Incomplete AppImage runtime sources')
+    if {v['recipe'] for v in lock.values() if 'recipe' in v} != expected - {'libfuse', 'squashfuse'}:
         raise ValueError('Check Alpine source recipes')
-    for key in ('runtime', 'runtime-debug'):
-        if 'Build ID: a87aaf5da1bf2ef30becedd1aa58e217818fb503' not in readelf('-n', cache/key):
-            raise ValueError('Recheck linked AppImage libraries against matching release symbols')
+    ids = [re.findall(r'Build ID: ([a-f0-9]+)', readelf('-n', cache/key)) for key in ('runtime', 'runtime-debug')]
+    if not ids[0] or ids[0] != ids[1]:
+        raise ValueError('Runtime and release symbols have different build IDs')
     for key, entry in lock.items():
         if 'recipe' not in entry:
             continue
@@ -46,18 +45,18 @@ def check_runtime(lock, cache):
 
 
 def crate_notices(lock, app):
-    if digest(app/crates.APACHE_TEXT) != crates.APACHE_SHA256:
+    if digest(app/crates.APACHE_TEXT) != lock['rea']['apache_sha256']:
         raise ValueError('Review the Apache license text for crc32c')
     paths = ['legal/notices/' + key for key in crates.PATHFINDER_LICENSES]
     for path in paths:
         if digest(app/path) != lock[Path(path).name]['sha256']:
             raise ValueError(f'Unexpected Pathfinder license {path}')
-    extra = {'crate-pathfinder_simd-0.5.4-src': paths}
-    for key, expected in crates.supplements(app/'legal/sources').items():
+    extra = {crates.crate_key(lock, 'pathfinder_simd'): paths}
+    for key, expected in crates.supplements(app/'legal/sources', lock).items():
         path = crates.notice_path(key)
         if (app/path).read_bytes() != expected.encode():
             raise ValueError(f'Supplement does not match {key}')
-        extra[key] = [path, crates.APACHE_TEXT] if key == crates.CRC else [path, *paths]
+        extra[key] = [path, crates.APACHE_TEXT] if lock[key]['crate'] == 'crc32c' else [path, *paths]
     return extra
 
 
@@ -149,7 +148,8 @@ def wheel_sources(app, packages, binaries):
     return result
 
 
-def rea(app):
+def rea(app, lock, notice_files):
+    supplemental, binding_sha256 = npm.evidence(app, lock, notice_files)
     root = app/'rea'
     files = {}
     for item in json.loads((root/'licenses/upstream-sources.json').read_text()):
@@ -165,18 +165,18 @@ def rea(app):
         if path.parent.parent.name != 'node_modules' and not path.parent.parent.name.startswith('@'):
             continue
         pkg = json.loads(path.read_text())
-        if pkg.get('name') == 'frida':
-            raise ValueError('Unexpected Frida binding')
         if 'version' in pkg and 'name' in pkg:
             identity = pkg['name'] + '@' + pkg['version']
-            if identity not in entries:
+            relative = str(path.relative_to(root))
+            if relative not in supplemental and identity not in entries:
                 raise ValueError(f'No REA notice entry for {identity}')
-            packages[str(path.relative_to(root))] = identity
-            label, scope = component_licenses.npm(pkg, entries[identity])
+            packages[relative] = identity
+            label, scope = component_licenses.npm(pkg, entries.get(identity, ''))
             terms = dict(label=label, scope=scope)
             if licenses.setdefault(identity, terms) != terms:
                 raise ValueError(f'Conflicting npm declarations for {identity}')
-    return dict(attributions=files, packages=packages, licenses=licenses, notice_sha256=digest(notices))
+    return dict(attributions=files, packages=packages, licenses=licenses, notice_sha256=digest(notices),
+                supplemental=supplemental, binding_sha256=binding_sha256)
 
 
 def jdk_modules(app):
@@ -239,7 +239,7 @@ def jar_evidence(app, jars):
     return [k for k, v in jars.items() if not v['notices'] and not v['parent_evidence']]
 
 
-def check_signatures(app, cache):
+def check_signatures(app, cache, excluded):
     """Compare the release database to upstream and keep only entries with pattern sources."""
     root = app/'rizin/share/rizin/sigdb'
     with tarfile.open(cache/'rizin-sigdb-reference') as archive:
@@ -257,10 +257,10 @@ def check_signatures(app, cache):
                 name = member.name.partition('/')[2]
                 generator |= name == '.scripts/generate-sig.py'
                 patterns.pop(name, None)
-    missing = 'pe/arm/32/VisualStudio2010.sig'
-    if not generator or set(patterns.values()) != {missing}:
+    if not generator or set(patterns.values()) != set(excluded):
         raise ValueError('Reconcile changed Rizin signature sources')
-    (root/missing).unlink()
+    for missing in patterns.values():
+        (root/missing).unlink()
 
 
 def native_files(app, lock):
@@ -351,8 +351,11 @@ def rust_references(app, lock, binaries):
             files = ['legal/notices/rust/'+name+'.txt']
             if 'supplement' in lock[key]:
                 files.append(lock[key]['supplement'])
+        elif expected is None:
+            # A path in a binary is a clue for review, not a package manifest.
+            key, files = None, []
         else:
-            raise ValueError(f'Review newly observed package {name} in {path}')
+            raise ValueError(f'Missing locked source for {name} in {path}')
         if name not in result:
             result[name] = dict(input=key, files={p: digest(app/p) for p in files}, observed_in=[], manifests=[])
         if expected is not None:

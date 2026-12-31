@@ -1,4 +1,4 @@
-"""Keep attribution sources and their scope separate from redistribution approval."""
+"""Record license declarations and where to find their attribution texts."""
 import json
 import re
 
@@ -32,7 +32,7 @@ def npm(pkg, notice):
         if not isinstance(label, str) or not label.strip():
             raise ValueError('Invalid npm license declaration')
         return label, 'npm manifest'
-    if (pkg['name'], pkg['version']) == ('commander', '2.0.0') and all(
+    if pkg['name'] == 'commander' and all(
             token in notice for token in ('package/Readme.md', '(The MIT License)', 'Copyright (c) 2011 TJ Holowaychuk')):
         return 'MIT', 'upstream README in npm notices'
     raise ValueError(f"Review undeclared npm license for {pkg['name']}")

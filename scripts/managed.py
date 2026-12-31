@@ -82,9 +82,13 @@ def declaration(app, key, identity, lock):
         raise ValueError(f'NuGet identity mismatch for {identity}')
     element = xml.find('{*}license')
     notices = sorted(folder.iterdir())
-    # 1.3.8 uses a floating license URL. Retain the text from the matching tag.
-    if identity == 'K4os.Compression.LZ4/1.3.8' and element is None:
-        declared, extra = 'MIT', ['ilspy-k4os-license']
+    # Some archives only link to a floating license URL. Use the tagged text in the lock.
+    pin = lock[key]
+    if 'supplement' in pin:
+        extra = [pin['supplement']]
+        declared = pin.get('license') if element is None else element.text
+        if not declared or (element is not None and element.get('type') != 'expression'):
+            raise ValueError(f'Missing NuGet license for {identity}')
     else:
         if element is None or element.get('type') != 'expression' or not element.text:
             raise ValueError(f'Review NuGet license for {identity}')
@@ -97,14 +101,12 @@ def declaration(app, key, identity, lock):
             notices.append(app/'rea/licenses/Apache-2.0.txt')
         elif name.startswith('McMaster.'):
             extra = ['ilspy-mcmaster-license']
-        elif identity == 'Mono.Cecil/0.11.6':
-            extra = ['ilspy-cecil-license']
         elif name == 'Newtonsoft.Json' and (folder/'LICENSE.md').is_file():
             extra = []
         else:
             raise ValueError(f'Review supplemental notices for {identity}')
     repo = xml.find('{*}repository')
-    if extra and identity not in ('Mono.Cecil/0.11.6', 'K4os.Compression.LZ4/1.3.8'):
+    if extra and 'supplement' not in pin:
         if repo is None or repo.get('commit') not in lock[extra[0]]['url'].split('/'):
             raise ValueError(f'Review supplemental license revision for {identity}')
     notices.extend(app/'legal/notices'/name for name in extra)

@@ -20,7 +20,6 @@ AAPT2 = {
 }
 WHEEL_LOCKS = {'lzallright', 'pyperscan', 'cryptography', 'pydantic-core', 'unblob', 'zstandard'}
 REGISTRY = 'registry+https://github.com/rust-lang/crates.io-index'
-TINYZIP = '26cdbc441d5db08ac26bfbd7ba23557707d8524a'
 
 
 def install_text(source, target, pin):
@@ -59,16 +58,18 @@ def install_inputs(app, lock, cache):
 
     # The author supplies the SPDX declaration but no copyright line. Preserve
     # authorship evidence and the MIT conditions without inventing such a line.
-    files = crates.members(cache/'reference-tinyzip-0.4.0',
+    key, = [k for k, v in lock.items() if v.get('reference', '').startswith('tinyzip-') and 'revision' in v]
+    revision = lock[key]['revision']
+    files = crates.members(cache/key,
                            lambda path: path in {'.cargo_vcs_info.json', 'Cargo.toml'})
-    if (json.loads(files['.cargo_vcs_info.json'])['git']['sha1'] != TINYZIP or
+    if (json.loads(files['.cargo_vcs_info.json'])['git']['sha1'] != revision or
             tomllib.loads(files['Cargo.toml'].decode())['package']['license'] != 'MIT'):
         raise ValueError('Review the tinyzip attribution')
     terms = (app/'rea/licenses/MIT-template.txt').read_text()
     (folder/'tinyzip-MIT.txt').write_text(
-        'tinyzip 0.4.0\nMIT License\n\n'
+        f"{lock[key]['reference'].replace('-', ' ')}\nMIT License\n\n"
         'Author credited in the upstream Git history for this release — Ophir LOJKINE\n'
-        f'https://github.com/lovasoa/tinyzip/commits/{TINYZIP}/\n'
+        f'https://github.com/lovasoa/tinyzip/commits/{revision}/\n'
         'The crate declares MIT. Its archive contains no separate copyright notice.\n'
         'The following terms are reproduced from REA’s MIT template.\n\n'
         + terms[terms.index('Permission is hereby granted'):])
@@ -105,7 +106,7 @@ def build_manifests(app, lock):
         yield path, name, sha
 
 
-def validate_upstream(app, lock):
+def validate_upstream(app):
     folder = app/'legal/notices'
     bp = (folder/'aapt2-blueprint-notice').read_text()
     defaults = bp.split('name: "aapt2_defaults",', 1)[1].split('\n}', 1)[0]
@@ -115,21 +116,12 @@ def validate_upstream(app, lock):
         raise ValueError('Review the aapt2 static libraries')
     if 'android-16-release' not in (folder/'aapt2-build-notice').read_text():
         raise ValueError('Review the Apktool Android build branch')
-    projects = tomllib.loads((folder/'frida-deps-notice').read_text())
-    projects.pop('dependencies')
-    for name, dep in projects.items():
-        repo = dep['url'].removeprefix('https://github.com/').removesuffix('.git')
-        prefix = f'https://raw.githubusercontent.com/{repo}/{dep["version"]}/'
-        docs = [p for p in lock.values() if p.get('project') == name and p.get('notice_for') == 'Frida']
-        if not docs or any(not p['url'].startswith(prefix) for p in docs):
-            raise ValueError(f'Review Frida dependency notices for {name}')
-    return sorted(projects)
 
 
 def check(lock, files):
     expected = {'aapt2-'+suffix for suffix in AAPT2.values()}
     expected.update({'aapt2-darwin-clang-notice', 'aapt2-linux-clang-notice', 'aapt2-mingw-notice',
-                     'aapt2-build-notice', 'aapt2-blueprint-notice', 'frida-deps-notice',
+                     'aapt2-build-notice', 'aapt2-blueprint-notice', 'frida-ref-frida-COPYING-notice',
                      'reference-oxc-license', 'kuna-cargo-notice', 'wakaru-cargo-notice', 'yr-cargo-notice'})
     if expected - lock.keys():
         raise ValueError('Incomplete upstream license inputs')
