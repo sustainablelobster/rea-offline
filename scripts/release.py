@@ -6,6 +6,7 @@ import io
 import json
 import os
 import tarfile
+from zipfile import ZipFile
 
 from fetch import ROOT, digest
 
@@ -49,6 +50,10 @@ def tree_digest(root):
 # Select sources by the licenses of the shipped programs.
 # OpenJDK and JavaHelp use GPLv2 with the Classpath exception. debugfs is GPLv2.
 JAVA_SOURCES = ('jdk-src', 'javahelp-src')
+# The JavaHelp distribution includes separately licensed demos and documentation.
+JAVAHELP_BUILD = ('README.ant', 'javahelp_nbproject/', 'JSearchClient_nbproject/',
+                  'JSearchIndexer_nbproject/', 'jhMaster/GNUmakefile', 'jhMaster/JavaHelp/build/',
+                  'jhMaster/JavaHelp/javahelp/bin/', 'jhMaster/JavaHelp/src/')
 NATIVE_SOURCES = ('e2fsprogs',)
 
 
@@ -60,8 +65,14 @@ def source_files(cache, lock):
                 path = Path(member.name)
                 if path.is_absolute() or '..' in path.parts or not (member.isdir() or member.isfile()):
                     raise ValueError(f'Unexpected source member {member.name}')
+                if name == 'javahelp-src' and not member.name.partition('/')[2].startswith(JAVAHELP_BUILD):
+                    continue
                 if member.isfile():
                     yield member.name, member.mode, src.extractfile(member).read()
+    with ZipFile(cache/'ghidra') as ghidra:
+        license_file, = (n for n in ghidra.namelist() if n.partition('/')[2] ==
+                         'licenses/GPL_2_With_Classpath_Exception.txt')
+        yield 'JavaHelp-LICENSE.txt', 0o644, ghidra.read(license_file)
     for source in NATIVE_SOURCES:
         files = sorted(k for k, pin in lock.items() if pin.get('source') == source and 'package' not in pin)
         if not any(k.endswith('.dsc') for k in files):

@@ -7,6 +7,7 @@ import tarfile
 import tempfile
 import unittest
 from unittest.mock import patch
+from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import catalog
@@ -44,9 +45,13 @@ class ReleaseTests(unittest.TestCase):
     def test_gplv2_only_sources(self):
         cache = self.dist/'cache'
         cache.mkdir()
-        for name in ('jdk-src', 'javahelp-src'):
+        with ZipFile(cache/'ghidra', 'w') as ghidra:
+            ghidra.writestr('ghidra/licenses/GPL_2_With_Classpath_Exception.txt', b'license')
+        for name, path in [('jdk-src', 'build'), ('javahelp-src', 'javahelp_nbproject/build.xml')]:
             with tarfile.open(cache/name, 'w:gz') as tar:
-                script = tarfile.TarInfo(f'{name}/build')
+                if name == 'javahelp-src':
+                    tar.addfile(tarfile.TarInfo('javahelp-src/jhMaster/JavaHelp/demos/extra.jar'))
+                script = tarfile.TarInfo(f'{name}/{path}')
                 script.mode = 0o755
                 script.size = 3
                 tar.addfile(script, io.BytesIO(b'run'))
@@ -66,7 +71,8 @@ class ReleaseTests(unittest.TestCase):
         with tarfile.open(self.sources, 'r:xz') as tar:
             root = 'REA-GPLv2-only-sources/'
             self.assertEqual(set(tar.getnames()), {root+path for path in (
-                'javahelp-src/build', 'jdk-src/build', 'e2fsprogs/e2fsprogs_a.dsc',
+                'javahelp-src/javahelp_nbproject/build.xml', 'JavaHelp-LICENSE.txt',
+                'jdk-src/build', 'e2fsprogs/e2fsprogs_a.dsc',
                 'e2fsprogs/e2fsprogs_a.debian.tar.xz', 'e2fsprogs/e2fsprogs_a.orig.tar.gz')})
             member = tar.getmember(root+'jdk-src/build')
             self.assertEqual((member.mode, member.mtime, member.uid), (0o755, 42, 0))
