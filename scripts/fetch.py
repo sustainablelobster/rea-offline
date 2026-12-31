@@ -1,6 +1,7 @@
 """Fetch exactly the HTTPS resources named in the lock, or verify offline."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from fnmatch import fnmatchcase
 import hashlib
 import json
 import os
@@ -33,8 +34,12 @@ def check(name, entry, cache, offline):
         os.replace(part, path)
 
 
-def verify(cache, offline=True):
+def verify(cache, offline=True, only=None):
     lock = json.loads((ROOT / 'sources.json').read_text())
+    if only is not None:
+        lock = {k: v for k, v in lock.items() if fnmatchcase(k, only)}
+        if not lock:
+            raise ValueError(f'No locked inputs match {only!r}')
     if not offline:
         cache.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(max_workers=4 if offline else 8) as pool:
@@ -48,5 +53,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cache', type=Path, default=ROOT / 'tmp/cache')
     parser.add_argument('--offline', action='store_true')
+    parser.add_argument('--only', help='Fetch only input names matching this glob')
     opts = parser.parse_args()
-    print(f"Verified {len(verify(opts.cache, opts.offline))} pinned inputs")
+    print(f"Verified {len(verify(opts.cache, opts.offline, opts.only))} pinned inputs")

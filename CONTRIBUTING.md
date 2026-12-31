@@ -18,7 +18,7 @@ make audit
 ```
 
 `make fetch` downloads the pinned inputs. `make build` assembles the
-AppImage, source archive and reports offline in `dist/`. If you use Docker
+AppImage, GPLv2-only sources and reports offline in `dist/`. If you use Docker
 without a local Nix installation, [scripts/container-build.sh](scripts/container-build.sh)
 handles the fetch, build and unit tests. Then run `make smoke` and `make audit`.
 
@@ -41,8 +41,9 @@ Review dependency changes in the pull request, including
 - Check the URL and hash in [sources.json](sources.json), the tool's role in
   [inventory.json](inventory.json) and any new [upstream settings](discovery.json).
 - Check upstream redistribution terms and local patches. Preserve licenses
-  and notices in the AppImage. Include matching sources, patches and
-  [relinking instructions](packaging/RELINK.md) in `REA-sources.tar`.
+  and notices in the AppImage. Review the shipped files when updating the
+  [GPLv2-only source list](scripts/release.py) for `REA-GPLv2-only-sources.tar.xz`.
+  Check [source links and relinking instructions](packaging/RELINK.md).
 - Check `dist/sbom.json` and `dist/licensing.json` for unexpected components
   or missing notices.
 

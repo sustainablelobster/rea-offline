@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse
 import hashlib
+import io
 import json
 import os
 import tarfile
@@ -9,7 +10,8 @@ import tarfile
 from fetch import ROOT, digest
 
 IMAGE = 'REA-x86_64.AppImage'
-SOURCES = 'REA-sources.tar'
+SOURCE_ROOT = 'REA-GPLv2-only-sources'
+SOURCES = SOURCE_ROOT + '.tar.xz'
 LIMIT = 2**31
 PROJECT_FILES = ('LICENSE', 'NOTICE', 'inventory.json', 'discovery.json', 'sources.json',
                  'flake.lock', 'flake.nix')
@@ -44,40 +46,48 @@ def tree_digest(root):
     return result.hexdigest()
 
 
-def pack_sources(folder, output, epoch):
-    # Most inputs are already compressed. Keep their original bytes and names.
-    def normalize(member):
-        if not (member.isfile() or member.isdir()):
-            raise ValueError(f'Unexpected source member {member.name}')
-        member.uid = member.gid = 0
-        member.uname = member.gname = ''
-        member.mtime = epoch
-        member.mode = 0o755 if member.isdir() or member.mode & 0o111 else 0o644
-        return member
-
-    with tarfile.open(output, 'w', format=tarfile.GNU_FORMAT, dereference=True) as archive:
-        archive.add(folder, arcname='REA-sources', filter=normalize)
+# Select sources by the licenses of the shipped programs.
+# OpenJDK and JavaHelp use GPLv2 with the Classpath exception. debugfs is GPLv2.
+JAVA_SOURCES = ('jdk-src', 'javahelp-src')
+NATIVE_SOURCES = ('e2fsprogs',)
 
 
-def check_archive(archive, lock):
-    """Check the actual download against the pins and the packaging checkout."""
-    expected = {str(p.relative_to(ROOT)): digest(p) for p in project_files()}
-    for name, pin in lock.items():
-        if (name in ('nativeaot', 'upstream') or 'sdist' in pin or name.endswith('-src')
-                or ('source' in pin and 'package' not in pin)):
-            expected['sources/'+name] = pin['payload_sha256'] if name == 'yr-src' else pin['sha256']
-    with tarfile.open(archive) as tar:
-        for member in tar:
-            if member.isdir():
-                continue
-            path = str(Path(member.name).relative_to('REA-sources'))
-            if path.startswith(('firmware/sources/', 'ghidra/')):
-                continue  # Upstream trees from the Nix firmware build and verified Ghidra ZIP.
-            if not member.isfile() or expected.pop(path, None) != hashlib.file_digest(
-                    tar.extractfile(member), 'sha256').hexdigest():
-                raise ValueError(f'Unexpected source file {path}')
+def source_files(cache, lock):
+    """Expand gzip before XZ compression. Keep .dsc inputs byte-for-byte intact."""
+    for name in JAVA_SOURCES:
+        with tarfile.open(cache/name, 'r:gz') as src:
+            for member in src:
+                path = Path(member.name)
+                if path.is_absolute() or '..' in path.parts or not (member.isdir() or member.isfile()):
+                    raise ValueError(f'Unexpected source member {member.name}')
+                if member.isfile():
+                    yield member.name, member.mode, src.extractfile(member).read()
+    for source in NATIVE_SOURCES:
+        files = sorted(k for k, pin in lock.items() if pin.get('source') == source and 'package' not in pin)
+        if not any(k.endswith('.dsc') for k in files):
+            raise ValueError(f'Missing source descriptor for {source}')
+        for name in files:
+            yield f'{source}/{name}', 0o644, (cache/name).read_bytes()
+
+
+def pack_sources(cache, lock, output, epoch):
+    """Write only the reviewed inputs from the verified cache."""
+    expected = {}
+    with tarfile.open(output, 'w:xz', format=tarfile.GNU_FORMAT) as archive:
+        for name, mode, data in source_files(cache, lock):
+            member = tarfile.TarInfo(f'{SOURCE_ROOT}/{name}')
+            member.mtime = epoch
+            member.mode = 0o755 if mode & 0o111 else 0o644
+            member.size = len(data)
+            archive.addfile(member, io.BytesIO(data))
+            expected[member.name] = hashlib.sha256(data).digest()
+    with tarfile.open(output, 'r:xz') as archive:
+        for member in archive:
+            if not member.isfile() or expected.pop(member.name, None) != hashlib.file_digest(
+                    archive.extractfile(member), 'sha256').digest():
+                raise ValueError(f'Unexpected source file {member.name}')
     if expected:
-        raise ValueError(f'Missing sources: {sorted(expected)}')
+        raise ValueError(f'Missing source file {next(iter(expected))}')
 
 
 def verify(directory):
@@ -89,7 +99,7 @@ def verify(directory):
     if (directory/'SHA256SUMS').read_text() != f'{digest(directory/IMAGE)}  {IMAGE}\n':
         raise ValueError('Image does not match SHA256SUMS')
     report = json.loads((directory/'licensing.json').read_text())
-    if digest(directory/SOURCES) != report['sources_sha256']:
+    if report['sources_file'] != SOURCES or digest(directory/SOURCES) != report['sources_sha256']:
         raise ValueError('Source archive does not match the licensing report')
 
 

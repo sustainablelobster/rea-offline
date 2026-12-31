@@ -8,7 +8,6 @@ import shutil
 import struct
 import subprocess
 import sys
-import tarfile
 import tempfile
 import unittest
 import zlib
@@ -187,22 +186,13 @@ class PackageTests(unittest.TestCase):
             for key in ('external', 'verification_tools', 'upstream_credits'):
                 self.assertEqual(refreshed[key], self.inventory[key])
 
-    def test_yr_refresh_hashes_only_build_materials_for_payload(self):
-        def pin(version, fixture):
-            buffer = io.BytesIO()
-            with tarfile.open(fileobj=buffer, mode='w') as archive:
-                for name, raw in [('Cargo.lock', version), ('lib/tests/testdata/input', fixture)]:
-                    member = tarfile.TarInfo('yr/'+name)
-                    member.size = len(raw)
-                    archive.addfile(member, io.BytesIO(raw))
-            with patch.object(providers, 'get', return_value=buffer.getvalue()):
-                return providers.pin_yr_source('https://example.org/yr')
-
-        first = pin(b'v1', b'foo')
-        second = pin(b'v1', b'bar')
-        self.assertNotEqual(first['sha256'], second['sha256'])
-        self.assertEqual(first['payload_sha256'], second['payload_sha256'])
-        self.assertNotEqual(first['payload_sha256'], pin(b'v2', b'bar')['payload_sha256'])
+    def test_fetch_only_matching_sources(self):
+        with patch.object(fetch, 'check') as check:
+            selected = fetch.verify(Path('cache'), only='rizin*-src')
+            self.assertEqual(set(selected), {'rizin-src', 'rizin-sigdb-src'})
+            self.assertEqual({call.args[0] for call in check.call_args_list}, set(selected))
+            with self.assertRaisesRegex(ValueError, 'No locked inputs'):
+                fetch.verify(Path('cache'), only='absent-*')
 
     def test_classify_every_upstream_credit_once(self):
         discovery = json.loads((fetch.ROOT/'discovery.json').read_text())

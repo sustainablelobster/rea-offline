@@ -1220,6 +1220,14 @@
     "version": "50.0.2",
     "wheel": "cryptography"
   },
+  "csframework-base-src": {
+    "sha256": "45e087c0509142ff147fe76726358541d4b8e680924ee621e03daa78eb2dd3e7",
+    "url": "https://codeload.github.com/unsound/catacombaeframework/tar.gz/45cc9ed1f46b204591bafd5a70dc49669c6bef26"
+  },
+  "csframework-src": {
+    "sha256": "d1a4b86224a600045ece0345185b104b93c25bacf7ece577b5607f41db3f17c8",
+    "url": "https://codeload.github.com/unsound/catacombaeframework/tar.gz/8dbaf32bb4090ad5a31801a7be29521501b53600"
+  },
   "curl_7.81.0-1ubuntu1.33.debian.tar.xz": {
     "sha256": "d0c370b054adb1e0f2d4d519608a662fb5ffc334321cc7230ef8d4246c612080",
     "source": "curl",
@@ -2539,6 +2547,10 @@
     "url": "https://archive.ubuntu.com/ubuntu/pool/main/j/jansson/jansson_2.13.1.orig.tar.gz",
     "version": "2.13.1-1.1build3"
   },
+  "javahelp-src": {
+    "sha256": "f72641b8b602c9f740ce0f4e8e3c41e68f2a1e24bd9c67b38ea69b8afce93c02",
+    "url": "https://codeload.github.com/javaee/javahelp/tar.gz/refs/tags/2.0_05"
+  },
   "jdk": {
     "sha256": "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0",
     "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz"
@@ -2553,6 +2565,10 @@
     "url": "https://files.pythonhosted.org/packages/f4/a2/e4d62bcd0f5d610a7eb7f89957b3f7d5e1c7efb725d2c375a3d0784c706c/jefferson-0.4.8-py3-none-any.whl",
     "version": "0.4.8",
     "wheel": "jefferson"
+  },
+  "jgrapht-src": {
+    "sha256": "bc75c653501265e409afa2f19db089188da297483a3575ae3ad5758eca813105",
+    "url": "https://codeload.github.com/jgrapht/jgrapht/tar.gz/refs/tags/jgrapht-1.5.1"
   },
   "keyutils_1.6.1-2ubuntu3.debian.tar.xz": {
     "sha256": "e9e8992edcc28599fb59ca1dc9ecbfb6b35175fb712f86b13bf4dc35397631f9",
@@ -12525,7 +12541,6 @@
     "url": "https://raw.githubusercontent.com/VirusTotal/yara-x/v1.25.0/LICENSE"
   },
   "yr-src": {
-    "payload_sha256": "842467709d42611d7ec99ba908e603bfda69ece03a65fc08b49fac0f9de2381a",
     "sha256": "4ecb118f9b6d2bef8123bb553d4d8f0c46ae2b43c24a5607521f5904cc55a624",
     "url": "https://codeload.github.com/VirusTotal/yara-x/tar.gz/refs/tags/v1.25.0"
   },

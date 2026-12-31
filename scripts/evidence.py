@@ -400,17 +400,6 @@ def firmware_links(app):
     return result
 
 
-def yr_sources(archive, target):
-    """Retain the Cargo workspace and build scripts, excluding binary fixtures and web assets."""
-    with tarfile.open(archive) as src, tarfile.open(target, 'w', format=tarfile.GNU_FORMAT) as out:
-        for member in src:
-            path = member.name.partition('/')[2]
-            if (not member.isfile() or path.startswith(('site/', 'playground/', 'ls/editors/'))
-                    or '/testdata/' in path or '/fixtures/' in path):
-                continue
-            out.addfile(member, src.extractfile(member))
-
-
 def wheel_notices(app, lock, cache):
     for pkg, suffix, filename in [('lz4', '/lz4libs/lz4.h', 'lz4-header'), ('zstandard', '/zstd/LICENSE', 'zstd-license')]:
         key, = (k for k, v in lock.items() if v.get('sdist') == pkg)

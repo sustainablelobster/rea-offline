@@ -4,10 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import tempfile
 
-import evidence
-from fetch import ROOT, digest
+from fetch import ROOT
 from update import get
 
 
@@ -22,14 +20,6 @@ def newer(old, observed):
 
 def pin(url):
     return {'url': url, 'sha256': hashlib.sha256(get(url)).hexdigest()}
-
-
-def pin_yr_source(url):
-    with tempfile.TemporaryDirectory() as folder:
-        source, subset = Path(folder)/'archive', Path(folder)/'src.tar'
-        source.write_bytes(get(url))
-        evidence.yr_sources(source, subset)
-        return dict(url=url, sha256=digest(source), payload_sha256=digest(subset))
 
 
 def propose(folder):
@@ -69,7 +59,7 @@ def propose(folder):
                 if 'yr-cargo-notice' in lock:
                     cargo = lock['yr-cargo-notice']
                     cargo.update(pin(cargo['url'].replace(old, version)))
-                lock['yr-src'] = pin_yr_source(lock['yr-src']['url'].replace(old, version))
+                lock['yr-src'] = pin(lock['yr-src']['url'].replace(old, version))
             key = name + '-license'
             lock[key] = pin(lock[key]['url'].replace(old, version))
         print(f"{name}: {old} -> {version}")

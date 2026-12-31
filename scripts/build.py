@@ -179,11 +179,10 @@ def nativeaot(cache, app, work):
         '--date=2025-01-01T00:00:00Z', '-C', classes, '.')
 
 
-def extras(cache, app, source_root):
+def extras(cache, app):
     bundle = Path(os.environ['REA_FIRMWARE_BUNDLE'])
     shutil.copytree(bundle, app/'firmware', copy_function=shutil.copyfile,
                     ignore=shutil.ignore_patterns('sources'))
-    shutil.copytree(bundle/'sources', source_root/'firmware/sources', copy_function=shutil.copyfile)
     notices.firmware_licenses(bundle/'sources', app/'legal/notices/firmware')
     manifest = json.loads((bundle/'manifest.json').read_text())
     version, = [p['version'] for p in crates.graph(bundle/'bin/binwalk') if p.get('root')]
@@ -196,8 +195,6 @@ def extras(cache, app, source_root):
     for name in ('unblob', 'jefferson', 'ubireader_extract_files', 'ubireader_extract_images'):
         copy(ROOT/'packaging/unblob', app/'bin'/name, True)
     (app/'native/bin/7z.so').symlink_to('../lib/7z.so')
-    for key in ('upstream', 'nativeaot'):
-        copy(cache/key, source_root/'sources'/key)
     for key, files in [('ghidra-src', ['NOTICE']), ('binwalk-src', ['LICENSE']),
                        ('runtime-src', ['LICENSE']), ('runtime-musl-src', ['COPYRIGHT']),
                        ('runtime-zlib-src', ['LICENSE', 'zlib.h']), ('runtime-zstd-src', ['LICENSE', 'COPYING']),
@@ -214,8 +211,7 @@ def extras(cache, app, source_root):
 
 
 def jdk_member(path):
-    # Keep the runtime modules, compiler and legal tree together. The full
-    # matching JDK source archive is supplied in the source download.
+    # Keep the runtime modules, compiler and legal tree together.
     name = path.partition('/')[2]
     return (name in ('NOTICE', 'LICENSE', 'release')
             or name in {f'bin/{cmd}' for cmd in JDK_COMMANDS}
@@ -224,9 +220,8 @@ def jdk_member(path):
                 and not name.startswith('lib/server/classes_')))
 
 
-def headless_ghidra(cache, app, source_root):
-    # Keep cross-target processor definitions, the native Linux decompiler
-    # and move source bundles and the BSim server build kit to the source download.
+def headless_ghidra(cache, app):
+    # Keep cross-target processor definitions and the native Linux decompiler.
     run('unzip', '-qq', cache / 'ghidra', '-x', '*/os/win_*', '*/os/mac_*',
         '*.bat', '*/docs/GhidraClass/*', '*/docs/ghidra_stubs/*', '*/pypkg/dist/*', '-d', app)
     (distribution,) = app.glob('ghidra_*')
@@ -244,13 +239,13 @@ def headless_ghidra(cache, app, source_root):
     for pattern in ('**/*-src.zip', 'Ghidra/Features/BSim/support', 'Ghidra/Features/*/src',
                     'GPL/*/src', '**/*.gradle'):
         for path in sorted(ghidra.glob(pattern)):
-            dest = source_root/path.relative_to(app)
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            path.rename(dest)
+            if path.is_dir():
+                shutil.rmtree(path)
+            else:
+                path.unlink()
 
 
-def assemble(cache, lock, app, work, source_root):
-    sources = source_root/'sources'
+def assemble(cache, lock, app, work):
     inventory = json.loads((ROOT / 'inventory.json').read_text())
     check_scope(lock, inventory)
     app.mkdir()
@@ -278,7 +273,7 @@ def assemble(cache, lock, app, work, source_root):
     unpack(cache / 'wabt', app / 'wabt', select=lambda n: n.partition('/')[2] in wabt)
     for name in ['apktool', 'jadx-mcp']:
         copy(cache / name, app / (name + '.jar'))
-    headless_ghidra(cache, app, source_root)
+    headless_ghidra(cache, app)
     nativeaot(cache, app, work)
     unzip(cache / 'ilspycmd', work / 'ilspy')
     shutil.copytree(work / 'ilspy/tools/net10.0/any', app / 'ilspy')
@@ -289,19 +284,12 @@ def assemble(cache, lock, app, work, source_root):
            select=lambda n: n == 'bin/rizin' or n.startswith('share/rizin/'))
     evidence.check_signatures(app, cache, lock['rizin-sigdb-reference']['excluded'])
     native_files = native(cache, lock, app, work)
-    extras(cache, app, source_root)
+    extras(cache, app)
     for name, entry in lock.items():
         if 'wheel' in entry:
             unzip(cache / name, app / 'native/wheels')
         elif name.endswith(('-license', '-notice')):
             notices.install_text(cache/name, app/'legal/notices'/name, entry)
-        elif name == 'yr-src':
-            output = sources/name
-            evidence.yr_sources(cache/name, output)
-            if digest(output) != entry['payload_sha256']:
-                raise ValueError('Review changed YARA-X source subset')
-        elif 'sdist' in entry or name.endswith('-src') or ('source' in entry and 'package' not in entry):
-            copy(cache / name, sources / name)
 
     android.install(app, lock, cache)
     frozen.install(app, lock, cache)
@@ -309,7 +297,7 @@ def assemble(cache, lock, app, work, source_root):
     evidence.rust_notices(cache, lock, app)
     evidence.wheel_notices(app, lock, cache)
     managed.install_notices(app, lock, cache)
-    notices.crate_licenses(sources, lock, app)
+    notices.crate_licenses(cache, lock, app)
 
     for launcher in (app/'native/wheels/setuptools').glob('*.exe'):
         launcher.unlink()
@@ -322,12 +310,10 @@ def assemble(cache, lock, app, work, source_root):
     check_credits(inventory, discovery)
     if discovery != json.loads((ROOT / 'discovery.json').read_text()):
         raise ValueError('Review updated upstream dependencies and refresh discovery.json')
-    reviewed = licensing(lock, app, sources, native_files)
+    reviewed = licensing(lock, app, cache, native_files)
     sbom = app/'legal/sbom.json'
     sbom.write_text(json.dumps(report(lock, inventory, app, reviewed), sort_keys=True, indent=2)+'\n')
     reviewed['sbom_sha256'] = digest(sbom)
-    for path in release.project_files():
-        copy(path, source_root/path.relative_to(ROOT), bool(path.stat().st_mode & 0o111))
     for f in app.rglob('*'):
         if not f.is_symlink():
             f.chmod(0o755 if f.is_dir() or f.stat().st_mode & 0o111 else 0o644)
@@ -364,12 +350,10 @@ def main():
     opts.out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=opts.work) as folder:
         app = Path(folder).resolve() / 'AppDir'
-        source_root = app.parent/'REA-sources'
-        reviewed = assemble(opts.cache, lock, app, app.parent, source_root)
+        reviewed = assemble(opts.cache, lock, app, app.parent)
         archive = opts.out/release.SOURCES
-        release.pack_sources(source_root, archive, EPOCH)
-        release.check_archive(archive, lock)
-        reviewed['sources_sha256'] = digest(archive)
+        release.pack_sources(opts.cache, lock, archive, EPOCH)
+        reviewed.update(sources_file=release.SOURCES, sources_sha256=digest(archive))
         (opts.out/'licensing.json').write_text(json.dumps(reviewed, sort_keys=True, indent=2)+'\n')
         last = opts.work / 'AppDir'
         if last.is_dir():

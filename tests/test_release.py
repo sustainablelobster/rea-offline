@@ -23,7 +23,8 @@ class ReleaseTests(unittest.TestCase):
         self.image.write_bytes(b'image')
         self.sources = self.dist/release.SOURCES
         self.sources.write_bytes(b'archive')
-        (self.dist/'licensing.json').write_text(json.dumps({'sources_sha256': digest(self.sources)}))
+        (self.dist/'licensing.json').write_text(json.dumps(
+            {'sources_file': release.SOURCES, 'sources_sha256': digest(self.sources)}))
         (self.dist/'SHA256SUMS').write_text(f'{digest(self.image)}  {release.IMAGE}\n')
 
     def test_release_integrity(self):
@@ -40,40 +41,45 @@ class ReleaseTests(unittest.TestCase):
         with redirect_stdout(io.StringIO()), patch.object(release, 'LIMIT', 7), self.assertRaises(ValueError):
             release.verify(self.dist)
 
-    def test_reproducible_sources(self):
-        root = self.dist/'inputs'
-        root.mkdir()
-        script = root/'relink.sh'
-        script.write_bytes(b'example')
-        script.chmod(0o755)
-        release.pack_sources(root, self.sources, 42)
+    def test_gplv2_only_sources(self):
+        cache = self.dist/'cache'
+        cache.mkdir()
+        for name in ('jdk-src', 'javahelp-src'):
+            with tarfile.open(cache/name, 'w:gz') as tar:
+                script = tarfile.TarInfo(f'{name}/build')
+                script.mode = 0o755
+                script.size = 3
+                tar.addfile(script, io.BytesIO(b'run'))
+        lock = {}
+        for file in ('e2fsprogs_a.dsc', 'e2fsprogs_a.debian.tar.xz', 'e2fsprogs_a.orig.tar.gz'):
+            (cache/file).write_bytes(file.encode())
+            lock[file] = {'source': 'e2fsprogs'}
+        # Unrelated pins need no files here, including the native binary itself.
+        lock.update({'e2fsprogs.deb': {'source': 'e2fsprogs', 'package': 'e2fsprogs'},
+                     'wireshark_v.dsc': {'source': 'wireshark'}, 'runtime-libfuse-src': {},
+                     'rizin-sigdb-src': {}, 'wheel.tar.gz': {'sdist': 'wheel'}})
+        release.pack_sources(cache, lock, self.sources, 42)
         first = digest(self.sources)
-        script.touch()
-        script.chmod(0o555)
-        release.pack_sources(root, self.sources, 42)
-        self.assertEqual(digest(self.sources), first)
-        with tarfile.open(self.sources) as tar:
-            member = tar.getmember('REA-sources/relink.sh')
+        (cache/'jdk-src').touch()
+        release.pack_sources(cache, lock, self.sources, 42)
+        self.assertEqual(first, digest(self.sources))
+        with tarfile.open(self.sources, 'r:xz') as tar:
+            root = 'REA-GPLv2-only-sources/'
+            self.assertEqual(set(tar.getnames()), {root+path for path in (
+                'javahelp-src/build', 'jdk-src/build', 'e2fsprogs/e2fsprogs_a.dsc',
+                'e2fsprogs/e2fsprogs_a.debian.tar.xz', 'e2fsprogs/e2fsprogs_a.orig.tar.gz')})
+            member = tar.getmember(root+'jdk-src/build')
             self.assertEqual((member.mode, member.mtime, member.uid), (0o755, 42, 0))
-            self.assertEqual(tar.extractfile(member).read(), b'example')
+            self.assertEqual(tar.extractfile(member).read(), b'run')
+        del lock['e2fsprogs_a.dsc']
+        with self.assertRaisesRegex(ValueError, 'Missing source descriptor'):
+            release.pack_sources(cache, lock, self.sources, 42)
 
-    def test_source_download_matches_pins(self):
-        root = self.dist/'inputs'
-        (root/'sources').mkdir(parents=True)
-        source = root/'sources/example-src'
-        source.write_bytes(b'upstream')
-        lock = {source.name: {'sha256': digest(source)}}
-        with patch.object(release, 'project_files', return_value=[]):
-            release.pack_sources(root, self.sources, 42)
-            release.check_archive(self.sources, lock)
-            source.write_bytes(b'wrong')
-            release.pack_sources(root, self.sources, 42)
-            with self.assertRaisesRegex(ValueError, 'Unexpected source'):
-                release.check_archive(self.sources, lock)
-            source.unlink()
-            release.pack_sources(root, self.sources, 42)
-            with self.assertRaisesRegex(ValueError, 'Missing sources'):
-                release.check_archive(self.sources, lock)
+    def test_reject_unsafe_source_path(self):
+        with tarfile.open(self.dist/'jdk-src', 'w:gz') as tar:
+            tar.addfile(tarfile.TarInfo('../escape'))
+        with self.assertRaisesRegex(ValueError, 'Unexpected source member'):
+            release.pack_sources(self.dist, {}, self.sources, 42)
 
     def test_runtime_digest(self):
         original = release.tree_digest(self.dist)

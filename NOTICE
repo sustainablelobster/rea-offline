@@ -3,8 +3,9 @@ REA Offline
 The original packaging code is licensed under the Apache License, Version 2.0.
 Third-party software retains its own licenses. See legal/notices, the license
 files shipped with each component and native/share/common-licenses in the
-AppImage. The matching GitHub release provides REA-sources.tar with sources,
-patches, build recipes and relinking instructions in packaging/RELINK.md.
+AppImage. The matching GitHub release provides REA-GPLv2-only-sources.tar.xz.
+See sources.json for upstream downloads and packaging/RELINK.md for patches,
+build recipes and relinking instructions at the same tag.
 
 The AppImage runtime uses libfuse under LGPL 2.1. You may modify the library,
 relink the runtime and reverse engineer it to debug those modifications.

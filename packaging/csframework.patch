@@ -1,0 +1,15 @@
+--- a/src/base/java/org/catacombae/io/ReadableConcatenatedStream.java
++++ b/src/base/java/org/catacombae/io/ReadableConcatenatedStream.java
+@@ -54,0 +55 @@
++        seek(0);
+@@ -84 +85,9 @@
+-            long bytesLeftInFile = currentPart.length - (currentPart.file.getFilePointer() - currentPart.startOffset);
++            long position = currentPart.file.getFilePointer();
++            if (position < currentPart.startOffset) {
++                position = currentPart.startOffset;
++                currentPart.file.seek(position);
++            } else if (position > currentPart.startOffset + currentPart.length) {
++                position = currentPart.startOffset + currentPart.length;
++                currentPart.file.seek(position);
++            }
++            long bytesLeftInFile = currentPart.length - (position - currentPart.startOffset);
