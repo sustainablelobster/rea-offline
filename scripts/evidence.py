@@ -9,6 +9,7 @@ import subprocess
 import tarfile
 import tomllib
 
+import component_licenses
 import crates
 from fetch import digest
 
@@ -113,6 +114,40 @@ def wheel_binaries(app, lock):
     return result
 
 
+def wheel_sources(app, packages, binaries):
+    """Source-level leads only. A Cargo lock can also describe tests and other platforms."""
+    result = {}
+    for key in sorted({row['wheel'] for row in binaries.values()}):
+        result[key] = {}
+        for name in packages[key]['sources']:
+            notices, locks, submodules, headers = {}, {}, {}, {}
+            with tarfile.open(app/'legal/sources'/name) as archive:
+                for member in archive:
+                    if not member.isfile():
+                        continue
+                    path = member.name
+                    base = Path(path).name
+                    if base == 'Cargo.lock':
+                        raw = archive.extractfile(member).read()
+                        packages_in_lock = tomllib.loads(raw.decode())['package']
+                        locks[path] = [{k: pkg[k] for k in ('name', 'version', 'source', 'checksum') if k in pkg}
+                                       for pkg in packages_in_lock]
+                    elif base == '.gitmodules':
+                        text = archive.extractfile(member).read().decode()
+                        submodules[path] = re.findall(r'^\s*url\s*=\s*(.+)$', text, re.M)
+                    elif base in ('lz4.h', 'zstd.h'):
+                        text = archive.extractfile(member).read().decode()
+                        prefix = base.split('.')[0].upper()
+                        fields = dict(re.findall(r'#\s*define\s+' + prefix +
+                                                 r'_VERSION_(MAJOR|MINOR|RELEASE)\s+(\d+)', text))
+                        headers[path] = '.'.join(fields[f] for f in ('MAJOR', 'MINOR', 'RELEASE'))
+                    elif re.match(r'(licen[cs]e|copying|copyright|notice)\b', base, re.I):
+                        notices[path] = hashlib.file_digest(archive.extractfile(member), 'sha256').hexdigest()
+            result[key][name] = dict(notices=notices, cargo_locks=locks, submodules=submodules,
+                                     header_versions=headers)
+    return result
+
+
 def rea(app):
     root = app/'rea'
     files = {}
@@ -121,19 +156,39 @@ def rea(app):
         if not path.resolve().is_relative_to(root.resolve()) or digest(path) != item['sha256']:
             raise ValueError(f'Changed REA attribution {path}')
         files[item['file']] = item['sha256']
-    notices = (root/'licenses/npm-runtime-notices.txt').read_text()
-    entries = set(re.findall(r'^===== (.+) =====$', notices, re.M))
-    packages = {}
+    notices = app/component_licenses.NPM_TERMS
+    sections = re.split(r'^===== (.+) =====$', notices.read_text(), flags=re.M)
+    entries = dict(zip(sections[1::2], sections[2::2]))
+    packages, licenses = {}, {}
     for path in sorted((root/'node_modules').rglob('package.json')):
         if path.parent.parent.name != 'node_modules' and not path.parent.parent.name.startswith('@'):
             continue
         pkg = json.loads(path.read_text())
+        if pkg.get('name') == 'frida':
+            raise ValueError('Unexpected Frida binding')
         if 'version' in pkg and 'name' in pkg:
             identity = pkg['name'] + '@' + pkg['version']
             if identity not in entries:
                 raise ValueError(f'No REA notice entry for {identity}')
             packages[str(path.relative_to(root))] = identity
-    return dict(attributions=files, packages=packages, notice_sha256=digest(root/'licenses/npm-runtime-notices.txt'))
+            label, scope = component_licenses.npm(pkg, entries[identity])
+            terms = dict(label=label, scope=scope)
+            if licenses.setdefault(identity, terms) != terms:
+                raise ValueError(f'Conflicting npm declarations for {identity}')
+    return dict(attributions=files, packages=packages, licenses=licenses, notice_sha256=digest(notices))
+
+
+def jdk_modules(app):
+    root = app/'jdk/legal'
+    modules, = re.findall(r'^MODULES="([^"]+)"$', (app/'jdk/release').read_text(), re.M)
+    if set(modules.split()) != {p.name for p in root.iterdir()}:
+        raise ValueError('Review JDK module notices')
+    result = {}
+    for name in modules.split():
+        if not (root/name/'LICENSE').is_file():
+            raise ValueError(f'Missing JDK license for {name}')
+        result[name] = sorted(str(p.relative_to(app)) for p in (root/name).rglob('*') if p.is_file())
+    return result
 
 
 def jar_evidence(app, jars):
@@ -178,4 +233,6 @@ def jar_evidence(app, jars):
                 if module.is_file():
                     evidence.append(module)
         record['parent_evidence'] = {str(p.relative_to(app)): digest(p) for p in evidence}
+        if file.is_relative_to(ghidra):
+            record['license_label'], record['license_scope'] = component_licenses.ghidra(app, file, record)
     return [k for k, v in jars.items() if not v['notices'] and not v['parent_evidence']]

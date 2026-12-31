@@ -88,6 +88,7 @@
   },
   "native": "sources.json",
   "external": {
+    "Frida": "The optional 17.31.1 Node binding and native libraries are excluded. Original binding and prebuild notices remain unresolved. REA's adapter and upstream licensing supplements remain included.",
     "IDA and Hex-Rays": "Vendor application and license required. No redistribution grant established.",
     "Hopper": "No redistribution grant established for the vendor installer.",
     "JEB": "Requires a licensed, caller-operated JEB MCP service.",
@@ -109,12 +110,14 @@
     "pwndbg": "The 2026.09.15 adapter uses a caller-supplied checkout and virtual environment. Its frozen graph selects pwntools 4.14.1 and Unicorn 2.1.4, incompatible with the ELF profile."
   },
   "pending": {
-    "Frida": "Optional 17.31.1 Node binding excluded pending original binding and native component notices. The upstream licensing supplements remain included.",
-    "Binwalk": "Review attribution for all 102 locked Rust dependencies, including the verified supplemental texts, and verify embedded native components.",
-    "Unblob": "Verify statically linked code and nested third-party source coverage in the native wheels, including LIEF.",
+    "Binwalk and firmware": "All 102 Rust source archives have notice evidence. Review its sufficiency, native code in the crates and the other firmware packages.",
+    "Unblob": "Reconcile the 14 shared objects in 11 wheels with their actual static dependencies, including LIEF, compression libraries and pyperscan submodules. Cargo locks include build-only candidates.",
     "AppImage runtime": "Review Alpine patch revisions and any remaining static dependencies and relinking requirements against release build provenance.",
     "REA notices": "Original notices remain incomplete for clean-git-ref, minimisted and the LZMA package family. Verify attribution separately from the preserved templates.",
-    "Component review": "Review parent license evidence, JAR contents, the JDK, .NET, native packages, runtime distributions and nested components before distribution."
+    "Native packages": "Check file-specific terms, distribution patches and build materials against the binaries retained from the 141 packages.",
+    "Ghidra, JDK and Android": "Review nested JAR contents, including JADX, Ghidra native components and JDK third-party notices. Parent licenses alone cannot settle these.",
+    "ILSpy and .NET": "Review the matched NuGet and project notices, .NET runtime third-party notices and source obligations for nested components.",
+    "Other providers": "Check bundled code, source and attribution for remaining providers, including Node, Rizin, mitmdump, JavaScript native extensions and standalone tools."
   },
   "upstream_credits": {
     "bundled": [

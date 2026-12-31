@@ -6,8 +6,10 @@ from pathlib import Path
 import re
 import tarfile
 
+import component_licenses as terms
 import crates
 import evidence
+import managed
 from fetch import ROOT, digest
 
 HOST_SETTINGS = {
@@ -18,7 +20,7 @@ HOST_SETTINGS = {
     'REA_CUTTER_BRIDGE_DIR', 'REA_DARWIN_SWIFTC_PATH', 'REA_ESP_IDF_PATH', 'REA_IDA_MCP_CONFIG',
 }
 EXCLUDED_COMMANDS = {
-    'agent-env', 'docker', 'chrome', 'chromium', 'chromedriver', 'firefox', 'cutter',
+    'agent-env', 'docker', 'chrome', 'chromium', 'chromedriver', 'firefox', 'cutter', 'frida',
     'jadx', 'jadx-gui', 'npm', 'npx', 'corepack', 'xprop', 'dconf', 'dtc', 'mke2fs',
 }
 WABT_COMMANDS = {'wasm-validate', 'wasm-objdump', 'wasm2wat'}
@@ -84,7 +86,7 @@ def check_payload(app):
     from zipfile import ZipFile
     for name in ('agent', 'desktop', 'chromium', 'cutter', 'jadx', 'node/lib', 'node/include',
                  'jdk/include', 'jdk/lib/src.zip', 'jdk/jmods', 'wabt/include', 'wabt/lib',
-                 'rea/native/windows', 'ghidra/docker', 'ghidra/ghidraRun', 'ghidra/Extensions',
+                 'rea/native/windows', 'rea/node_modules/frida', 'ghidra/docker', 'ghidra/ghidraRun', 'ghidra/Extensions',
                  'ghidra/server', 'ghidra/Ghidra/Features/GhidraServer'):
         if (app/name).exists():
             raise ValueError(f'Unexpected payload {name}')
@@ -95,7 +97,8 @@ def check_payload(app):
         parts = path.relative_to(app).parts
         if parts[0] == 'legal' or parts[:2] == ('firmware', 'sources'):
             continue
-        if path.suffix.lower() in ('.exe', '.dylib', '.whl', '.bat'):
+        if (path.suffix.lower() in ('.exe', '.dylib', '.whl', '.bat', '.nupkg')
+                or re.search(r'^(lib)?frida.*\.(node|so)(\.|$)', path.name, re.I)):
             raise ValueError(f'Unexpected platform file {path}')
         if path.name.lower() in EXCLUDED_COMMANDS and path.is_file() and path.stat().st_mode & 0o111:
             raise ValueError(f'Unexpected executable {path}')
@@ -122,20 +125,23 @@ def report(lock, inventory, app, evidence_report):
             hashes=[{'alg': 'SHA-256', 'content': lock[name]['sha256']}]))
     for name, entry in lock.items():
         if 'wheel' in entry:
+            row = evidence_report['packages'][name]
             components.append(dict(type='library', name=entry['wheel'], version=entry['version'],
-                licenses=[{'license': {'name': evidence_report['packages'][name]['declared']}}],
+                licenses=terms.names([row['declared']]), properties=terms.properties(row['scope'], row['notices']),
                 hashes=[{'alg': 'SHA-256', 'content': entry['sha256']}]))
         if 'package' in entry:
+            row = evidence_report['packages'][name]
             components.append(dict(type='library', name=entry['package'], version=entry['version'],
+                licenses=terms.names(row['labels']), properties=terms.properties(row['scope'], [row['notice']]),
                 hashes=[{'alg': 'SHA-256', 'content': entry['sha256']}]))
     components.append(dict(type='library', name='jadx-core', version=jadx_version(lock),
                            licenses=[{'license': {'id': 'Apache-2.0'}}]))
-    for path in sorted((app/'rea/node_modules').rglob('package.json')):
-        if path.parent.parent.name != 'node_modules' and not path.parent.parent.name.startswith('@'):
-            continue
-        pkg = json.loads(path.read_text())
-        if 'version' in pkg and 'name' in pkg:
-            components.append(dict(type='library', name=pkg['name'], version=pkg['version']))
+    for path, identity in evidence_report['rea']['packages'].items():
+        name, version = identity.rsplit('@', 1)
+        row = evidence_report['rea']['licenses'][identity]
+        components.append(dict(type='library', name=name, version=version,
+            licenses=terms.names([row['label']]),
+            properties=terms.properties(row['scope'], [terms.NPM_TERMS, 'rea/'+path])))
     for name, pkg in evidence_report['binwalk']['packages'].items():
         if pkg['kind'] == 'runtime':
             components.append(dict(type='library', name=pkg['name'], version=pkg['version'],
@@ -155,11 +161,12 @@ def report(lock, inventory, app, evidence_report):
         file = app/'ghidra'/path
         if file.is_file():
             entry['hashes'] = [{'alg':'SHA-256','content':digest(file)}]
-            label = evidence_report['jars']['ghidra/'+path].get('module_license')
-            if label and not entry.get('licenses'):
-                entry['licenses'] = [{'license': {'name': label}}]
+            jar = evidence_report['jars']['ghidra/'+path]
+            entry['licenses'] = terms.names([jar['license_label']])
+            entry['properties'].extend(terms.properties(jar['license_scope'], jar['parent_evidence']))
             components.append(entry)
-    return dict(bomFormat="CycloneDX", specVersion="1.5", version=1, components=components)
+    graph = managed.add_components(components, evidence_report['ilspy'])
+    return dict(bomFormat="CycloneDX", specVersion="1.5", version=1, components=components, dependencies=graph)
 
 
 def review_digest():
@@ -219,8 +226,9 @@ def licensing(lock, app):
     for name, row in lock.items():
         if 'package' in row:
             notice = app/'legal/notices'/row['package']
+            labels, scope = terms.native(notice)
             records[name] = dict(sources=sources[row['source']], notice=str(notice.relative_to(app)),
-                                 sha256=digest(notice))
+                                 sha256=digest(notice), labels=labels, scope=scope)
         if 'wheel' in row:
             folder = app/'native/wheels'/('-'.join(name.split('-')[:2])+'.dist-info')
             meta = BytesParser().parsebytes((folder/'METADATA').read_bytes(), headersonly=True)
@@ -234,8 +242,12 @@ def licensing(lock, app):
                 files.append('legal/notices/lief-license')
                 declared = 'Apache-2.0'
                 sources_for_wheel.append('lief-src')
-            records[name] = dict(sources=sources_for_wheel, notices=files,
-                                 declared=str(declared).splitlines()[0][:160])
+            raw = str(declared).splitlines()[0][:160]
+            label = terms.wheel(row['wheel'], raw, [app/p for p in files])
+            scope = 'wheel metadata' if label == raw else 'wheel license file'
+            if row['wheel'] == 'lief':
+                scope = 'LIEF source license'
+            records[name] = dict(sources=sources_for_wheel, notices=files, declared=label, scope=scope)
     archives = {}
     for jar in sorted(app.rglob('*.jar')):
         if not jar.is_file() or 'sources' in jar.parts:
@@ -246,9 +258,11 @@ def licensing(lock, app):
     firmware = {str(path.relative_to(app)): digest(path) for path in sorted((app/'firmware').rglob('*'))
                 if path.is_file()}
     unmapped = evidence.jar_evidence(app, archives)
+    binaries = evidence.wheel_binaries(app, lock)
     return dict(packages=records, jars=archives, firmware=firmware, review_digest=review_digest(),
                 binwalk=evidence.binwalk(lock, app), unmapped_jars=unmapped, rea=evidence.rea(app),
-                wheel_binaries=evidence.wheel_binaries(app, lock),
+                ilspy=managed.inventory(app, lock), dotnet=managed.dotnet(app), jdk_modules=evidence.jdk_modules(app),
+                wheel_binaries=binaries, wheel_sources=evidence.wheel_sources(app, records, binaries),
                 runtime_sources=[k for k in sorted(lock) if k.startswith('runtime-') and k.endswith('-src')],
                 notice_files={str(p.relative_to(app)): digest(p) for root in
                               ('legal/notices', 'jdk/legal', 'ghidra/licenses', 'ghidra/GPL/licenses',
@@ -281,6 +295,43 @@ def audit(lock, inventory):
     return failures
 
 
+def check_component_evidence(lock, data, sbom):
+    for component in sbom['components']:
+        labels = [entry['license'].get('id') or entry['license'].get('name') for entry in component['licenses']]
+        if not labels or any(not label or not label.strip() or label == 'See wheel metadata' for label in labels):
+            raise ValueError(f"Missing license for {component['name']}")
+    if set(data['rea']['packages'].values()) != data['rea']['licenses'].keys():
+        raise ValueError('Incomplete npm license evidence')
+    if not data['jdk_modules'] or not data['dotnet']['files'] or not data['dotnet']['notices']:
+        raise ValueError('Incomplete runtime evidence')
+    for paths in data['jdk_modules'].values():
+        if not paths or set(paths) - data['notice_files'].keys():
+            raise ValueError('Incomplete JDK notices')
+    owners = {row['wheel'] for row in data['wheel_binaries'].values()}
+    if owners != data['wheel_sources'].keys() or any(
+            not data['wheel_sources'][key] or data['wheel_sources'][key].keys() != set(data['packages'][key]['sources'])
+            for key in owners):
+        raise ValueError('Incomplete native wheel sources')
+    pins = {v['nuget']: k for k, v in lock.items() if 'nuget' in v}
+    records = data['ilspy']
+    if not pins or pins != {k: v['input'] for k, v in records.items() if v['kind'] == 'package'}:
+        raise ValueError('Incomplete NuGet inventory')
+    if {v['name'] for v in records.values() if v['kind'] == 'project'} != managed.PROJECTS:
+        raise ValueError('Incomplete ILSpy project inventory')
+    refs = [c['bom-ref'] for c in sbom['components'] if c.get('bom-ref', '').startswith('ilspy:')]
+    graph = {row['ref']: row['dependsOn'] for row in sbom['dependencies']}
+    if (sorted(refs) != sorted('ilspy:'+k for k in records) or graph.keys() != set(refs)
+            or len(graph) != len(sbom['dependencies'])):
+        raise ValueError('Incomplete ILSpy SBOM')
+    for identity, row in records.items():
+        edges = graph['ilspy:'+identity]
+        if edges != ['ilspy:'+k for k in row['dependencies']] or set(edges) - graph.keys():
+            raise ValueError(f'Invalid ILSpy dependency for {identity}')
+        if not row['files'] or not row['notices'] or any(
+                data['notice_files'].get(path) != sha for path, sha in row['notices'].items()):
+            raise ValueError(f'Missing ILSpy evidence for {identity}')
+
+
 def report_errors(lock, folder):
     """Check release evidence even if a reviewer cleared the inventory flags."""
     try:
@@ -311,6 +362,7 @@ def report_errors(lock, folder):
                 raise ValueError(f'Invalid missing notice list for {name}')
             if missing:
                 failures.append(f"Review missing notices for {name} ({', '.join(missing)})")
+        check_component_evidence(lock, data, sbom)
         return failures
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         return [f'Cannot validate candidate reports ({error})']

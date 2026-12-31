@@ -109,7 +109,7 @@ preserves caller-supplied paths and leaves installation to the operator.
 
 The IDA bridge and optional Python profiles remain host integrations.
 The ELF and pwndbg profiles require different versions of the same packages.
-The optional Frida binding is excluded pending attribution review.
+Frida is external. The image retains REA's adapter and reference notices.
 See the [integration review](REVIEW.md#optional-integration-review-for-rea-720)
 for dependency versions, evidence and compatibility limits.
 
@@ -180,11 +180,20 @@ unrecognized upstream registration code and changed discovery metadata.
   in `legal/notices`, common license texts in `native/share/common-licenses`
   and the component inventory in `legal/sbom.json`. The Nix firmware
   components carry sources in `firmware/sources`. The accompanying
-  `legal/licensing.json` links native packages and wheels to sources,
-  records native wheel dependencies, maps JARs to license evidence and
-  indexes the Binwalk Cargo graph. The CycloneDX SBOM includes runtime
-  crates and six linked AppImage libraries. Nested archives and static
-  dependencies still require review. See [release review](REVIEW.md).
+  `legal/licensing.json` maps packages to sources and notices. It indexes the
+  Binwalk Cargo graph, installed npm packages, JARs, JDK modules, .NET files,
+  ILSpy dependencies and native wheel binaries. The CycloneDX 1.5 SBOM
+  includes license labels for every listed component. Check
+  `rea:license-scope` and `rea:license-evidence` for the basis of a label.
+  A parent license or a list of terms from a package notice can cover files
+  outside the installed subset. See [release review](REVIEW.md).
+- When updating ILSpy, compare `ilspycmd.deps.json` to the locked NuGet
+  package identities and content hashes. Verify new archives with NuGet,
+  update their SHA-256 pins and review the supplemental license revisions.
+  The build compares the shipped DLLs to the pinned packages and extracts
+  manifests and notices into `legal/notices/nuget`. The archives stay on the
+  builder. For native package notices that need manual interpretation,
+  update [the summaries keyed by notice SHA-256](packaging/native-licenses.json).
 - When updating Binwalk, build the new firmware bundle first. Run
   `python3 scripts/crates.py result/bin/binwalk tmp/cache/binwalk-src` with
   `result` pointing at the new `nix build .#firmware` output and the matching
@@ -255,21 +264,21 @@ does not depend on the reviewer's identity type. Older releases are retained.
 ## Transport measurements
 
 The REA 7.2.0 development image uses Zstandard level 9. Additional sources
-and license evidence added 48,046,080 bytes (2.8%) since `03de639`. It fits
+and license evidence added 48,152,576 bytes (2.8%) since `03de639`. It fits
 in one release asset with 365 MiB to spare under the 2 GiB threshold.
 A forced multipart test split the same image at 1 GiB and restored it
 byte for byte.
 
 | Measurement | Earlier build `ebd85b1` | Headless build `03de639` | Current build |
 |---|---:|---:|---:|
-| AppImage bytes | 2,992,499,192 | 1,716,345,336 | 1,764,391,416 |
-| Pinned inputs | 995 | 585 | 715 |
+| AppImage bytes | 2,992,499,192 | 1,716,345,336 | 1,764,497,912 |
+| Pinned inputs | 995 | 585 | 762 |
 | Native binary packages | 202 | 141 | 141 |
 | Python wheels | 145 | 42 | 42 |
-| SBOM components | 864 | 506 | 599 |
+| SBOM components | 864 | 506 | 644 |
 
-The increase in component count comes from identifying 87 Rust dependencies
-and six linked libraries in the existing binaries.
+The increase in component count comes from identifying 87 Rust dependencies,
+six linked libraries and 45 ILSpy dependencies in the existing distribution.
 
 ### Historical compression comparison
 

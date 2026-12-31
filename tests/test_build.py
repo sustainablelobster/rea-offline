@@ -6,11 +6,14 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import build
 import catalog
+import component_licenses
 import fetch
+import managed
 
 
 class PackageTests(unittest.TestCase):
@@ -44,17 +47,27 @@ class PackageTests(unittest.TestCase):
 
     def test_release_reviews_require_current_reports(self):
         lock = {'library.whl': {'wheel': 'library'}, 'crate-test-src': {'crate': 'test'},
-                'runtime-src': {}}
+                'runtime-src': {}, 'example.nupkg': {'nuget': 'Example/1'}}
+        records = {name+'/1': dict(name=name, kind='project', input='ilspycmd', files={name+'.dll': 'sha'},
+                                   notices={'LICENSE': 'digest'}, dependencies=[])
+                   for name in managed.PROJECTS | {'Example'}}
+        records['Example/1'].update(kind='package', input='example.nupkg')
+        components = [{'name': row['name'], 'bom-ref': 'ilspy:'+key, 'licenses': component_licenses.names(['MIT'])}
+                      for key, row in records.items()]
+        graph = [{'ref': c['bom-ref'], 'dependsOn': []} for c in components]
+        bom = dict(bomFormat='CycloneDX', components=components, dependencies=graph)
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             self.assertTrue(catalog.report_errors(lock, root))
             sbom = root/'sbom.json'
-            sbom.write_text('{"bomFormat":"CycloneDX","components":[{"name":"test"}]}')
+            sbom.write_text(json.dumps(bom))
             report = dict(review_digest=catalog.review_digest(), sbom_sha256=fetch.digest(sbom),
-                          packages={'library.whl': {}}, jars={'file.jar': {}}, unmapped_jars=[],
-                          runtime_sources=['runtime-src'], wheel_binaries={'test.so': {}},
+                          packages={'library.whl': {'sources': ['lib-src']}}, jars={'file.jar': {}}, unmapped_jars=[],
+                          runtime_sources=['runtime-src'], wheel_binaries={'test.so': {'wheel': 'library.whl'}},
+                          wheel_sources={'library.whl': {'lib-src': {}}}, ilspy=records,
+                          jdk_modules={'test': ['LICENSE']}, dotnet={'files': {'test.dll': 'sha'}, 'notices': {'file': 'sha'}},
                           notice_files={'LICENSE': 'digest'}, missing_wheel_notices=[],
-                          rea={'packages': {'test': 'test'}, 'attributions': {'file': 'digest'}},
+                          rea={'packages': {'test': 'test'}, 'licenses': {'test': 'MIT'}, 'attributions': {'file': 'digest'}},
                           binwalk={'packages': {'crate-test-src': {'archive_notices': [], 'supplements': ['LICENSE']}},
                                    'missing_notices': []})
 
@@ -65,12 +78,73 @@ class PackageTests(unittest.TestCase):
             self.assertEqual(validate(), [])
             self.assertTrue(validate(review_digest='stale'))
             self.assertTrue(validate(packages={}))
-            self.assertIn('Missing supplemental evidence for crate-test-src', validate(notice_files={'unrelated': 'digest'}))
+            self.assertIn('Missing supplemental evidence for crate-test-src', validate(binwalk={
+                'packages': {'crate-test-src': {'archive_notices': [], 'supplements': ['absent']}}, 'missing_notices': []}))
             self.assertTrue(validate(unmapped_jars=['file.jar']))
             self.assertTrue(validate(missing_wheel_notices=['library.whl']))
             self.assertTrue(validate(binwalk=report['binwalk'] | {'missing_notices': ['test']}))
+            for key in ('wheel_sources', 'ilspy', 'jdk_modules', 'notice_files'):
+                with self.subTest(key=key):
+                    self.assertTrue(validate(**{key: {}}))
+            self.assertTrue(validate(notice_files={'LICENSE': 'changed'}))
+            self.assertTrue(validate(rea=report['rea'] | {'licenses': {}}))
+            for bad_bom in (bom | {'dependencies': graph[1:]},
+                            bom | {'components': [components[0] | {'licenses': []}, *components[1:]]}):
+                sbom.write_text(json.dumps(bad_bom))
+                self.assertTrue(validate(sbom_sha256=fetch.digest(sbom)))
             sbom.write_text('{"bomFormat":"CycloneDX","components":[{"name":"changed"}]}')
             self.assertTrue(validate())
+
+    def test_license_scope(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            notice = root/'example'
+            notice.write_text('License: MIT\n\nLicense: GPL-2+\nLicense: MIT\n')
+            self.assertEqual(component_licenses.native(notice)[0], ['GPL-2+', 'MIT'])
+            notice.rename(root/'base-files')
+            with self.assertRaisesRegex(ValueError, 'changed native notice'):
+                component_licenses.native(root/'base-files')
+            path = 'ghidra/GPL/DMG/LICENSE.txt'
+            (root/path).parent.mkdir(parents=True)
+            (root/path).write_text('GPL 3:\n\ndata/lib/a.jar\n\nLGPL 2.1:\n\ndata/lib/b.jar\n')
+            record = {'parent_evidence': {path: 'digest'}}
+            self.assertEqual(component_licenses.ghidra(root, root/'b.jar', record)[0], 'LGPL 2.1')
+            with self.assertRaisesRegex(ValueError, 'Review DMG'):
+                component_licenses.ghidra(root, root/'other.jar', record)
+            with self.assertRaisesRegex(ValueError, 'undeclared npm'):
+                component_licenses.npm({'name': 'commander', 'version': '2.0.0'}, 'MIT')
+            with self.assertRaisesRegex(ValueError, 'missing wheel'):
+                component_licenses.wheel('mdurl', 'See wheel metadata', [])
+
+    def test_nuget_runtime_and_notice_match(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            app = root/'app'
+            (app/'ilspy').mkdir(parents=True)
+            identity = 'Example/1'
+            target = {identity: {'runtime': {'lib/Example.dll': {}}}}
+            manifest = dict(runtimeTarget={'name': 'net'}, targets={'net': target},
+                            libraries={identity: {'sha512': 'recorded'}})
+            (app/'ilspy/ilspycmd.deps.json').write_text(json.dumps(manifest))
+            dll = app/'ilspy/Example.dll'
+            dll.write_bytes(b'original')
+            key = 'example.nupkg'
+            lock = {key: dict(nuget=identity, content_hash='wrong')}
+            with ZipFile(root/key, 'w') as z:
+                z.writestr('lib/Example.dll', b'original')
+                z.writestr('Example.nuspec', '<package/>')
+                z.writestr('LICENSE', 'original notice')
+            with self.assertRaisesRegex(ValueError, 'content hash'):
+                managed.install_notices(app, lock, root)
+            lock[key]['content_hash'] = 'recorded'
+            managed.install_notices(app, lock, root)
+            notices = app/'legal/notices/nuget'/key
+            self.assertEqual({p.name for p in notices.iterdir()}, {'LICENSE', 'package.nuspec'})
+            self.assertEqual((notices/'LICENSE').read_text(), 'original notice')
+            shutil.rmtree(notices)
+            dll.write_bytes(b'substituted')
+            with self.assertRaisesRegex(ValueError, 'asset differs'):
+                managed.install_notices(app, lock, root)
 
     def test_native_source_coverage(self):
         lock = {k: v for k, v in self.lock.items() if 'files' in v or v.get('source') != 'binutils'}
@@ -78,7 +152,9 @@ class PackageTests(unittest.TestCase):
 
     def test_distribution_scope(self):
         catalog.check_scope(self.lock, self.inventory)
-        for key, row in [('docker-cli-src', {}), ('chromium', {}), ('cutter', {}), ('jadx', {}),
+        self.assertIn('Frida', self.inventory['external'])
+        self.assertNotIn('Frida', self.inventory['pending'])
+        for key, row in [('docker-cli-src', {}), ('chromium', {}), ('cutter', {}), ('jadx', {}), ('frida', {}),
                          ('extra.deb', {'files': {'mke2fs': 'sbin/mke2fs'}}),
                          ('extra.whl', {'environment': 'agent'}),
                          ('unused.tar.gz', {'sdist': 'unused', 'version': '1'})]:
