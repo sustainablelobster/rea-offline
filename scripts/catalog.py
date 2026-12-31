@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import tarfile
 
+import android
 import component_licenses as terms
 import crates
 import evidence
@@ -120,6 +121,58 @@ def check_credits(inventory, discovery):
         raise ValueError(f'Review unclassified, obsolete or repeated upstream credits: {sorted(diff)}')
 
 
+CANDIDATES = {'Frida', 'pwntools', 'pwndbg', 'Unicorn'}
+
+
+def decision_errors(lock, inventory):
+    errors = []
+    decisions = inventory.get('decisions', {})
+    credits = inventory['upstream_credits']
+    installed = {name.lower() for name in inventory['tools']}
+    installed.update(row['wheel'].lower() for row in lock.values() if 'wheel' in row)
+    for name in sorted(CANDIDATES):
+        row = decisions.get(name, {})
+        if name in inventory['pending']:
+            if row:
+                errors.append(f'Conflicting review for {name}')
+            continue
+        if not isinstance(row, dict):
+            errors.append(f'Invalid packaging decision for {name}')
+            continue
+        choice = row.get('decision')
+        links = row.get('evidence')
+        if (choice not in ('host', 'excluded', 'bundled') or name in inventory['external']
+                or not all(isinstance(row.get(k), str) and row[k].strip() for k in ('version', 'reason', 'license'))
+                or not isinstance(links, list) or not links or not all(
+                    isinstance(link, str) and link.startswith('https://') for link in links)):
+            errors.append(f'Missing or invalid packaging decision for {name}')
+        elif (name.lower() in installed) != (choice == 'bundled'):
+            errors.append(f'Packaging decision disagrees with payload for {name}')
+        elif name != 'Frida' and name not in credits.get(choice, []):
+            errors.append(f'Packaging decision disagrees with credits for {name}')
+    return errors
+
+
+def embedded_components():
+    for parent, name, version, label, notice in (
+            ('pyperscan', 'Vectorscan', '5.4.9', 'BSD-3-Clause', 'vectorscan-src/LICENSE'),
+            ('cffi', 'libffi', '3.4.6', 'MIT', 'cffi-libffi-src/LICENSE'),
+            ('lz4', 'LZ4', '1.9.4', 'BSD-2-Clause', 'lz4-header'),
+            ('backports.zstd', 'Zstandard', '1.6.0', 'BSD-3-Clause',
+             'native/wheels/backports_zstd-1.9.0.dist-info/licenses/LICENSE_zstd.txt'),
+            ('zstandard', 'Zstandard', '1.5.7', 'BSD-3-Clause', 'zstd-license'),
+            ('pyyaml', 'libyaml', '0.2.6', 'MIT', 'libyaml-license'),
+            ('cryptography', 'OpenSSL', '4.0.3', 'Apache-2.0', 'openssl-license'),
+            ('yr', 'glibc', '2.43-2ubuntu2.7', 'LGPL-2.1-or-later', 'native/share/common-licenses/LGPL-2.1'),
+            ('mitmdump', 'CPython', '3.15.1', 'Python-2.0', 'mitmdump-python-license'),
+            ('mitmdump', 'OpenSSL', '3.5.9', 'Apache-2.0', 'mitmdump-openssl-license'),
+            ('apktool', 'libpng', '1.6.44', 'libpng-2.0', 'aapt2-libpng-license')):
+        path = notice if notice.startswith('native/') else 'legal/notices/'+notice
+        props = terms.properties('embedded library', [path])
+        props.append({'name': 'rea:embedded-in', 'value': parent})
+        yield dict(type='library', name=name, version=version, licenses=terms.names([label]), properties=props)
+
+
 def report(lock, inventory, app, evidence_report):
     components = []
     for name, meta in inventory['tools'].items():
@@ -137,6 +190,8 @@ def report(lock, inventory, app, evidence_report):
             components.append(dict(type='library', name=entry['package'], version=entry['version'],
                 licenses=terms.names(row['labels']), properties=terms.properties(row['scope'], [row['notice']]),
                 hashes=[{'alg': 'SHA-256', 'content': entry['sha256']}]))
+    components.extend(android.components(lock, evidence_report['android']['packages']))
+    components.extend(embedded_components())
     components.append(dict(type='library', name='jadx-core', version=jadx_version(lock),
                            licenses=[{'license': {'id': 'Apache-2.0'}}]))
     for path, identity in evidence_report['rea']['packages'].items():
@@ -202,7 +257,18 @@ def check_sources(lock, cache):
         script, = (p for p in archive if p.name.partition('/')[2] == 'build.gradle.kts')
         if f'val jadxVersion = "{jadx_version(lock)}"' not in archive.extractfile(script).read().decode():
             raise ValueError('Review the embedded JADX version and matching license')
+    for key, row in lock.items():
+        if 'package' in row:
+            descriptor, = (k for k, v in lock.items() if k.endswith('.dsc') and v['source'] == row['source'])
+            fields = (cache/descriptor).read_text().splitlines()
+            if 'Source: '+row['source'] not in fields or 'Version: '+row['version'] not in fields:
+                raise ValueError(f'Mismatched source version for {key}')
     for name, record in lock.items():
+        if name.endswith('.dsc-src') and name.startswith('yr-glibc_'):
+            members = re.findall(r'^ ([0-9a-f]{64}) (\d+) (\S+)$', (cache/name).read_text(), re.M)
+            if not members or any(lock['yr-'+f+'-src']['sha256'] != sha or
+                                  (cache/('yr-'+f+'-src')).stat().st_size != int(size) for sha, size, f in members):
+                raise ValueError('Incomplete YARA-X glibc sources')
         if not name.endswith('.dsc'):
             continue
         text = (cache/name).read_text()
@@ -262,20 +328,30 @@ def licensing(lock, app):
                 if path.is_file()}
     unmapped = evidence.jar_evidence(app, archives)
     binaries = evidence.wheel_binaries(app, lock)
+    notice_files = {str(p.relative_to(app)): digest(p)
+                    for root in ('legal/notices', 'jdk/legal', 'ghidra/licenses', 'ghidra/GPL/licenses',
+                                 'rea/licenses', 'native/share/common-licenses')
+                    for p in sorted((app/root).rglob('*')) if p.is_file()}
+    notice_files['node/LICENSE'] = digest(app/'node/LICENSE')
+    for pkg in records.values():
+        for path in pkg.get('notices', []):
+            notice_files[path] = digest(app/path)
     return dict(packages=records, jars=archives, firmware=firmware, review_digest=review_digest(),
+                native_files=evidence.native_files(app, lock), firmware_links=evidence.firmware_links(app),
+                android=android.inventory(app, lock), rust_references=evidence.rust_references(app, lock, binaries),
+                signatures={str(p.relative_to(app)): digest(p)
+                            for p in sorted((app/'rizin/share/rizin/sigdb').rglob('*.sig'))},
                 binwalk=evidence.binwalk(lock, app), unmapped_jars=unmapped, rea=evidence.rea(app),
                 ilspy=managed.inventory(app, lock), dotnet=managed.dotnet(app), jdk_modules=evidence.jdk_modules(app),
                 wheel_binaries=binaries, wheel_sources=evidence.wheel_sources(app, records, binaries),
                 runtime_sources=[k for k in sorted(lock) if k.startswith('runtime-') and k.endswith('-src')],
-                notice_files={str(p.relative_to(app)): digest(p) for root in
-                              ('legal/notices', 'jdk/legal', 'ghidra/licenses', 'ghidra/GPL/licenses',
-                               'rea/licenses', 'native/share/common-licenses')
-                              for p in sorted((app/root).rglob('*')) if p.is_file()},
+                notice_files=notice_files,
                 missing_wheel_notices=[k for k,v in records.items() if v.get('notices') == []])
 
 
 def audit(lock, inventory):
     failures = list(inventory['pending'])
+    failures.extend(decision_errors(lock, inventory))
     try:
         check_scope(lock, inventory)
         check_credits(inventory, json.loads((ROOT/'discovery.json').read_text()))
@@ -299,6 +375,26 @@ def audit(lock, inventory):
 
 
 def check_component_evidence(lock, data, sbom):
+    if 'apktool' in lock or any('package' in row or 'maven' in row for row in lock.values()):
+        android.check(lock, data, sbom)
+        evidence.check_native(lock, data['native_files'])
+        if len(data['signatures']) != 75 or 'node/LICENSE' not in data['notice_files']:
+            raise ValueError('Incomplete Rizin or Node evidence')
+        if set(data['firmware_links']) != {'binwalk', 'fsck.erofs', 'sasquatch', 'sasquatch-v4be'}:
+            raise ValueError('Missing firmware linkage evidence')
+        if any(not links or set(links.values()) - {'host'} - data['firmware'].keys() - data['native_files'].keys()
+               for links in data['firmware_links'].values()):
+            raise ValueError('Unknown firmware library')
+        for item in embedded_components():
+            paths = {p['value'] for p in item['properties'] if p['name'] == 'rea:license-evidence'}
+            if item not in sbom['components'] or not paths or paths - data['notice_files'].keys():
+                raise ValueError(f"Missing embedded component evidence for {item['name']}")
+        for key, pin in lock.items():
+            if 'reference' in pin:
+                ref = data['rust_references'][pin['reference']]
+                if (ref['input'] != key or not ref['observed_in'] or not ref['files'] or
+                        any(data['notice_files'].get(p) != sha for p, sha in ref['files'].items())):
+                    raise ValueError(f'Missing Rust evidence for {key}')
     for component in sbom['components']:
         labels = [entry['license'].get('id') or entry['license'].get('name') for entry in component['licenses']]
         if not labels or any(not label or not label.strip() or label == 'See wheel metadata' for label in labels):

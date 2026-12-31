@@ -45,7 +45,8 @@ def verify_image(app, sbom):
                 raise ValueError(f'Missing or changed native notice for {name}')
             notices += 1
         if name in ('nativeaot', 'upstream') or 'sdist' in entry or name.endswith('-src') or ('source' in entry and 'package' not in entry):
-            if digest(app/'legal/sources'/name) != entry['sha256']:
+            expected = entry['payload_sha256'] if name == 'yr-src' else entry['sha256']
+            if digest(app/'legal/sources'/name) != expected:
                 raise ValueError(f'Unexpected embedded source {name}')
             sources += 1
     if sources != len(list((app/'legal/sources').iterdir())):

@@ -6,13 +6,16 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+import android
 import build
+import evidence
 import catalog
 import component_licenses
 import fetch
@@ -42,22 +45,54 @@ class PackageTests(unittest.TestCase):
         self.inventory['reviewed_lock'] = 'stale'
         self.assertTrue(catalog.audit(self.lock, self.inventory))
 
-    def test_each_candidate_alone_blocks_an_otherwise_approved_release(self):
-        candidates = {'Frida', 'pwntools', 'Unicorn', 'pwndbg'}
-        pending = self.inventory['pending']
-        self.assertTrue(candidates <= pending.keys())
-        self.assertTrue(candidates.isdisjoint(self.inventory['external']))
-        self.assertEqual(set(self.inventory['upstream_credits']['pending']),
-                         candidates & set(json.loads((fetch.ROOT/'discovery.json').read_text())['credits']))
-        installed = set(self.inventory['tools']) | {v['wheel'] for v in self.lock.values() if 'wheel' in v}
-        self.assertTrue({name.lower() for name in candidates}.isdisjoint(installed))
-        # Simulate approval in memory so a stale digest cannot mask a broken gate.
+    def test_candidate_decisions_are_required_and_consistent(self):
+        self.assertEqual(set(self.inventory['decisions']), catalog.CANDIDATES)
         approved = self.inventory | {'reviewed_lock': catalog.review_digest(), 'pending': {}}
         self.assertEqual(catalog.audit(self.lock, approved), [])
-        for name in candidates:
+        for name in catalog.CANDIDATES:
             with self.subTest(candidate=name):
-                review = approved | {'pending': {name: pending[name]}}
-                self.assertEqual(catalog.audit(self.lock, review), [name])
+                other = dict(approved['decisions'])
+                row = other.pop(name)
+                missing = approved | {'decisions': other}
+                self.assertTrue(catalog.audit(self.lock, missing))
+                self.assertEqual(catalog.audit(self.lock, missing | {'pending': {name: 'review'}}), [name])
+                for bad in ({'reason': ''}, {'evidence': []}, {'license': ''}, {'decision': 'bundled'}):
+                    broken = approved | {'decisions': other | {name: row | bad}}
+                    self.assertTrue(catalog.audit(self.lock, broken))
+                duplicate = approved | {'pending': {name: 'review'}}
+                self.assertIn(f'Conflicting review for {name}', catalog.audit(self.lock, duplicate))
+
+    def test_native_files_follow_package_mapping(self):
+        key = 'adb.deb'
+        pkg = self.lock[key]
+        row = dict(input=key, member='usr/'+pkg['files']['adb'], sha256='0'*64)
+        evidence.check_native({key: pkg}, {'native/bin/adb': row})
+        for change in ({'input': 'wrong'}, {'member': 'wrong'}, {'sha256': ''}):
+            with self.assertRaises(ValueError):
+                evidence.check_native({key: pkg}, {'native/bin/adb': row | change})
+
+    def test_maven_coordinates_require_consistent_identity(self):
+        with tempfile.TemporaryDirectory() as folder, ZipFile(Path(folder)/'test.jar', 'w') as jar:
+            raw = b'# generated\r\nversion=1\r\ngroupId=com.example\r\nartifactId=dep\r\n'
+            jar.writestr('META-INF/maven/com.example/dep/pom.properties', raw)
+            self.assertEqual(set(android.coordinates(jar)), {'com.example:dep:1'})
+            jar.writestr('META-INF/maven/com.example/other/pom.properties', raw)
+            with self.assertRaises(ValueError):
+                android.coordinates(jar)
+
+    def test_maven_placeholder_is_not_installed_code(self):
+        self.assertEqual(list(android.components({}, {android.EMPTY: {}})), [])
+        row = dict(input='library', notices={'LICENSE': 'sha'}, parents={'apktool.jar': 'sha'})
+        lock = {'library': dict(license='MIT', maven='example:library:1'), 'apktool': {'resources': {}}}
+        packages = {'example:library:1': row}
+        data = dict(android=dict(packages=packages, resources={}), notice_files={'LICENSE': 'sha'})
+        sbom = dict(components=list(android.components(lock, packages)))
+        android.check(lock, data, sbom)
+        for incomplete in ({'notice_files': {}}, {'android': dict(packages={}, resources={})}):
+            with self.assertRaises(ValueError):
+                android.check(lock, data | incomplete, sbom)
+        with self.assertRaises(ValueError):
+            android.check(lock, data, {'components': []})
 
     def test_refresh_preserves_open_reviews(self):
         def next_patch(tool):
@@ -85,9 +120,26 @@ class PackageTests(unittest.TestCase):
             refreshed = json.loads((project/'inventory.json').read_text())
             self.assertEqual(refreshed['tools']['rea']['version'], new_rea)
             self.assertEqual(refreshed['tools']['mitmdump']['version'], observed['mitmdump'])
-            for key in ('pending', 'external', 'verification_tools', 'upstream_credits'):
+            for key in ('pending', 'decisions', 'reviewed_components', 'external', 'verification_tools', 'upstream_credits'):
                 self.assertEqual(refreshed[key], self.inventory[key])
             self.assertEqual(refreshed.get('reviewed_lock'), self.inventory.get('reviewed_lock'))
+
+    def test_yr_refresh_hashes_only_build_materials_for_payload(self):
+        def pin(version, fixture):
+            buffer = io.BytesIO()
+            with tarfile.open(fileobj=buffer, mode='w') as archive:
+                for name, raw in [('Cargo.lock', version), ('lib/tests/testdata/input', fixture)]:
+                    member = tarfile.TarInfo('yr/'+name)
+                    member.size = len(raw)
+                    archive.addfile(member, io.BytesIO(raw))
+            with patch.object(providers, 'get', return_value=buffer.getvalue()):
+                return providers.pin_yr_source('https://example.org/yr')
+
+        first = pin(b'v1', b'foo')
+        second = pin(b'v1', b'bar')
+        self.assertNotEqual(first['sha256'], second['sha256'])
+        self.assertEqual(first['payload_sha256'], second['payload_sha256'])
+        self.assertNotEqual(first['payload_sha256'], pin(b'v2', b'bar')['payload_sha256'])
 
     def test_classify_every_upstream_credit_once(self):
         discovery = json.loads((fetch.ROOT/'discovery.json').read_text())

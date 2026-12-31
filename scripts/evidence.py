@@ -236,3 +236,164 @@ def jar_evidence(app, jars):
         if file.is_relative_to(ghidra):
             record['license_label'], record['license_scope'] = component_licenses.ghidra(app, file, record)
     return [k for k, v in jars.items() if not v['notices'] and not v['parent_evidence']]
+
+
+def check_signatures(app, cache):
+    """Compare the release database to upstream and keep only entries with pattern sources."""
+    root = app/'rizin/share/rizin/sigdb'
+    with tarfile.open(cache/'rizin-sigdb-reference') as archive:
+        expected = {m.name.partition('/')[2]: hashlib.file_digest(archive.extractfile(m), 'sha256').hexdigest()
+                    for m in archive if m.isfile() and m.name.endswith('.sig')}
+    if {str(p.relative_to(root)): digest(p) for p in root.rglob('*.sig')} != expected:
+        raise ValueError('Rizin signature database differs from the reference release')
+    patterns = {str(Path(name).with_suffix('')/(Path(name).stem+'.pat')): name for name in expected}
+    # The archive includes over 200,000 individual patterns. Only the consolidated
+    # input to each signature and the generator are needed for this comparison.
+    generator = False
+    with tarfile.open(cache/'rizin-sigdb-src', mode='r|gz') as archive:
+        for member in archive:
+            if member.isfile() and member.size:
+                name = member.name.partition('/')[2]
+                generator |= name == '.scripts/generate-sig.py'
+                patterns.pop(name, None)
+    missing = 'pe/arm/32/VisualStudio2010.sig'
+    if not generator or set(patterns.values()) != {missing}:
+        raise ValueError('Reconcile changed Rizin signature sources')
+    (root/missing).unlink()
+
+
+def native_files(app, lock):
+    files = json.loads((app/'legal/native-files.json').read_text())
+    paths = {str(p.relative_to(app)): p for p in (app/'native').rglob('*')
+             if p.is_file() and not p.is_symlink() and not p.is_relative_to(app/'native/wheels')}
+    if files.keys() != paths.keys():
+        raise ValueError('Native package file list changed')
+    for name, p in paths.items():
+        if digest(p) != files[name]['sha256']:
+            raise ValueError(f'Native package content changed for {name}')
+    check_native(lock, files)
+    return files
+
+
+def check_native(lock, files):
+    packages = {k: v for k, v in lock.items() if 'package' in v}
+    notice_only = {'binutils-common.deb', 'gcc-12-base.deb', 'p7zip.deb'}
+    if {f['input'] for f in files.values()} != packages.keys() - notice_only:
+        raise ValueError('Review native package ownership')
+    for name, record in files.items():
+        member = record['member']
+        if (not name.startswith('native/') or '..' in Path(name).parts or not member
+                or not re.fullmatch('[0-9a-f]{64}', record['sha256'])):
+            raise ValueError(f'Invalid native file evidence for {name}')
+        override = packages[record['input']]['files'].get(Path(name).name)
+        if override and name.startswith(('native/bin/', 'native/lib/')) and len(Path(name).parts) == 3:
+            valid = member in (override, 'usr/'+override)
+        elif name == 'native/share/misc/magic.mgc':
+            valid = member == 'usr/lib/file/magic.mgc'
+        else:
+            valid = member == 'usr/'+name.removeprefix('native/')
+        if not valid:
+            raise ValueError(f'Unexpected native package member {member}')
+    for key, pkg in packages.items():
+        for name in pkg['files']:
+            folder = 'lib' if '.so.' in name or name.endswith('.so') else 'bin'
+            if files.get(f'native/{folder}/{name}', {}).get('input') != key:
+                raise ValueError(f'Missing native file for {key}: {name}')
+
+
+def rust_notices(cache, lock, app):
+    """Keep the upstream text for path matches without inferring a dependency graph."""
+    target = app/'legal/notices/rust'
+    target.mkdir()
+    for key, row in lock.items():
+        if 'reference' not in row:
+            continue
+        identity = row['reference']
+        with tarfile.open(cache/key) as archive:
+            manifest = archive.extractfile(identity+'/Cargo.toml').read()
+            pkg = tomllib.loads(manifest.decode())['package']
+            if identity != pkg['name']+'-'+pkg['version']:
+                raise ValueError(f'Unexpected reference archive {key}')
+            parts = [manifest]
+            for item in archive:
+                if item.isfile() and item.size and re.match(
+                        'licen[cs]e|copying|notice|copyright|unlicense', Path(item.name).name, re.I):
+                    parts.extend([item.name.encode(), archive.extractfile(item).read()])
+            if 'supplement' in row:
+                parts.append(('Supplement: '+row['supplement']).encode())
+            elif len(parts) == 1:
+                raise ValueError(f'No matching notice for {identity}')
+            (target/(identity+'.txt')).write_bytes(b'\n\n'.join(parts)+b'\n')
+
+
+def rust_references(app, lock, binaries):
+    # File paths embedded by Rust can identify some source versions, including
+    # toolchain libraries. They cannot establish complete linkage.
+    refs = {v['reference']: k for k, v in lock.items() if 'reference' in v}
+    crates_by_name = {v['crate']+'-'+v['version']: k for k, v in lock.items() if 'crate' in v}
+    paths = [app/'bin/yr', app/'bin/wakaru', app/'kuna/kuna', *(app/p for p in binaries),
+             *(app/'rea/node_modules').rglob('*.node')]
+    result = {}
+    for path in sorted(paths):
+        for raw in sorted(set(re.findall(rb'/([a-zA-Z0-9_-]+-\d+\.\d+\.\d+(?:[+.-][A-Za-z0-9_.-]+)?)/',
+                                         path.read_bytes()))):
+            name = raw.decode()
+            if name.startswith('cpython-'):
+                continue
+            if name in crates_by_name:
+                key = crates_by_name[name]
+                files = ['legal/sources/'+key]
+            elif name in refs:
+                key = refs[name]
+                files = ['legal/notices/rust/'+name+'.txt']
+                if 'supplement' in lock[key]:
+                    files.append(lock[key]['supplement'])
+            else:
+                raise ValueError(f'Review newly observed package path {name} in {path}')
+            if name not in result:
+                result[name] = dict(input=key, files={p: digest(app/p) for p in files}, observed_in=[])
+            result[name]['observed_in'].append(str(path.relative_to(app)))
+    if refs.keys() - result.keys():
+        raise ValueError('Stale Rust notice references')
+    return result
+
+
+def firmware_links(app):
+    result = {}
+    for exe in sorted((app/'firmware/bin').iterdir()):
+        links = {}
+        for name in re.findall(r'\(NEEDED\).*?\[(.*?)\]', readelf('-dW', exe)):
+            for base in ('firmware/lib', 'native/lib'):
+                if (app/base/name).is_file():
+                    links[name] = base+'/'+name
+                    break
+            else:
+                if name not in ('libgcc_s.so.1', 'libstdc++.so.6'):
+                    raise ValueError(f'Unaccounted firmware library {name}')
+                links[name] = 'host'
+        result[exe.name] = links
+    return result
+
+
+def yr_sources(archive, target):
+    """Retain the Cargo workspace and build scripts, excluding binary fixtures and web assets."""
+    with tarfile.open(archive) as src, tarfile.open(target, 'w', format=tarfile.GNU_FORMAT) as out:
+        for member in src:
+            path = member.name.partition('/')[2]
+            if (not member.isfile() or path.startswith(('site/', 'playground/', 'ls/editors/'))
+                    or '/testdata/' in path or '/fixtures/' in path):
+                continue
+            out.addfile(member, src.extractfile(member))
+
+
+def wheel_notices(app, lock, cache):
+    for pkg, suffix, filename in [('lz4', '/lz4libs/lz4.h', 'lz4-header'), ('zstandard', '/zstd/LICENSE', 'zstd-license')]:
+        key, = (k for k, v in lock.items() if v.get('sdist') == pkg)
+        with tarfile.open(cache/key) as tar:
+            member, = (m for m in tar if m.name.endswith(suffix))
+            raw = tar.extractfile(member).read()
+            if pkg == 'lz4':
+                raw = raw[:raw.index(b'*/')+2]+b'\n'
+            if b'Redistribution and use' not in raw:
+                raise ValueError(f'Review {pkg} license')
+            (app/'legal/notices'/filename).write_bytes(raw)

@@ -19,25 +19,53 @@ not establish the terms for every file in a distribution.
 
 ## Optional integration review for REA 7.2.0
 
-### Four pending packaging decisions
+### Decisions for this candidate
 
-The Linux x86-64 image omits all four candidates below. Each has its own
-entry in `inventory.json` under `pending` and independently blocks publication.
-The other eight reviews cover the current distribution. The host integration
-tests check configuration preservation only.
+Each record in `inventory.json` names the version, decision, terms, reason
+and evidence. The release gate rejects missing or contradictory decisions.
+The host integration tests check configuration preservation only.
 
-For each candidate, record either an inclusion decision with verified sources,
-notices and offline compatibility results, or a reasoned exclusion with its
-evidence. Update the inventory, credit classification and regression tests
-together. REA lists Frida under its npm dependencies. The other three have
-individual upstream credit labels.
+**Frida 17.31.1 is excluded from this candidate.** Clause 2 of the
+[wxWindows exception](https://github.com/frida/frida/blob/17.31.1/COPYING#L24-L44)
+allows distribution of covered binaries under the distributor's terms.
+The [Node binding](https://github.com/frida/frida-node/blob/17.31.1/package.json)
+declares this exception. Clause 3 limits its reach for added GPL or LGPL
+code. The image preserves the original REA references and additionally
+includes [Core](https://github.com/frida/frida-core/blob/17.31.1/COPYING)
+and [Gum](https://github.com/frida/frida-gum/blob/17.31.1/COPYING) notices.
+The [release](https://github.com/frida/frida/releases/tag/17.31.1) identifies
+a separate Linux Node prebuild. Its name and digest are in the decision.
+The release metadata does not map all linked code to the notices that
+apply to that archive. This is a packaging decision for that binary.
 
-| Candidate | License evidence | Open decision |
-|---|---|---|
-| Frida 17.31.1 | The [Node binding](https://github.com/frida/frida-node/blob/17.31.1/package.json) declares LGPL-2.0 with the [wxWindows 3.1 exception](https://github.com/frida/frida/blob/17.31.1/COPYING#L24-L44). Clause 2 permits distributing covered binary works under the distributor's own terms. | Identify the native binary's origin and which files the exception covers. Check the JavaScript sources and separately licensed code, including [Gum's third-party notices](https://github.com/frida/frida-gum/blob/17.31.1/COPYING#L46-L106). Preserve [REA's reference texts](https://github.com/morluto/rea/blob/rea-agents-7.2.0/licenses/README.md). The missing standalone notice alone does not establish a redistribution ban. |
-| pwntools 4.15.0 | The [license](https://github.com/Gallopsled/pwntools/blob/3ad86ec5adab1abf9781ca7552a6f5d7cff7a33c/LICENSE-pwntools.txt) covers most files under MIT and identifies exceptions under GPL and BSD terms. | Match the actual files and dependencies to their licenses, copyright notices and any corresponding source requirements. [REA's ELF profile](https://github.com/morluto/rea/blob/rea-agents-7.2.0/third_party/pwntools/README.md) expects unchanged caller packages, including pyelftools 0.33 and Unicorn 2.1.2. |
-| Unicorn 2.1.2 and 2.1.4 | The [2.1.2](https://github.com/unicorn-engine/unicorn/blob/2.1.2/README.md) and [2.1.4](https://github.com/unicorn-engine/unicorn/blob/2.1.4/README.md) engines use GPLv2. The 2.1.2 [Python metadata](https://github.com/unicorn-engine/unicorn/blob/2.1.2/bindings/python/pyproject.toml) says BSD, while the [Python README](https://github.com/unicorn-engine/unicorn/blob/2.1.2/bindings/python/README.md) states GPLv2. | Establish the terms for the binding and native library separately. For each distributed GPL binary, verify matching source, build scripts and notices against [GPLv2 section 3](https://github.com/unicorn-engine/unicorn/blob/2.1.2/COPYING#L119-L162). |
-| pwndbg 2026.09.15 | The [project license](https://github.com/pwndbg/pwndbg/blob/55596aa676a2756efb8d67034f31675170eabe48/LICENSE.md) is MIT. Its [lock](https://github.com/pwndbg/pwndbg/blob/55596aa676a2756efb8d67034f31675170eabe48/uv.lock) includes development dependencies and selects pwntools 4.14.1 and Unicorn 2.1.4. | Separate runtime dependencies from development inputs and check their terms, including [pwntools 4.14.1](https://github.com/Gallopsled/pwntools/blob/4.14.1/LICENSE-pwntools.txt). [REA's adapter](https://github.com/morluto/rea/blob/rea-agents-7.2.0/third_party/pwndbg/README.md) expects a caller-supplied checkout and virtual environment. Its versions differ from the ELF profile. |
+**pwntools stays in the caller's environment.** The
+[project license](https://github.com/Gallopsled/pwntools/blob/4.15.0/LICENSE-pwntools.txt)
+is primarily MIT, with [GPL and BSD exceptions](https://github.com/Gallopsled/pwntools/blob/4.15.0/pwnlib/data/includes/LICENSE.txt).
+The user-agent data records unspecified reuse terms for one source in
+[both 4.15.0](https://github.com/Gallopsled/pwntools/blob/4.15.0/pwnlib/data/useragents/LICENSE.txt)
+[and 4.14.1](https://github.com/Gallopsled/pwntools/blob/4.14.1/pwnlib/data/useragents/LICENSE.txt).
+[REA's ELF adapter](https://github.com/morluto/rea/blob/rea-agents-7.2.0/third_party/pwntools/README.md)
+expects unchanged packages.
+
+**Unicorn stays with each caller profile.** Apply GPLv2 to the engine and
+binding in accordance with the Python READMEs for
+[2.1.2](https://github.com/unicorn-engine/unicorn/blob/2.1.2/bindings/python/README.md)
+and [2.1.4](https://github.com/unicorn-engine/unicorn/blob/2.1.4/bindings/python/README.md).
+The [BSD metadata](https://github.com/unicorn-engine/unicorn/blob/2.1.2/bindings/python/pyproject.toml)
+does not clear the native engine. Any future binary needs the corresponding
+source and build scripts under [GPLv2 section 3](https://github.com/unicorn-engine/unicorn/blob/2.1.2/COPYING#L119-L162).
+
+**pwndbg 2026.09.15 stays with the host debugger.** Its
+[MIT grant](https://github.com/pwndbg/pwndbg/blob/55596aa676a2756efb8d67034f31675170eabe48/LICENSE.md)
+permits redistribution. [REA's adapter](https://github.com/morluto/rea/blob/rea-agents-7.2.0/third_party/pwndbg/README.md)
+expects a separate checkout and virtual environment. Its
+[lock](https://github.com/pwndbg/pwndbg/blob/55596aa676a2756efb8d67034f31675170eabe48/uv.lock)
+selects pwntools 4.14.1 and Unicorn 2.1.4.
+[pwntools 4.15.0](https://github.com/Gallopsled/pwntools/blob/4.15.0/pyproject.toml)
+rejects Unicorn 2.1.4, while
+[pwndbg](https://github.com/pwndbg/pwndbg/blob/55596aa676a2756efb8d67034f31675170eabe48/pyproject.toml)
+requires at least 2.1.4. This incompatibility concerns the two selected
+profiles, independently of the terms.
 
 ### Host integrations and upstream checks
 
@@ -87,7 +115,7 @@ offline runtime prerequisite.
 
 ## Evidence from the headless development image
 
-- The CycloneDX 1.5 SBOM lists 644 components. Each has a license label.
+- The CycloneDX 1.5 SBOM lists 673 components. Each has a license label.
   The report preserves mixed terms as names, including package-specific
   shorthand. It makes no assertion that every listed term applies to every
   file. The dependency edges describe ILSpy only. The wider component list
@@ -155,8 +183,11 @@ offline runtime prerequisite.
   functions identify musl 1.2.5, zlib 1.3.1, Zstandard 1.5.6 and mimalloc
   2.1.7. The matching Alpine recipes, archives, patches and auxiliary files
   are pinned in `sources.json`. Each recipe member is checked against its
-  SHA-512. Debug symbols are used only during the build. Exact Alpine package
-  revisions, static linkage coverage and relinking obligations remain open.
+  SHA-512. Debug symbols are used only during the build. The [offline relink procedure](packaging/RELINK.md) builds the
+  patched libfuse, Squashfuse, zlib and Zstandard from supplied source
+  under Alpine 3.21. A replacement runtime launched the original filesystem.
+  That establishes relinkability under [LGPL 2.1 section 6(a)](https://github.com/libfuse/libfuse/blob/fuse-3.15.0/LGPL2.txt).
+  It does not prove identical historical Alpine package revisions.
 - All 31 upstream credit labels are classified once in `inventory.json`.
   The build checks 19 referenced REA notice hashes and matches 135 installed
   npm package manifests to runtime notice entries. Of these, 134 declare
@@ -186,8 +217,8 @@ offline runtime prerequisite.
   69 use module manifest entries, five use the DMG file listing and 90
   identify the Apache-2.0 parent distribution. The verifier also checks
   that the JDK's 69 modules have matching legal directories and indexes 254
-  legal files. Review nested libraries separately, including JADX 1.5.6 in
-  the headless MCP server.
+  legal files. The Android index covers the additional Maven
+  identities inside Apktool and the JADX 1.5.6 server.
 - ILSpy's runtime manifest accounts for 52 DLLs. It names 42 NuGet packages
   and four ILSpy projects, including the existing ilspycmd entry. The SBOM
   uses the release and assembly versions for the projects and retains the
@@ -222,11 +253,13 @@ offline runtime prerequisite.
   locks. The `wheel_sources` section records possible build inputs,
   including platform-specific dependencies and examples. These entries
   stay out of the installed SBOM. Source headers identify LZ4 1.9.4,
-  Zstandard 1.6.0 in backports.zstd and 1.5.7 in zstandard. The pyperscan
-  source refers to Vectorscan and Hyperscan submodules. Verify which
-  native libraries each wheel actually contains and match those versions
-  to source, patches and license texts. ELF dependencies alone cannot
-  identify statically linked code.
+  Zstandard 1.6.0 in backports.zstd and 1.5.7 in zstandard. The [pyperscan Linux build](https://github.com/vlaci/pyperscan/blob/v0.3.0/Containerfile.x86_64-unknown-linux-gnu)
+  selects [Vectorscan 5.4.9](https://github.com/VectorCamp/vectorscan/tree/b4bba94b1a250603b0b198e0394946e32f6c3f30).
+  Its sources and both notices accompany the wheel. The
+  [CFFI Linux workflow](https://github.com/python-cffi/cffi/blob/v2.1.1/.github/workflows/ci.yaml#L171-L180)
+  selects static libffi 3.4.6. The SBOM distinguishes the separate
+  libffi8 package. The runtime observations also identify libyaml 0.2.6
+  and OpenSSL 4.0.3. These versions apply to the pinned wheels only.
 - Host integrations retain their REA bridge code. Review any upstream changes
   to executable discovery and installer behavior before approving a refresh.
   The image excludes browsers, Docker, AgentEnv, the Cutter application and
@@ -236,6 +269,53 @@ offline runtime prerequisite.
   distinguishes the IDA bridge from its licensed host. The pyelftools
   distribution includes the separately licensed Construct code. Its inclusion
   does not provide the optional pwntools, Unicorn or pwndbg workflows.
+
+## File-level checks and remaining evidence
+
+- The native build compares each binary package version with its source
+  descriptor. Of the 141 packages, 138 own the 1,358 regular files listed
+  in `legal/native-files.json`. The three notice-only packages are
+  binutils-common, gcc-12-base and p7zip. The verifier recomputes file
+  hashes. Firmware includes Nixpkgs recipes and patches. The ELF index
+  resolves Binwalk's dynamic bzip2, FreeType and fontconfig libraries to
+  native packages and liblzma to the firmware build. The remaining host
+  runtime dependencies are libgcc_s and libstdc++.
+- The [Rizin release source](https://github.com/rizinorg/rizin/releases/tag/v0.9.1)
+  includes Meson subprojects. All 76 signature files match the
+  [reference database](https://github.com/rizinorg/sigdb/tree/4addbed50cd3b50eeef5a41d72533d079ebbfbf8).
+  The [source database](https://github.com/rizinorg/sigdb-source/tree/5f068bbe82a2b283f8eaa6b49d3ed4820e1deee0)
+  provides 75 corresponding consolidated patterns and the generator.
+  The outlier is excluded. The [rebuild notes](packaging/RELINK.md)
+  cover both Rizin and [YARA-X](https://github.com/VirusTotal/yara-x/blob/v1.25.0/.github/workflows/release.yaml).
+  The latter embeds Ubuntu glibc 2.43-2ubuntu2.7, whose exact source
+  descriptor, tarball and packaging patches are pinned separately.
+- The 19 Maven identities include one empty compatibility artifact,
+  listenablefuture, which is omitted from the SBOM. The other 18 are
+  reported with parent-specific evidence. All classes except module
+  descriptors in the 12 code-bearing JADX references match byte for byte.
+  Apktool optimizes its classes. Its coordinates establish metadata only.
+  Reference JARs stay on the builder. The image keeps the POMs, notices,
+  ANTLR BSD headers and Creative Commons attribution for four jsr305 classes.
+- **Apktool** contains a framework resource archive and three aapt2 platform
+  binaries. All four match the [tagged resources](https://github.com/iBotPeaches/Apktool/tree/v3.0.3/brut.apktool/apktool-lib/src/main/resources/prebuilt).
+  The [binary update](https://github.com/iBotPeaches/Apktool/pull/4119)
+  identifies the Android framework fork. Its NOTICE and the libpng 1.6.44
+  text are pinned. The outstanding question is which other third-party
+  notices accompany these linked builds. The platform binaries are nested
+  in the original JAR and are not launcher commands.
+- **mitmdump** contains a frozen Python 3.15.1 interpreter with OpenSSL
+  3.5.9. Their license texts are preserved. The remaining evidence concerns
+  the native mitmproxy_rs and pylsqpack extensions, whose included third-party
+  code needs matching attribution.
+- **Rust binaries** contain paths identifying 227 distinct package versions.
+  Five match the existing Binwalk source pins. The other 222 use pinned
+  reference archives for declarations and notices. Their manifests and
+  license texts are under `legal/notices/rust`. Supplemental texts cover
+  missing archive files. The [tinyzip manifest](https://github.com/lovasoa/tinyzip/blob/26cdbc441d5db08ac26bfbd7ba23557707d8524a/Cargo.toml)
+  supplies an MIT declaration only. These paths can include compiler
+  dependencies and omit linked code. A complete check still needs build
+  manifests for the remaining MIT and BSD notices. These observations
+  remain separate from the installed SBOM.
 
 These findings are tied to the development inputs. Recompute the reports on
 each candidate and keep publication blocked until the outstanding evidence is

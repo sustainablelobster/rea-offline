@@ -109,18 +109,9 @@
     "mke2fs": "Upstream generates filesystem fixtures with mke2fs. The image still needs debugfs for Unblob."
   },
   "pending": {
-    "Frida": "The 17.31.1 Node binding declares LGPL-2.0 with the wxWindows 3.1 exception for binary distribution. Check the scope of the exception, native build provenance and third-party notices. Only the REA adapter and reference notices are present.",
-    "pwntools": "Review the MIT, GPL and BSD components and dependencies of the caller-supplied 4.15.0 ELF profile. Its pins differ from pwndbg's.",
-    "Unicorn": "The engine is GPLv2. Check corresponding source and build materials for ELF profile 2.1.2 and pwndbg profile 2.1.4. Reconcile the Python metadata with the source notices.",
-    "pwndbg": "Review the MIT project's 2026.09.15 release and its dependencies. Its caller-supplied environment pins pwntools 4.14.1 and Unicorn 2.1.4 separately from the ELF profile.",
-    "Binwalk and firmware": "All 102 Rust source archives have notice evidence. Review its sufficiency, native code in the crates and the other firmware packages.",
-    "Unblob": "Reconcile the 14 shared objects in 11 wheels with their actual static dependencies, including LIEF, compression libraries and pyperscan submodules. Cargo locks include build-only candidates.",
-    "AppImage runtime": "Review Alpine patch revisions and any remaining static dependencies and relinking requirements against release build provenance.",
-    "REA notices": "Original notices remain incomplete for clean-git-ref, minimisted and the LZMA package family. Verify attribution separately from the preserved templates.",
-    "Native packages": "Check file-specific terms, distribution patches and build materials against the binaries retained from the 141 packages.",
-    "Ghidra, JDK and Android": "Review nested JAR contents, including JADX, Ghidra native components and JDK third-party notices. Parent licenses alone cannot settle these.",
-    "ILSpy and .NET": "Review the matched NuGet and project notices, .NET runtime third-party notices and source obligations for nested components.",
-    "Other providers": "Check bundled code, source and attribution for remaining providers, including Node, Rizin, mitmdump, JavaScript native extensions and standalone tools."
+    "Apktool 3.0.3 aapt2": "The four prebuilt resources match the tagged blobs. The framework NOTICE and libpng 1.6.44 license are included. Establish the static dependency list and accompanying notices for the Linux, macOS and Windows aapt2 builds, including the Apache 2.0 section 4 notices for Android code.",
+    "mitmdump 12.3.1": "The frozen archive includes CPython 3.15.1 and OpenSSL 3.5.9. Their texts are included. Its mitmproxy_rs and pylsqpack extensions lack matching component manifests and third-party notices. Verify the MIT and BSD notices for their bundled code.",
+    "Rust prebuilds": "The path references in Wakaru, Kuna, yr, the REA LZMA addon and native wheels recover only part of each dependency list. Obtain the build manifests for the remaining MIT and BSD attributions. tinyzip 0.4.0 declares MIT without an original copyright document."
   },
   "upstream_credits": {
     "bundled": [
@@ -154,9 +145,7 @@
       "IDA Pro and Hex-Rays decompilers",
       "JEB",
       "LLDB / LLVM",
-      "ida-pro-mcp"
-    ],
-    "pending": [
+      "ida-pro-mcp",
       "Unicorn",
       "pwndbg",
       "pwntools"
@@ -164,5 +153,69 @@
     "other_platform": [
       "Windows native addon"
     ]
+  },
+  "decisions": {
+    "Frida": {
+      "version": "17.31.1",
+      "decision": "excluded",
+      "license": "LGPL-2.0 WITH WxWindows-exception-3.1",
+      "reason": "Clause 2 permits distribution of covered binaries. The optional Node installer fetches a separate native archive. Its release digest identifies the build but supplies no component inventory for the independently licensed code. Keep only the adapter and reference notices in this candidate.",
+      "evidence": [
+        "https://github.com/frida/frida-node/blob/17.31.1/package.json",
+        "https://github.com/frida/frida/blob/17.31.1/COPYING#L24-L44",
+        "https://github.com/frida/frida-gum/blob/17.31.1/COPYING#L52-L106",
+        "https://github.com/frida/frida/releases/tag/17.31.1"
+      ],
+      "asset": "frida-v17.31.1-napi-v8-linux-x64.tar.gz",
+      "sha256": "30df0da5d7bb30f9d252f3dcf5a9fd8ef09b6a38972530368d66c8fa59ef4f0f"
+    },
+    "pwntools": {
+      "version": "4.15.0 and 4.14.1",
+      "decision": "host",
+      "license": "MIT with GPL and BSD components",
+      "reason": "REA uses an unchanged caller environment. The distributed user-agent list includes data with unspecified reuse terms. The project MIT grant does not resolve those third-party terms.",
+      "evidence": [
+        "https://github.com/Gallopsled/pwntools/blob/4.15.0/LICENSE-pwntools.txt",
+        "https://github.com/Gallopsled/pwntools/blob/4.15.0/pwnlib/data/useragents/LICENSE.txt",
+        "https://github.com/Gallopsled/pwntools/blob/4.14.1/pwnlib/data/useragents/LICENSE.txt",
+        "https://github.com/Gallopsled/pwntools/blob/4.15.0/pwnlib/data/includes/LICENSE.txt",
+        "https://github.com/morluto/rea/blob/rea-agents-7.2.0/third_party/pwntools/README.md"
+      ]
+    },
+    "Unicorn": {
+      "version": "2.1.2 and 2.1.4",
+      "decision": "host",
+      "license": "GPLv2 for the engine and Python binding per their READMEs",
+      "reason": "Each optional host profile owns its Unicorn version. Neither uses a standalone engine from the launcher. Apply GPLv2 section 3 to any future binary, including matching sources and build scripts, despite the Python BSD metadata.",
+      "evidence": [
+        "https://github.com/unicorn-engine/unicorn/blob/2.1.2/bindings/python/README.md",
+        "https://github.com/unicorn-engine/unicorn/blob/2.1.4/bindings/python/README.md",
+        "https://github.com/unicorn-engine/unicorn/blob/2.1.2/COPYING#L119-L162",
+        "https://github.com/unicorn-engine/unicorn/blob/2.1.2/bindings/python/pyproject.toml"
+      ]
+    },
+    "pwndbg": {
+      "version": "2026.09.15",
+      "decision": "host",
+      "license": "MIT with separate dependency licenses",
+      "reason": "REA expects the caller\u2019s checkout and virtual environment. Its lock selects pwntools 4.14.1 and Unicorn 2.1.4. The separate ELF profile pins pwntools 4.15.0, which rejects Unicorn 2.1.4. Keep the profiles separate.",
+      "evidence": [
+        "https://github.com/pwndbg/pwndbg/blob/55596aa676a2756efb8d67034f31675170eabe48/LICENSE.md",
+        "https://github.com/pwndbg/pwndbg/blob/55596aa676a2756efb8d67034f31675170eabe48/pyproject.toml",
+        "https://github.com/pwndbg/pwndbg/blob/55596aa676a2756efb8d67034f31675170eabe48/uv.lock",
+        "https://github.com/Gallopsled/pwntools/blob/4.15.0/pyproject.toml",
+        "https://github.com/morluto/rea/blob/rea-agents-7.2.0/third_party/pwndbg/README.md"
+      ]
+    }
+  },
+  "reviewed_components": {
+    "Binwalk and firmware": "The 102 crate sources include 99 archive notices and three supplements. ELF dependencies resolve the compression and font libraries separately. Firmware sources include distribution recipes, glibc patches and the Binwalk worker patch.",
+    "AppImage runtime": "LGPL 2.1 section 6(a). The runtime, libfuse, mount patch and other linked library sources accompany the offline relink script. A replacement runtime launched the unchanged filesystem.",
+    "Native packages": "All 141 notices and 98 matching source descriptors are present. legal/native-files.json records each retained regular file and package member. binutils-common, gcc-12-base and p7zip contribute notices only.",
+    "ILSpy and .NET": "52 DLLs matched to four projects and 42 NuGet packages. MIT and Apache notices include the 31 package third-party files, supplemental licenses and the runtime license and third-party notices.",
+    "Rizin": "The release source tar includes the static build subprojects and LGPL/GPL texts. Each retained sigdb entry matches the reference database and has a pattern source. The unmatched ARM Visual Studio 2010 entry is excluded.",
+    "REA manifest notices": "Keep the published Apache-2.0 and MIT declarations, available author metadata, source snapshots and license texts. The MIT template is explicitly marked. No missing copyright holder or year was inferred.",
+    "Native wheel libraries": "The CFFI Linux workflow selects static libffi 3.4.6. The pyperscan 0.3.0 Linux recipe selects Vectorscan 5.4.9. The LZ4, Zstandard, libyaml, LIEF and OpenSSL versions match the observed wheel builds. Remaining Rust attribution is tracked separately.",
+    "YARA-X static runtime": "The executable identifies Ubuntu glibc 2.43-2ubuntu2.7. The image includes that exact source, distribution patches and the YARA-X Cargo workspace, lockfile and release workflow. The source subset excludes test data, editor assets, website and playground. See legal/packaging/RELINK.md."
   }
 }

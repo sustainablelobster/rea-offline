@@ -9,7 +9,9 @@ import subprocess as sp
 import tarfile
 import tempfile
 
+import android
 import crates
+import evidence
 import managed
 from fetch import ROOT, digest, verify
 from catalog import (JDK_COMMANDS, WABT_COMMANDS, check_credits, check_payload, check_scope,
@@ -98,6 +100,8 @@ def patch_rea(rea):
 
 def native(cache, lock, app, work):
     tree = work / 'debs'
+    owners = {}
+    selected = {}
     for name, entry in lock.items():
         if name.endswith('.deb'):
             with sp.Popen(['dpkg-deb', '--fsys-tarfile', cache / name], stdout=sp.PIPE) as proc:
@@ -105,6 +109,7 @@ def native(cache, lock, app, work):
                     for member in archive:
                         if member.isfile():
                             archive.extract(member, tree, filter="data")
+                            owners[tree/member.name] = name
                 proc.stdout.read()
                 if proc.wait():
                     raise ValueError(f"Invalid package {name}")
@@ -117,10 +122,15 @@ def native(cache, lock, app, work):
             if not path.is_file():
                 path = tree / 'usr' / rel
             if '.so.' in dest or dest.endswith('.so'):
-                copy(path, app / 'native/lib' / dest)
+                target = app / 'native/lib' / dest
+                copy(path, target)
             else:
-                copy(path, app / 'native/bin' / dest, True)
+                target = app / 'native/bin' / dest
+                copy(path, target, True)
                 copy(ROOT / 'packaging/native', app / 'bin' / dest, True)
+            if owners[path] != name or target in selected:
+                raise ValueError(f'Unexpected native file owner for {dest}')
+            selected[target] = path
         doc = tree / 'usr/share/doc' / pkg / 'copyright'
         if not doc.is_file():
             # These split packages use symlinks to a sibling's notice.
@@ -136,7 +146,16 @@ def native(cache, lock, app, work):
     for link in (app / 'native').rglob('*'):
         if link.is_symlink() and (not link.exists() or not link.resolve().is_relative_to(app)):
             link.unlink()
-    copy(tree / 'usr/lib/file/magic.mgc', app / 'native/share/misc/magic.mgc')
+    magic = app / 'native/share/misc/magic.mgc'
+    selected[magic] = tree / 'usr/lib/file/magic.mgc'
+    copy(selected[magic], magic)
+    files = {}
+    for path in (app/'native').rglob('*'):
+        if path.is_file():
+            source = selected.get(path, tree/'usr'/path.relative_to(app/'native'))
+            files[str(path.relative_to(app))] = dict(input=owners[source], member=str(source.relative_to(tree)),
+                                                     sha256=digest(source))
+    (app/'legal/native-files.json').write_text(json.dumps(files, sort_keys=True, indent=2)+'\n')
     for cmd in ['python3', 'apktool', 'ilspycmd']:
         copy(ROOT / 'packaging/native', app / 'bin' / cmd, True)
     shutil.rmtree(tree)
@@ -176,7 +195,10 @@ def extras(cache, app):
                        ('runtime-src', ['LICENSE']), ('runtime-musl-src', ['COPYRIGHT']),
                        ('runtime-zlib-src', ['LICENSE', 'zlib.h']), ('runtime-zstd-src', ['LICENSE', 'COPYING']),
                        ('runtime-mimalloc-src', ['LICENSE']), ('runtime-libfuse-src', ['LICENSE', 'LGPL2.txt']),
-                       ('runtime-squashfuse-src', ['LICENSE'])]:
+                       ('runtime-squashfuse-src', ['LICENSE']), ('vectorscan-src', ['LICENSE', 'COPYING']),
+                       ('rizin-src', ['COPYING', 'COPYING.LESSER']),
+                       ('cffi-libffi-src', ['LICENSE']),
+                       ('rizin-sigdb-reference', ['README.md'])]:
         unpack(cache/key, app/'legal/notices'/key,
                select=lambda n: n.partition('/')[2] in files)
         for filename in files:
@@ -245,6 +267,7 @@ def assemble(cache, lock, app, work):
         unpack(cache / name, app / 'bin', strip=False, select=lambda path: path == name)
     unpack(cache / 'rizin', app / 'rizin', strip=False,
            select=lambda n: n == 'bin/rizin' or n.startswith('share/rizin/'))
+    evidence.check_signatures(app, cache)
     native(cache, lock, app, work)
     extras(cache, app)
     for name, entry in lock.items():
@@ -252,9 +275,17 @@ def assemble(cache, lock, app, work):
             unzip(cache / name, app / 'native/wheels')
         elif name.endswith(('-license', '-notice')):
             copy(cache / name, app / 'legal/notices' / name)
+        elif name == 'yr-src':
+            output = app/'legal/sources'/name
+            evidence.yr_sources(cache/name, output)
+            if digest(output) != entry['payload_sha256']:
+                raise ValueError('Review changed YARA-X source subset')
         elif 'sdist' in entry or name.endswith('-src') or ('source' in entry and 'package' not in entry):
             copy(cache / name, app / 'legal/sources' / name)
 
+    android.install(app, lock, cache)
+    evidence.rust_notices(cache, lock, app)
+    evidence.wheel_notices(app, lock, cache)
     managed.install_notices(app, lock, cache)
     for key, text in crates.supplements(app/'legal/sources').items():
         (app/crates.notice_path(key)).write_text(text)
@@ -268,11 +299,11 @@ def assemble(cache, lock, app, work):
     check_credits(inventory, discovery)
     if discovery != json.loads((ROOT / 'discovery.json').read_text()):
         raise ValueError('Review updated upstream dependencies and refresh discovery.json')
-    evidence = licensing(lock, app)
+    reviewed = licensing(lock, app)
     sbom = app/'legal/sbom.json'
-    sbom.write_text(json.dumps(report(lock, inventory, app, evidence), sort_keys=True, indent=2)+'\n')
-    evidence['sbom_sha256'] = digest(sbom)
-    (app/'legal/licensing.json').write_text(json.dumps(evidence, sort_keys=True, indent=2)+'\n')
+    sbom.write_text(json.dumps(report(lock, inventory, app, reviewed), sort_keys=True, indent=2)+'\n')
+    reviewed['sbom_sha256'] = digest(sbom)
+    (app/'legal/licensing.json').write_text(json.dumps(reviewed, sort_keys=True, indent=2)+'\n')
     for name in ['sources.json', 'inventory.json', 'discovery.json', 'flake.nix', 'flake.lock']:
         copy(ROOT / name, app / 'legal' / name)
     for name in ('scripts', 'packaging', 'tests'):

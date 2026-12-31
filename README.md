@@ -108,15 +108,18 @@ preserves caller-supplied paths and leaves installation to the operator.
 - IDA integrations use an existing licensed installation and a compatible
   MCP bridge. REA 7.2.0 dropped support for the legacy ida-pro-mcp 1.4 proxy.
 
-### Open packaging decisions
+### Optional integrations
 
-Frida, pwntools, Unicorn and pwndbg are absent from the image. **Each
-requires a documented inclusion or exclusion decision before publication.**
-The image keeps REA's Frida adapter and reference notices. REA currently
-expects caller-supplied Python environments for the ELF and pwndbg profiles,
-which require different versions of the same packages. See the
-[integration review](REVIEW.md#optional-integration-review-for-rea-720)
-for license terms, compatibility and the evidence still needed.
+Frida 17.31.1 is absent from this candidate. Its license permits covered
+binary redistribution. The image retains the REA adapter, wxWindows
+exception, LGPL text, Core and Gum notices. The separate Node prebuild
+still lacks a verified inventory of third-party components.
+
+The ELF and pwndbg integrations use caller-supplied environments. Their
+pwntools and Unicorn pins conflict. The unchanged pwntools distribution
+also includes data with unclear reuse terms. See the
+[integration decisions](REVIEW.md#optional-integration-review-for-rea-720).
+The build checks each decision independently of the release approval.
 
 ### Tools omitted from the runtime
 
@@ -177,7 +180,7 @@ unrecognized upstream registration code and changed discovery metadata.
 - [sources.json](sources.json) locks downloads, including the npm distribution,
   upstream source, native packages, corresponding source files and license texts.
 - [inventory.json](inventory.json) records pinned providers, preliminary license
-  labels, external requirements, verification tools and open reviews.
+  labels, external requirements, verification tools, decisions and open reviews.
   [discovery.json](discovery.json) records upstream manifest fingerprints,
   launcher defaults (`bundled_settings`), optional host integrations
   (`host_settings`) and upstream test settings (`verification_settings`).
@@ -193,7 +196,11 @@ unrecognized upstream registration code and changed discovery metadata.
   components carry sources in `firmware/sources`. The accompanying
   `legal/licensing.json` maps packages to sources and notices. It indexes the
   Binwalk Cargo graph, installed npm packages, JARs, JDK modules, .NET files,
-  ILSpy dependencies and native wheel binaries. The CycloneDX 1.5 SBOM
+  ILSpy dependencies, native wheel binaries, embedded Android dependencies
+  and firmware library paths. See [relinking instructions](packaging/RELINK.md)
+  for the AppImage runtime, Rizin and YARA-X. The source database covers
+  75 Rizin signatures. We omit the ARM 32-bit Visual Studio 2010 signature
+  because the source release lacks its consolidated pattern. The CycloneDX 1.5 SBOM
   includes license labels for every listed component. Check
   `rea:license-scope` and `rea:license-evidence` for the basis of a label.
   A parent license or a list of terms from a package notice can cover files
@@ -215,6 +222,8 @@ unrecognized upstream registration code and changed discovery metadata.
   and update the version-specific source comparisons.
 - `make inventory` reports unresolved coverage and the current lock digest.
   Resolve each pending entry through packaging or a documented exclusion.
+  When changing an optional integration, keep its decision, evidence,
+  upstream credit and payload in sync. Removing a decision blocks release.
   After reviewing the actual distribution, record `review_digest` in
   `inventory.json` as `reviewed_lock`. Any lock change invalidates that review.
   `make audit` checks the reports for the local build under `dist/` and
