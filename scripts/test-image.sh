@@ -12,7 +12,7 @@ trap 'rm -rf "$work"' EXIT
 # Use the AppImage runtime to extract once. No FUSE privileges on CI.
 (cd "$work" && "$image" --appimage-extract >/dev/null)
 if grep -F '/nix/store/' "$work/squashfs-root/AppRun"; then exit 1; fi
-python3 scripts/verify-image.py "$work/squashfs-root" "$(dirname "$input")/sbom.json"
+python3 scripts/verify-image.py "$work/squashfs-root" "$(dirname "$input")"
 for base do
     echo "Testing $base"
     docker run --rm --network none --read-only --cap-drop ALL --user 1000:1000 \

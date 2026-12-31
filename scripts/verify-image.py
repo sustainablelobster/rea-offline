@@ -8,16 +8,14 @@ from catalog import check_payload, check_scope, report_errors
 from release import tree_digest
 
 
-def verify_image(app, sbom):
+def verify_image(app, reports):
     lock = json.loads((ROOT/'sources.json').read_text())
     check_scope(lock, json.loads((ROOT/'inventory.json').read_text()))
     check_payload(app)
-    errors = report_errors(lock, sbom.parent)
+    errors = report_errors(lock, reports)
     if errors:
         raise ValueError(errors)
-    report = json.loads(sbom.with_name('licensing.json').read_text())
-    if digest(app/'legal/sbom.json') != digest(sbom):
-        raise ValueError('SBOM mismatch')
+    report = json.loads((reports/'licensing.json').read_text())
     for path, expected in report['notice_files'].items():
         if digest(app/path) != expected:
             raise ValueError(f'Missing or changed notice for {path}')
@@ -29,6 +27,6 @@ def verify_image(app, sbom):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
-    parser.add_argument('sbom', type=Path)
+    parser.add_argument('reports', type=Path)
     args = parser.parse_args()
-    verify_image(args.directory, args.sbom)
+    verify_image(args.directory, args.reports)

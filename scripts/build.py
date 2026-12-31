@@ -245,7 +245,7 @@ def headless_ghidra(cache, app):
                 path.unlink()
 
 
-def assemble(cache, lock, app, work):
+def assemble(cache, lock, app, work, sbom):
     inventory = json.loads((ROOT / 'inventory.json').read_text())
     check_scope(lock, inventory)
     app.mkdir()
@@ -311,7 +311,6 @@ def assemble(cache, lock, app, work):
     if discovery != json.loads((ROOT / 'discovery.json').read_text()):
         raise ValueError('Review updated upstream dependencies and refresh discovery.json')
     reviewed = licensing(lock, app, cache, native_files)
-    sbom = app/'legal/sbom.json'
     sbom.write_text(json.dumps(report(lock, inventory, app, reviewed), sort_keys=True, indent=2)+'\n')
     reviewed['sbom_sha256'] = digest(sbom)
     for f in app.rglob('*'):
@@ -350,7 +349,7 @@ def main():
     opts.out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=opts.work) as folder:
         app = Path(folder).resolve() / 'AppDir'
-        reviewed = assemble(opts.cache, lock, app, app.parent)
+        reviewed = assemble(opts.cache, lock, app, app.parent, opts.out/'sbom.json')
         archive = opts.out/release.SOURCES
         release.pack_sources(opts.cache, lock, archive, EPOCH)
         reviewed.update(sources_file=release.SOURCES, sources_sha256=digest(archive))
@@ -360,7 +359,6 @@ def main():
             shutil.rmtree(last)
         app.rename(last)
     path = opts.out / IMAGE
-    copy(last / 'legal/sbom.json', opts.out / 'sbom.json')
     image(last, opts.cache / 'runtime', path, opts.compression)
     (opts.out / 'SHA256SUMS').write_text(f'{digest(path)}  {IMAGE}\n')
     print(f'{path}: {path.stat().st_size:,} bytes')

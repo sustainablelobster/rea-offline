@@ -92,7 +92,7 @@ def check_scope(lock, inventory):
 
 def check_payload(app):
     from zipfile import ZipFile
-    if {p.name for p in (app/'legal').iterdir()} - {'LICENSE', 'NOTICE', 'notices', 'sbom.json'}:
+    if {p.name for p in (app/'legal').iterdir()} - {'LICENSE', 'NOTICE', 'notices'}:
         raise ValueError('Unexpected build files in the AppImage')
     for name in ('firmware/sources', 'ghidra/Ghidra/Features/BSim/support', 'agent', 'desktop',
                  'chromium', 'cutter', 'jadx', 'node/lib', 'node/include',
@@ -439,7 +439,7 @@ def report_errors(lock, folder):
         if data['input_digest'] != input_digest():
             return ['Licensing report is for different inputs']
         if sbom['bomFormat'] != 'CycloneDX' or data['sbom_sha256'] != digest(folder/'sbom.json'):
-            return ['SBOM differs from the packaged evidence']
+            return ['SBOM differs from the licensing report']
         packages = {k for k, v in lock.items() if 'wheel' in v or 'package' in v}
         crates = {k for k, v in lock.items() if 'crate' in v}
         runtime = sorted(k for k in lock if k.startswith('runtime-') and k.endswith('-src'))
