@@ -1,3 +1,5 @@
+from contextlib import redirect_stdout
+import io
 import json
 import os
 from pathlib import Path
@@ -6,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
@@ -14,6 +17,8 @@ import catalog
 import component_licenses
 import fetch
 import managed
+import providers
+import update
 
 
 class PackageTests(unittest.TestCase):
@@ -36,6 +41,52 @@ class PackageTests(unittest.TestCase):
         self.inventory['pending'].clear()
         self.inventory['reviewed_lock'] = 'stale'
         self.assertTrue(catalog.audit(self.lock, self.inventory))
+
+    def test_each_candidate_alone_blocks_an_otherwise_approved_release(self):
+        candidates = {'Frida', 'pwntools', 'Unicorn', 'pwndbg'}
+        pending = self.inventory['pending']
+        self.assertTrue(candidates <= pending.keys())
+        self.assertTrue(candidates.isdisjoint(self.inventory['external']))
+        self.assertEqual(set(self.inventory['upstream_credits']['pending']),
+                         candidates & set(json.loads((fetch.ROOT/'discovery.json').read_text())['credits']))
+        installed = set(self.inventory['tools']) | {v['wheel'] for v in self.lock.values() if 'wheel' in v}
+        self.assertTrue({name.lower() for name in candidates}.isdisjoint(installed))
+        # Simulate approval in memory so a stale digest cannot mask a broken gate.
+        approved = self.inventory | {'reviewed_lock': catalog.review_digest(), 'pending': {}}
+        self.assertEqual(catalog.audit(self.lock, approved), [])
+        for name in candidates:
+            with self.subTest(candidate=name):
+                review = approved | {'pending': {name: pending[name]}}
+                self.assertEqual(catalog.audit(self.lock, review), [name])
+
+    def test_refresh_preserves_open_reviews(self):
+        def next_patch(tool):
+            major, minor, point = self.inventory['tools'][tool]['version'].split('.')
+            return f'{major}.{minor}.{int(point)+1}'
+
+        with tempfile.TemporaryDirectory() as folder, redirect_stdout(io.StringIO()):
+            project = Path(folder)
+            for filename in ('inventory.json', 'sources.json'):
+                shutil.copy(fetch.ROOT/filename, project)
+            new_rea = next_patch('rea')
+            node = self.inventory['tools']['node']['version'].encode()
+            with (patch.object(update, 'release', return_value=(new_rea, {})),
+                  patch.object(update, 'data', return_value=node),
+                  patch.object(update, 'discover', return_value={})):
+                update.update(project, new_rea)
+            updated = json.loads((project/'inventory.json').read_text())
+            self.assertEqual(updated['pending'], self.inventory['pending'])
+            observed = {k: self.inventory['tools'][k]['version'] for k in ('node', 'yr', 'apktool', 'mitmdump')}
+            observed['mitmdump'] = next_patch('mitmdump')
+            (project/'providers.json').write_text(json.dumps(observed))
+            with patch.object(providers, 'get', return_value=b'updated provider'):
+                providers.propose(project)
+            refreshed = json.loads((project/'inventory.json').read_text())
+            self.assertEqual(refreshed['tools']['rea']['version'], new_rea)
+            self.assertEqual(refreshed['tools']['mitmdump']['version'], observed['mitmdump'])
+            for key in ('pending', 'external', 'verification_tools', 'upstream_credits'):
+                self.assertEqual(refreshed[key], self.inventory[key])
+            self.assertEqual(refreshed.get('reviewed_lock'), self.inventory.get('reviewed_lock'))
 
     def test_classify_every_upstream_credit_once(self):
         discovery = json.loads((fetch.ROOT/'discovery.json').read_text())
@@ -152,8 +203,6 @@ class PackageTests(unittest.TestCase):
 
     def test_distribution_scope(self):
         catalog.check_scope(self.lock, self.inventory)
-        self.assertIn('Frida', self.inventory['external'])
-        self.assertNotIn('Frida', self.inventory['pending'])
         for key, row in [('docker-cli-src', {}), ('chromium', {}), ('cutter', {}), ('jadx', {}), ('frida', {}),
                          ('extra.deb', {'files': {'mke2fs': 'sbin/mke2fs'}}),
                          ('extra.whl', {'environment': 'agent'}),
@@ -167,6 +216,10 @@ class PackageTests(unittest.TestCase):
     def test_host_integrations_have_no_defaults_and_preserve_overrides(self):
         discovery = json.loads((fetch.ROOT/'discovery.json').read_text())
         host = set(discovery['host_settings'])
+        verification = set(discovery['verification_settings'])
+        self.assertEqual(verification, {'REA_DTC_PATH', 'REA_FIRMWARE_MKE2FS_COMMAND'})
+        self.assertEqual(set(self.inventory['verification_tools']), {'dtc', 'mke2fs'})
+        self.assertTrue(verification.isdisjoint(host | set(discovery['bundled_settings']) | set(discovery['settings'])))
         self.assertTrue({'REA_DOCKER_COMMAND', 'REA_BROWSER_EXECUTABLE', 'REA_CUTTER_BRIDGE_DIR',
                          'REA_AGENT_ENV_COMMAND', 'REA_BUILD_COMPUTER_REA_ARCHIVE', 'REA_PWNDBG_GDB',
                          'REA_PWNDBG_VENV_PATH', 'REA_PWNTOOLS_PYTHON', 'REA_IDA_MCP_CONFIG'} <= host)
@@ -178,11 +231,11 @@ class PackageTests(unittest.TestCase):
             node.parent.mkdir(parents=True)
             node.write_text('#!/bin/sh\nenv\n')
             node.chmod(0o755)
-            for overrides in [{}, {key: '/host tools/' + key for key in host}]:
+            for overrides in [{}, {key: '/host tools/' + key for key in host | verification}]:
                 output = subprocess.check_output(['sh', str(app/'AppRun')], text=True,
                                                  env={'PATH': os.environ['PATH'], **overrides})
                 settings = dict(line.split('=', 1) for line in output.splitlines() if '=' in line)
-                self.assertEqual({k: settings[k] for k in host if k in settings}, overrides)
+                self.assertEqual({k: settings[k] for k in host | verification if k in settings}, overrides)
 
     def test_reject_bad_cache(self):
         with tempfile.TemporaryDirectory() as folder:

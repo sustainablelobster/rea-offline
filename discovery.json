@@ -68,10 +68,8 @@
     "REA_DARWIN_SWIFTC_PATH",
     "REA_DCONF_COMMAND",
     "REA_DOCKER_COMMAND",
-    "REA_DTC_PATH",
     "REA_ELECTRON_EXECUTABLE",
     "REA_ESP_IDF_PATH",
-    "REA_FIRMWARE_MKE2FS_COMMAND",
     "REA_IDA_MCP_CONFIG",
     "REA_PWNDBG_GDB",
     "REA_PWNDBG_VENV_PATH",
@@ -113,5 +111,9 @@
     "third_party/jadx-headless-mcp",
     "third_party/unblob",
     "third_party/wakaru"
+  ],
+  "verification_settings": [
+    "REA_DTC_PATH",
+    "REA_FIRMWARE_MKE2FS_COMMAND"
   ]
 }

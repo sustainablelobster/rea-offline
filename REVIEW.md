@@ -19,17 +19,49 @@ not establish the terms for every file in a distribution.
 
 ## Optional integration review for REA 7.2.0
 
-These decisions cover the Linux x86-64 image. Source metadata and license
-files were inspected without installing the optional providers. The host
-integration tests check configuration preservation only.
+### Four pending packaging decisions
 
-| Integration | Evidence and decision |
-|---|---|
-| Frida 17.31.1 | The [Node package](https://registry.npmjs.org/frida/17.31.1) declares Node >=16, bindings, minimatch and prebuild-install. The bundled Node version satisfies the engine floor. The [tagged binding](https://github.com/frida/frida-node/tree/17.31.1) lacks a standalone original notice. Keep the upstream wxWindows and LGPL supplements. Exclude the binding while native binary provenance, attribution and dependency terms remain open. |
-| ida-pro-mcp 1.4.0 | The [MIT bridge](https://github.com/mrexodia/ida-pro-mcp/blob/1.4.0/LICENSE) depends on [Python >=3.11 and mcp >=1.16.0](https://github.com/mrexodia/ida-pro-mcp/blob/1.4.0/pyproject.toml). This exceeds the bundled Python 3.10 baseline. Keep it with the separately licensed IDA host. No IDA installation was tested. |
-| pwntools 4.15.0 | [REA’s ELF profile](https://github.com/morluto/rea/blob/rea-agents-7.2.0/third_party/pwntools/README.md) requires unchanged caller packages, including pyelftools 0.33 and Unicorn 2.1.2. [PyPI](https://pypi.org/pypi/pwntools/4.15.0/json) lists 24 requirement entries including conditional dependencies. The [license file](https://github.com/Gallopsled/pwntools/blob/3ad86ec5adab1abf9781ca7552a6f5d7cff7a33c/LICENSE-pwntools.txt) identifies GPL and BSD exceptions to MIT. Keep this profile external. |
-| Unicorn 2.1.2 | [PyPI metadata](https://pypi.org/pypi/unicorn/2.1.2/json) identifies BSD and lists test extras. The [project COPYING file](https://github.com/unicorn-engine/unicorn/blob/2.1.2/COPYING) contains GPL v2. Component-level review would be needed to establish terms for the native code and bindings. Keep them in the caller’s environment. |
-| pwndbg 2026.09.15 | [REA’s adapter](https://github.com/morluto/rea/blob/rea-agents-7.2.0/third_party/pwndbg/README.md) expects a host checkout and virtual environment. The [MIT project](https://github.com/pwndbg/pwndbg/blob/55596aa676a2756efb8d67034f31675170eabe48/LICENSE.md) has [156 lock entries](https://github.com/pwndbg/pwndbg/blob/55596aa676a2756efb8d67034f31675170eabe48/uv.lock) including development packages. Its frozen pwntools 4.14.1 and Unicorn 2.1.4 differ from the ELF profile. The two profiles need separate environments. |
+The Linux x86-64 image omits all four candidates below. Each has its own
+entry in `inventory.json` under `pending` and independently blocks publication.
+The other eight reviews cover the current distribution. The host integration
+tests check configuration preservation only.
+
+For each candidate, record either an inclusion decision with verified sources,
+notices and offline compatibility results, or a reasoned exclusion with its
+evidence. Update the inventory, credit classification and regression tests
+together. REA lists Frida under its npm dependencies. The other three have
+individual upstream credit labels.
+
+| Candidate | License evidence | Open decision |
+|---|---|---|
+| Frida 17.31.1 | The [Node binding](https://github.com/frida/frida-node/blob/17.31.1/package.json) declares LGPL-2.0 with the [wxWindows 3.1 exception](https://github.com/frida/frida/blob/17.31.1/COPYING#L24-L44). Clause 2 permits distributing covered binary works under the distributor's own terms. | Identify the native binary's origin and which files the exception covers. Check the JavaScript sources and separately licensed code, including [Gum's third-party notices](https://github.com/frida/frida-gum/blob/17.31.1/COPYING#L46-L106). Preserve [REA's reference texts](https://github.com/morluto/rea/blob/rea-agents-7.2.0/licenses/README.md). The missing standalone notice alone does not establish a redistribution ban. |
+| pwntools 4.15.0 | The [license](https://github.com/Gallopsled/pwntools/blob/3ad86ec5adab1abf9781ca7552a6f5d7cff7a33c/LICENSE-pwntools.txt) covers most files under MIT and identifies exceptions under GPL and BSD terms. | Match the actual files and dependencies to their licenses, copyright notices and any corresponding source requirements. [REA's ELF profile](https://github.com/morluto/rea/blob/rea-agents-7.2.0/third_party/pwntools/README.md) expects unchanged caller packages, including pyelftools 0.33 and Unicorn 2.1.2. |
+| Unicorn 2.1.2 and 2.1.4 | The [2.1.2](https://github.com/unicorn-engine/unicorn/blob/2.1.2/README.md) and [2.1.4](https://github.com/unicorn-engine/unicorn/blob/2.1.4/README.md) engines use GPLv2. The 2.1.2 [Python metadata](https://github.com/unicorn-engine/unicorn/blob/2.1.2/bindings/python/pyproject.toml) says BSD, while the [Python README](https://github.com/unicorn-engine/unicorn/blob/2.1.2/bindings/python/README.md) states GPLv2. | Establish the terms for the binding and native library separately. For each distributed GPL binary, verify matching source, build scripts and notices against [GPLv2 section 3](https://github.com/unicorn-engine/unicorn/blob/2.1.2/COPYING#L119-L162). |
+| pwndbg 2026.09.15 | The [project license](https://github.com/pwndbg/pwndbg/blob/55596aa676a2756efb8d67034f31675170eabe48/LICENSE.md) is MIT. Its [lock](https://github.com/pwndbg/pwndbg/blob/55596aa676a2756efb8d67034f31675170eabe48/uv.lock) includes development dependencies and selects pwntools 4.14.1 and Unicorn 2.1.4. | Separate runtime dependencies from development inputs and check their terms, including [pwntools 4.14.1](https://github.com/Gallopsled/pwntools/blob/4.14.1/LICENSE-pwntools.txt). [REA's adapter](https://github.com/morluto/rea/blob/rea-agents-7.2.0/third_party/pwndbg/README.md) expects a caller-supplied checkout and virtual environment. Its versions differ from the ELF profile. |
+
+### Host integrations and upstream checks
+
+[REA's IDA guide](https://github.com/morluto/rea/blob/rea-agents-7.2.0/docs/providers/ida-provider.md)
+explicitly drops the legacy 1.4 proxy. It supports the
+[ida-pro-mcp 2.x database supervisor](https://github.com/mrexodia/ida-pro-mcp/blob/c133c3853faa111a9b00ee615c013b720d0c4acd/LICENSE),
+[Hex-Rays IDA MCP](https://github.com/HexRaysSA/ida-mcp/blob/v20261008.0.1/LICENSE)
+and the [native ida-free-mcp plugin](https://github.com/0xshlomil/ida-free-mcp/blob/c9d15d98e8a143fc74f6e14037c48f63889b6d6c/LICENSE).
+The three bridge projects use MIT terms. Their use depends on a separately
+licensed IDA host, so the image leaves them with that installation. No IDA
+installation was tested.
+
+The standard terms for [IDA](https://hex-rays.com/eula),
+[Hopper](https://www.hopperapp.com/license_agreement.html),
+[JEB](https://www.pnfsoftware.com/jeb/LICENSE.TXT) and
+[Binary Ninja](https://docs.binary.ninja/about/license/commercial.html)
+restrict sharing their applications. The image excludes these products.
+The other host choices reflect the headless Linux scope and existing user
+environments.
+
+Upstream uses `REA_DTC_PATH` for [device-tree verification](https://github.com/morluto/rea/blob/rea-agents-7.2.0/docs/devicetree.md)
+and `REA_FIRMWARE_MKE2FS_COMMAND` for [fixture generation](https://github.com/morluto/rea/blob/rea-agents-7.2.0/scripts/fixtures/firmware/generate.mjs).
+Discovery reports both under `verification_settings`. Neither utility is an
+offline runtime prerequisite.
 
 ## Before approving a candidate
 

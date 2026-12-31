@@ -88,7 +88,6 @@
   },
   "native": "sources.json",
   "external": {
-    "Frida": "The optional 17.31.1 Node binding and native libraries are excluded. Original binding and prebuild notices remain unresolved. REA's adapter and upstream licensing supplements remain included.",
     "IDA and Hex-Rays": "Vendor application and license required. No redistribution grant established.",
     "Hopper": "No redistribution grant established for the vendor installer.",
     "JEB": "Requires a licensed, caller-operated JEB MCP service.",
@@ -103,13 +102,17 @@
     "Standalone JADX": "The bundled headless MCP server includes its own JADX libraries.",
     "npm, npx and Corepack": "Offline setup registers this launcher directly. Host package managers are optional.",
     "xprop and dconf": "Optional desktop integration uses host settings and utilities.",
-    "dtc and mke2fs": "Optional device-tree compilation and filesystem creation use host utilities.",
-    "ida-pro-mcp": "The 1.4.0 bridge is MIT and declares Python >=3.11 and mcp >=1.16. It runs alongside separately licensed IDA. Compatibility with that host has not been verified.",
-    "pwntools": "REA selects the caller’s unchanged 4.15.0 environment. The release includes MIT, GPL and BSD material. Its dependency graph is separate from Unblob.",
-    "Unicorn": "REA’s ELF profile selects 2.1.2. The PyPI metadata says BSD while upstream includes GPL-2.0 terms. The host supplies the full environment.",
-    "pwndbg": "The 2026.09.15 adapter uses a caller-supplied checkout and virtual environment. Its frozen graph selects pwntools 4.14.1 and Unicorn 2.1.4, incompatible with the ELF profile."
+    "ida-pro-mcp": "REA 7.2.0 supports the ida-pro-mcp 2.x database supervisor, Hex-Rays IDA MCP and the native ida-free-mcp plugin. All three are MIT projects used with a separately licensed IDA host. REA dropped the 1.4 proxy."
+  },
+  "verification_tools": {
+    "dtc": "Upstream uses the device-tree compiler to verify its parser.",
+    "mke2fs": "Upstream generates filesystem fixtures with mke2fs. The image still needs debugfs for Unblob."
   },
   "pending": {
+    "Frida": "The 17.31.1 Node binding declares LGPL-2.0 with the wxWindows 3.1 exception for binary distribution. Check the scope of the exception, native build provenance and third-party notices. Only the REA adapter and reference notices are present.",
+    "pwntools": "Review the MIT, GPL and BSD components and dependencies of the caller-supplied 4.15.0 ELF profile. Its pins differ from pwndbg's.",
+    "Unicorn": "The engine is GPLv2. Check corresponding source and build materials for ELF profile 2.1.2 and pwndbg profile 2.1.4. Reconcile the Python metadata with the source notices.",
+    "pwndbg": "Review the MIT project's 2026.09.15 release and its dependencies. Its caller-supplied environment pins pwntools 4.14.1 and Unicorn 2.1.4 separately from the ELF profile.",
     "Binwalk and firmware": "All 102 Rust source archives have notice evidence. Review its sufficiency, native code in the crates and the other firmware packages.",
     "Unblob": "Reconcile the 14 shared objects in 11 wheels with their actual static dependencies, including LIEF, compression libraries and pyperscan submodules. Cargo locks include build-only candidates.",
     "AppImage runtime": "Review Alpine patch revisions and any remaining static dependencies and relinking requirements against release build provenance.",
@@ -151,8 +154,10 @@
       "IDA Pro and Hex-Rays decompilers",
       "JEB",
       "LLDB / LLVM",
+      "ida-pro-mcp"
+    ],
+    "pending": [
       "Unicorn",
-      "ida-pro-mcp",
       "pwndbg",
       "pwntools"
     ],

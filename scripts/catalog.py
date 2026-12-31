@@ -15,10 +15,11 @@ from fetch import ROOT, digest
 HOST_SETTINGS = {
     'REA_AGENT_ENV_COMMAND', 'REA_BUILD_COMPUTER_REA_ARCHIVE', 'REA_DOCKER_COMMAND',
     'REA_BROWSER_EXECUTABLE', 'REA_ELECTRON_EXECUTABLE', 'REA_DCONF_COMMAND',
-    'REA_XPROP_COMMAND', 'REA_DTC_PATH', 'REA_FIRMWARE_MKE2FS_COMMAND',
+    'REA_XPROP_COMMAND',
     'REA_PWNDBG_GDB', 'REA_PWNDBG_VENV_PATH', 'REA_PWNTOOLS_PYTHON',
     'REA_CUTTER_BRIDGE_DIR', 'REA_DARWIN_SWIFTC_PATH', 'REA_ESP_IDF_PATH', 'REA_IDA_MCP_CONFIG',
 }
+VERIFICATION_SETTINGS = {'REA_DTC_PATH', 'REA_FIRMWARE_MKE2FS_COMMAND'}
 EXCLUDED_COMMANDS = {
     'agent-env', 'docker', 'chrome', 'chromium', 'chromedriver', 'firefox', 'cutter', 'frida',
     'jadx', 'jadx-gui', 'npm', 'npx', 'corepack', 'xprop', 'dconf', 'dtc', 'mke2fs',
@@ -56,12 +57,14 @@ def discover(archive):
     result['reviewed_tree'] = evidence.hexdigest()
     launcher = (ROOT/'packaging/AppRun').read_text()
     bundled = set(re.findall(r'^\s*export (REA_\w+)=', launcher, re.M))
-    if bundled & HOST_SETTINGS:
-        raise ValueError(f'Unexpected defaults for host settings: {bundled & HOST_SETTINGS}')
+    unexpected = bundled & (HOST_SETTINGS | VERIFICATION_SETTINGS)
+    if unexpected:
+        raise ValueError(f'Unexpected defaults for host or verification settings: {unexpected}')
     result['bundled_settings'] = sorted(names & bundled)
     result['host_settings'] = sorted(names & HOST_SETTINGS)
+    result['verification_settings'] = sorted(names & VERIFICATION_SETTINGS)
     # Preserve unknown settings and non-tool configuration for manual review.
-    result['settings'] = sorted(names - bundled - HOST_SETTINGS)
+    result['settings'] = sorted(names - bundled - HOST_SETTINGS - VERIFICATION_SETTINGS)
     return result
 
 

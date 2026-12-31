@@ -103,16 +103,26 @@ preserves caller-supplied paths and leaves installation to the operator.
 - Desktop builds use your AgentEnv installation, Docker client and daemon,
   container images and runtime archive. Supply `REA_AGENT_ENV_COMMAND`,
   `REA_DOCKER_COMMAND` and `REA_BUILD_COMPUTER_REA_ARCHIVE` as needed.
-- Optional desktop and firmware operations can use host xprop, dconf, dtc and
-  mke2fs. Their overrides are `REA_XPROP_COMMAND`, `REA_DCONF_COMMAND`,
-  `REA_DTC_PATH` and `REA_FIRMWARE_MKE2FS_COMMAND`.
+- Optional desktop operations use host xprop and dconf. Their overrides are
+  `REA_XPROP_COMMAND` and `REA_DCONF_COMMAND`.
+- IDA integrations use an existing licensed installation and a compatible
+  MCP bridge. REA 7.2.0 dropped support for the legacy ida-pro-mcp 1.4 proxy.
 
-The IDA bridge and optional Python profiles remain host integrations.
-The ELF and pwndbg profiles require different versions of the same packages.
-Frida is external. The image retains REA's adapter and reference notices.
-See the [integration review](REVIEW.md#optional-integration-review-for-rea-720)
-for dependency versions, evidence and compatibility limits.
+### Open packaging decisions
 
+Frida, pwntools, Unicorn and pwndbg are absent from the image. **Each
+requires a documented inclusion or exclusion decision before publication.**
+The image keeps REA's Frida adapter and reference notices. REA currently
+expects caller-supplied Python environments for the ELF and pwndbg profiles,
+which require different versions of the same packages. See the
+[integration review](REVIEW.md#optional-integration-review-for-rea-720)
+for license terms, compatibility and the evidence still needed.
+
+### Tools omitted from the runtime
+
+Upstream uses `dtc` to check device-tree parsing and `mke2fs` to generate
+test fixtures. Neither is required for ordinary offline use. Unblob still
+uses the bundled `debugfs`.
 Standalone JADX, npm, npx and Corepack are unnecessary for the bundled
 providers and setup. See [the inventory](inventory.json) for remaining gaps.
 
@@ -167,9 +177,10 @@ unrecognized upstream registration code and changed discovery metadata.
 - [sources.json](sources.json) locks downloads, including the npm distribution,
   upstream source, native packages, corresponding source files and license texts.
 - [inventory.json](inventory.json) records pinned providers, preliminary license
-  labels, external requirements and open reviews. [discovery.json](discovery.json)
-  records upstream manifest fingerprints and separates launcher defaults
-  (`bundled_settings`) from optional host integrations (`host_settings`).
+  labels, external requirements, verification tools and open reviews.
+  [discovery.json](discovery.json) records upstream manifest fingerprints,
+  launcher defaults (`bundled_settings`), optional host integrations
+  (`host_settings`) and upstream test settings (`verification_settings`).
   Other detected keys remain in `settings` for review.
   Heuristic discovery requires review of documentation and newly added integrations.
 - [providers.json](providers.json) records observed release feeds. Newer
@@ -263,13 +274,13 @@ does not depend on the reviewer's identity type. Older releases are retained.
 
 ## Transport measurements
 
-The REA 7.2.0 development image uses Zstandard level 9. Additional sources
-and license evidence added 48,152,576 bytes (2.8%) since `03de639`. It fits
+The REA 7.2.0 build at `ee28675` used Zstandard level 9. Additional sources
+and license evidence added 48,152,576 bytes (2.8%) since `03de639`. It fit
 in one release asset with 365 MiB to spare under the 2 GiB threshold.
 A forced multipart test split the same image at 1 GiB and restored it
 byte for byte.
 
-| Measurement | Earlier build `ebd85b1` | Headless build `03de639` | Current build |
+| Measurement | Earlier build `ebd85b1` | Headless build `03de639` | Build `ee28675` |
 |---|---:|---:|---:|
 | AppImage bytes | 2,992,499,192 | 1,716,345,336 | 1,764,497,912 |
 | Pinned inputs | 995 | 585 | 762 |
