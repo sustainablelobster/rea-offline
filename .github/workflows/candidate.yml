@@ -36,13 +36,20 @@ jobs:
       - name: Prefetch locked sources and build tools
         run: |
           df -h /
+          # An upstream mirror can return 502 after most inputs are already in the store.
+          retry_prefetch() {
+            "$@" && return 0
+            echo "::warning::Prefetch failed. Retrying once with the same pinned hashes."
+            sleep 10
+            "$@"
+          }
           # zlib.net has returned inconsistent bytes to hosted runners.
           # Seed the same fixed-output path from the upstream release.
           version=$(jq -er '."runtime-zlib-src".version' sources.json)
           sha=$(jq -er '."runtime-zlib-src".sha256' sources.json)
-          nix store prefetch-file --name runtime-zlib-src --expected-hash "$sha" \
+          retry_prefetch nix store prefetch-file --name runtime-zlib-src --expected-hash "$sha" \
             "https://github.com/madler/zlib/releases/download/v$version/zlib-$version.tar.gz"
-          nix build --no-link .#fetch .#builder
+          retry_prefetch nix build --no-link .#fetch .#builder
           nix flake check --no-build
           python3 -m unittest discover -s tests
       - name: Assemble offline
