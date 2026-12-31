@@ -7,20 +7,16 @@ The `sources` directory holds upstream archives and distribution patches.
 Firmware sources and Nix recipes are under `firmware/sources`. The
 `ghidra` directory holds the source ZIPs and BSim PostgreSQL build kit.
 
-The runtime links libfuse 3.15.0 statically. Its license and the LGPL 2.1
+The runtime links libfuse statically. Its license and the LGPL 2.1
 text are in the AppImage under `legal/notices/runtime-libfuse-src`. Recipients may modify the
 library, relink it, and reverse engineer the combined work to debug those
 modifications. No signing key or publisher service is needed.
 
 ## AppImage runtime
 
-On x86-64 Alpine 3.21 prepare the toolchain listed in
-`runtime-src/scripts/docker/Dockerfile` inside the source archive.
-Use bash, alpine-sdk, util-linux, file, autoconf, automake, libtool, xz,
-eudev-dev, gettext-dev, linux-headers, meson, clang, musl-dev and
-mimalloc-dev. The tested environment used musl 1.2.5 and mimalloc 2.1.7.
-Use a clean directory with no conflicting /usr/local libraries. After
-installing the tools the following steps work offline.
+Use the x86-64 Alpine release and build dependencies listed in
+`scripts/docker/Dockerfile` inside `sources/runtime-src`. Start with a clean
+build environment. After installing the tools the following steps work offline.
 
 Set `image` to the absolute path of the original AppImage.
 From the writable `REA-sources` directory, run
@@ -68,13 +64,14 @@ corresponding consolidated pattern in the pinned archive and is omitted.
 
 ## YARA-X and glibc
 
-The Linux yr build statically links Ubuntu glibc 2.43-2ubuntu2.7. The
+The Linux yr build statically links Ubuntu glibc. The
 distribution source descriptor, tarballs and signature are in
 `sources/yr-glibc_*-src`. Remove the outer `yr-` and `-src`
 from those filenames in a temporary directory and extract the .dsc
 with dpkg-source. The Debian rules and patches are part of the source.
-Use an isolated Ubuntu 26.04 build environment to build and install the
-modified libc development libraries. Do not replace the host libc.
+Use an isolated Ubuntu build environment matching the release named in
+`debian/changelog` to build and install the modified libc development
+libraries. Do not replace the host libc.
 
 Extract `sources/yr-src` as tar. It contains the release Cargo
 workspace, Cargo.lock and the release workflow. Only test fixtures,

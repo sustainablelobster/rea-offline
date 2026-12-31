@@ -8,7 +8,7 @@
       inherit (pkgs) lib;
       firmware = import ./packaging/firmware.nix { inherit pkgs; };
       tools = with pkgs; [
-        python3 curl cacert dpkg unzip zip squashfsTools xz zstd _7zz
+        python3 curl cacert dpkg unzip zip squashfsTools xz zstd
         binutils gnumake jq git
       ];
       entries = builtins.fromJSON (builtins.readFile ./sources.json);

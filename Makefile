@@ -1,4 +1,4 @@
-.PHONY: fetch build repro inventory audit test smoke update benchmark release
+.PHONY: fetch build repro inventory audit test smoke update release
 fetch:
 	nix build --no-link .\#fetch .\#builder
 
@@ -29,9 +29,6 @@ smoke:
 
 update:
 	python3 scripts/update.py
-
-benchmark:
-	python3 scripts/benchmark.py --matrix
 
 release: test build smoke audit
 	@echo 'Candidate tested locally. A version tag on main triggers a fresh build and release.'

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Run from a writable directory with the Alpine 3.21 build dependencies
-# listed in runtime-src/scripts/docker/Dockerfile. No install or network.
+# Run in a writable directory with the Alpine dependencies listed in
+# scripts/docker/Dockerfile in the runtime source archive. No install or network.
 set -euo pipefail
 sources=$(realpath "${1:-$(dirname "$0")/../sources}")
 output=$PWD/runtime-x86_64

@@ -25,7 +25,6 @@ IMAGE = release.IMAGE
 EPOCH = 1735689600
 COMPRESS = {
     "zstd": ["-comp", "zstd", "-Xcompression-level", "9"],
-    "xz": ["-comp", "xz", "-Xbcj", "x86"],
     "store": ["-noI", "-noD", "-noF", "-noX"],
     "fast": ["-comp", "zstd", "-Xcompression-level", "3"],
 }
