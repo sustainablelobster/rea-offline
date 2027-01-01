@@ -1,5 +1,7 @@
 """Summarize the staged update separately from releases we only discovered."""
 import json
+from itertools import chain
+import re
 import subprocess
 
 
@@ -17,21 +19,36 @@ def records(ref):
         if 'maven' in item:
             name, version = item['maven'].rsplit(':', 1)
             deps.setdefault(name, []).append(version)
-        elif item.get('mitmdump_only'):
-            name, version = item['reference'].rsplit('-', 1)
-            deps.setdefault('mitmdump / '+name, []).append(version)
-        elif 'frozen' in item or 'package' in item:
+        elif 'reference' in item:
+            # Include shared versions that are still required by another tool.
+            name, version = re.fullmatch(r'(.+)-(\d+\.\d+\.\d+.*)', item['reference']).groups()
+            deps.setdefault('Rust / '+name, []).append(version)
+        elif 'frozen' in item:
+            deps['mitmdump / '+item['frozen']] = [item['version']]
+        elif 'package' in item:
             deps[key] = [item['version']]
     for item in components:
         deps[item['parent']+' / '+item['name']] = [item['version']]
-    licenses = {name: item['license'] for rows in (tools, sources) for name, item in rows.items()
-                if 'license' in item}
-    return versions, {k: ', '.join(sorted(v)) for k, v in deps.items()}, licenses
+    licenses = {}
+    for key, item in chain(tools.items(), sources.items()):
+        if 'license' in item:
+            name = item['maven'].rsplit(':', 1)[0] if 'maven' in item else key
+            licenses.setdefault(name, set()).add(item['license'])
+    licenses = {k: ', '.join(sorted(v)) for k, v in licenses.items()}
+    return versions, deps, licenses
 
 
-def changes(title, before, after, empty):
-    lines = [f'- {name} — {before.get(name, "absent")} → {after.get(name, "absent")}'
-             for name in sorted(before.keys() | after.keys()) if before.get(name) != after.get(name)]
+def changes(title, before, after, empty, *, multiple=False):
+    lines = []
+    for name in sorted(before.keys() | after.keys()):
+        old, new = before.get(name), after.get(name)
+        if multiple:
+            previous, current = set(old or []), set(new or [])
+            old = ', '.join(sorted(previous - current))
+            new = ', '.join(sorted(current - previous))
+        if old != new:
+            delta = f'{old} → {new}' if old and new else (f'added {new}' if new else f'removed {old}')
+            lines.append(f'- {name} — {delta}')
     if lines or empty:
         print('### '+title)
         print('\n'.join(lines) or empty)
@@ -42,6 +59,6 @@ if __name__ == '__main__':
     old = records('HEAD')
     staged = records('')
     changes('Bundled tools', old[0], staged[0], 'No bundled tool version changes.')
-    changes('Dependencies', old[1], staged[1], '')
+    changes('Dependencies', old[1], staged[1], '', multiple=True)
     changes('Declared license changes', old[2], staged[2], 'No changes to declared licenses.')
     print('Available releases in `providers.json` are tracked separately from the versions in the AppImage.')

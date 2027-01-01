@@ -59,21 +59,27 @@ esac
         (self.work/'inventory.json').write_text('{"tools":{"rea":{"version":"7.2.0","license":"MIT"}}}')
         (self.work/'sources.json').write_text('{"rea":{"sha256":"abc"},"example":{"license":"ISC"}}')
         proposal = self.propose()
-        self.assertIn('rea — absent → MIT', proposal)
-        self.assertIn('example — absent → ISC', proposal)
+        self.assertIn('rea — added MIT', proposal)
+        self.assertIn('example — added ISC', proposal)
 
     def test_held_updates_and_dependency_summary(self):
         (self.work/'tmp').mkdir()
         (self.work/'tmp/held-updates.md').write_text('- tool held at 1.0.0 — missing dependency')
         self.assertIn('issue create', self.propose())
         self.assertNotIn('issue create', self.propose(EXISTING='12'))
+        (self.work/'sources.json').write_text('{"old":{"reference":"shared-1.0.0"}}')
+        self.git('add', 'sources.json')
+        self.git('-c', 'user.name=Test', '-c', 'user.email=test@example.org', 'commit', '-qm', 'shared')
+        (self.work/'sources.json').write_text(
+            '{"old":{"reference":"shared-1.0.0"},"new":{"reference":"shared-1.1.0","mitmdump_only":true}}')
         (self.work/'inventory.json').write_text('{"tools":{"rea":{"version":"7.2.1"}}}')
         (self.work/'packaging/components.json').write_text(
             '[{"name":"libpng","parent":"apktool","version":"2"}]')
         (self.work/'packaging/ubuntu-snapshot').write_text('20270101T000000Z')
         proposal = self.propose()
         self.assertIn('rea — 7.2.0 → 7.2.1', proposal)
-        self.assertIn('apktool / libpng — absent → 2', proposal)
+        self.assertIn('apktool / libpng — added 2', proposal)
+        self.assertIn('Rust / shared — added 1.1.0', proposal)
         self.assertIn('missing dependency', proposal)
         self.assertNotIn('issue create', proposal)
 
