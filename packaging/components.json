@@ -74,6 +74,6 @@
     "name": "libpng",
     "notice": "legal/notices/aapt2-libpng-license",
     "parent": "apktool",
-    "version": "1.6.44"
+    "version": "1.6.51"
   }
 ]

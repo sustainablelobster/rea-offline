@@ -6,7 +6,7 @@
       "github": "morluto/rea"
     },
     "node": {
-      "version": "24.22.1",
+      "version": "24.24.0",
       "license": "MIT",
       "github": "nodejs/node"
     },
@@ -36,7 +36,7 @@
       "github": "1013503897/jadx-headless-mcp"
     },
     "apktool": {
-      "version": "3.0.3",
+      "version": "3.1.0",
       "license": "Apache-2.0",
       "github": "iBotPeaches/Apktool"
     },
@@ -81,7 +81,7 @@
       "github": "dotnet/runtime"
     },
     "mitmdump": {
-      "version": "12.3.1",
+      "version": "12.3.2",
       "license": "MIT",
       "github": "mitmproxy/mitmproxy"
     },

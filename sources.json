@@ -1,156 +1,156 @@
 {
   "aapt2-blueprint-notice": {
     "notice_for": "aapt2",
-    "sha256": "e23ac29fa6cebe09e6d5f2a69c64da8e00207f615584aff007a9c87b74ca306c",
-    "url": "https://raw.githubusercontent.com/iBotPeaches/platform_frameworks_base/7d48cfa62609bcc242a1534adb1d355ebe5138a6/tools/aapt2/Android.bp"
+    "sha256": "9bb4c0985a550dc96a83a4955a03538cc524a6ab78e35b2f7b86e656dafbe6d4",
+    "url": "https://raw.githubusercontent.com/iBotPeaches/platform_frameworks_base/ddcd508ec1be65dd0f3af86372be47e937e81f20/tools/aapt2/Android.bp"
   },
   "aapt2-build-notice": {
     "notice_for": "aapt2",
-    "sha256": "b832425618cdc2ae988565cdb7c2052c958503ed06a8d5e897b0a094005c9965",
-    "url": "https://raw.githubusercontent.com/iBotPeaches/Apktool/v3.0.3/INTERNAL.md"
+    "sha256": "13987c02f181403064512471ec1c95a3e80bea29dc20eeafa859601ac0505219",
+    "url": "https://raw.githubusercontent.com/iBotPeaches/Apktool/v3.1.0/INTERNAL.md"
   },
   "aapt2-darwin-clang-notice": {
     "notice_for": "aapt2",
     "notice_format": "gitiles",
     "payload_sha256": "f96f763beb66a7ba7a667647fc64c0226ace875e590c831fdd9579ec1c1d91e1",
     "sha256": "962a6e33181071f88164e9796d09d2a4f85923a76254dcf6d4b3949284161299",
-    "url": "https://android.googlesource.com/platform/prebuilts/clang/host/darwin-x86/+/refs/tags/android-16.0.0_r1/clang-r547379/NOTICE?format=TEXT"
+    "url": "https://android.googlesource.com/platform/prebuilts/clang/host/darwin-x86/+/refs/tags/android-17.0.0_r1/clang-r584948b/NOTICE?format=TEXT"
   },
   "aapt2-external-abseil-cpp-authors-notice": {
     "notice_for": "aapt2",
     "notice_format": "gitiles",
     "payload_sha256": "1fd39030c119b4c97014f59e0ad0ed65f23475bbdf55a52740f31eb82b34b4ee",
     "sha256": "752029a9281a9c969358761dd038e0afcd9a55f57a970974b484c37b52899853",
-    "url": "https://android.googlesource.com/platform/external/abseil-cpp/+/refs/tags/android-16.0.0_r1/AUTHORS?format=TEXT"
+    "url": "https://android.googlesource.com/platform/external/abseil-cpp/+/refs/tags/android-17.0.0_r1/AUTHORS?format=TEXT"
   },
   "aapt2-external-abseil-cpp-license-notice": {
     "notice_for": "aapt2",
     "notice_format": "gitiles",
     "payload_sha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747",
     "sha256": "cb63961fac969b523344c5c40ec27ef60d7e8c7b34d2ef63548eb19f35a261e4",
-    "url": "https://android.googlesource.com/platform/external/abseil-cpp/+/refs/tags/android-16.0.0_r1/LICENSE?format=TEXT"
+    "url": "https://android.googlesource.com/platform/external/abseil-cpp/+/refs/tags/android-17.0.0_r1/LICENSE?format=TEXT"
   },
   "aapt2-external-compiler-rt-license.txt-notice": {
     "notice_for": "aapt2",
     "notice_format": "gitiles",
     "payload_sha256": "415ec2b15961f8b34859a50af386663f552bb62b9fffd69e8eb676c792ea022e",
     "sha256": "45bdf37c20ed7e79ac770b612d15680241f23f959d5d4d0f740d26b1b87b11ee",
-    "url": "https://android.googlesource.com/platform/external/compiler-rt/+/refs/tags/android-16.0.0_r1/LICENSE.TXT?format=TEXT"
+    "url": "https://android.googlesource.com/platform/external/compiler-rt/+/refs/tags/android-17.0.0_r1/LICENSE.TXT?format=TEXT"
   },
   "aapt2-external-compiler-rt-notice": {
     "notice_for": "aapt2",
     "notice_format": "gitiles",
     "payload_sha256": "ea8dc0b8122a4b33e9aaa87eb39842e4b8eb25056e0abe54d4815412664f195f",
     "sha256": "7a05edd58238213686ccbf69228fc62aac44d10857e873e83b0ac7736cbfc45e",
-    "url": "https://android.googlesource.com/platform/external/compiler-rt/+/refs/tags/android-16.0.0_r1/NOTICE?format=TEXT"
+    "url": "https://android.googlesource.com/platform/external/compiler-rt/+/refs/tags/android-17.0.0_r1/NOTICE?format=TEXT"
   },
   "aapt2-external-expat-copying-notice": {
     "notice_for": "aapt2",
     "notice_format": "gitiles",
-    "payload_sha256": "122f2c27000472a201d337b9b31f7eb2b52d091b02857061a8880371612d9534",
-    "sha256": "b37cadf14897eeb139b30cac02570950a5bfc0e65f119fae4ea0bf4125ef680a",
-    "url": "https://android.googlesource.com/platform/external/expat/+/refs/tags/android-16.0.0_r1/COPYING?format=TEXT"
+    "payload_sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+    "sha256": "7004952702402557a3d1613542ecd5ecbe458063e5bebea1b6383e9149fab0a1",
+    "url": "https://android.googlesource.com/platform/external/expat/+/refs/tags/android-17.0.0_r1/COPYING?format=TEXT"
   },
   "aapt2-external-fmtlib-license-notice": {
     "notice_for": "aapt2",
     "notice_format": "gitiles",
     "payload_sha256": "07580f2a3b35709ce703d523f447b242f6dfec7582a8c0df102c7fa2849375f8",
     "sha256": "4ce68d0ce372f96599c832261e2467363297d6a7d1104a1fe179afb16acde0a7",
-    "url": "https://android.googlesource.com/platform/external/fmtlib/+/refs/tags/android-16.0.0_r1/LICENSE?format=TEXT"
+    "url": "https://android.googlesource.com/platform/external/fmtlib/+/refs/tags/android-17.0.0_r1/LICENSE?format=TEXT"
   },
   "aapt2-external-fmtlib-notice": {
     "notice_for": "aapt2",
     "notice_format": "gitiles",
     "payload_sha256": "560d39617dfb4b4e4088597291a070ed6c3a8d67668114ed475c673430c3e49a",
     "sha256": "292be1e916f2083fdd2efb0e8f50ca6a9805430a97162ed35e9eb0854b2c85be",
-    "url": "https://android.googlesource.com/platform/external/fmtlib/+/refs/tags/android-16.0.0_r1/NOTICE?format=TEXT"
+    "url": "https://android.googlesource.com/platform/external/fmtlib/+/refs/tags/android-17.0.0_r1/NOTICE?format=TEXT"
   },
   "aapt2-external-libcxx-license.txt-notice": {
     "notice_for": "aapt2",
     "notice_format": "gitiles",
     "payload_sha256": "c1938c0e9e90639d1e8f5a7f6bebaab83a3642e0ee44295a4c69934686d0bda8",
     "sha256": "5ce28f993fd5ec08ff1b92acdc2586fb5fa47f7e152aa752c54a913a5e9aba9b",
-    "url": "https://android.googlesource.com/platform/external/libcxx/+/refs/tags/android-16.0.0_r1/LICENSE.TXT?format=TEXT"
+    "url": "https://android.googlesource.com/platform/external/libcxx/+/refs/tags/android-17.0.0_r1/LICENSE.TXT?format=TEXT"
   },
   "aapt2-external-libcxxabi-license.txt-notice": {
     "notice_for": "aapt2",
     "notice_format": "gitiles",
     "payload_sha256": "8b756f8a0b731b67d18714ee3d11b2e182e5c8dac49ddad542e6237ce513d7c6",
     "sha256": "3c9a6b6ce3b51cd0b226d09430b10ad4ed6c691cfde2ce1b22ea036bb4c1657d",
-    "url": "https://android.googlesource.com/platform/external/libcxxabi/+/refs/tags/android-16.0.0_r1/LICENSE.TXT?format=TEXT"
+    "url": "https://android.googlesource.com/platform/external/libcxxabi/+/refs/tags/android-17.0.0_r1/LICENSE.TXT?format=TEXT"
   },
   "aapt2-external-protobuf-license-notice": {
     "notice_for": "aapt2",
     "notice_format": "gitiles",
     "payload_sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d",
     "sha256": "481ee6d790091beec990ee4e48c8cc5361be3802d069fd37e156008532ca8b83",
-    "url": "https://android.googlesource.com/platform/external/protobuf/+/refs/tags/android-16.0.0_r1/LICENSE?format=TEXT"
+    "url": "https://android.googlesource.com/platform/external/protobuf/+/refs/tags/android-17.0.0_r1/LICENSE?format=TEXT"
   },
   "aapt2-external-zlib-license-notice": {
     "notice_for": "aapt2",
     "notice_format": "gitiles",
-    "payload_sha256": "e1cfcc55c325b3f78cf55df9664abaa066e2271dffe8213347d9fccdfbac8f2c",
-    "sha256": "a933cce44298f130692ed93dd7820bb26de792251c4b4c4677bf746f4dd9492d",
-    "url": "https://android.googlesource.com/platform/external/zlib/+/refs/tags/android-16.0.0_r1/LICENSE?format=TEXT"
+    "payload_sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2",
+    "sha256": "4255935493100ef0be83cdf53303765c43abccdf482a2149376903d3d465e31d",
+    "url": "https://android.googlesource.com/platform/external/zlib/+/refs/tags/android-17.0.0_r1/LICENSE?format=TEXT"
   },
   "aapt2-framework-notice": {
     "notice_for": "aapt2",
     "sha256": "cf4dd7cea5b6bcd2622ddd3529b3c74d16ba2b4db444575bc6f5c33f8a960530",
-    "url": "https://raw.githubusercontent.com/iBotPeaches/platform_frameworks_base/7d48cfa62609bcc242a1534adb1d355ebe5138a6/NOTICE"
+    "url": "https://raw.githubusercontent.com/iBotPeaches/platform_frameworks_base/ddcd508ec1be65dd0f3af86372be47e937e81f20/NOTICE"
   },
   "aapt2-frameworks-native-notice": {
     "notice_for": "aapt2",
     "notice_format": "gitiles",
     "payload_sha256": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc",
     "sha256": "748353893e4ccff29e9f3d4f43de9f09fed9c628e5b747608f992f7edbe6aa33",
-    "url": "https://android.googlesource.com/platform/frameworks/native/+/refs/tags/android-16.0.0_r1/NOTICE?format=TEXT"
+    "url": "https://android.googlesource.com/platform/frameworks/native/+/refs/tags/android-17.0.0_r1/NOTICE?format=TEXT"
   },
   "aapt2-libpng-license": {
     "notice_for": "aapt2",
-    "sha256": "7317e078e2d3b5d7ba5a6159e650945153262b44b76f6700f8e9edb261c5143e",
-    "url": "https://raw.githubusercontent.com/pnggroup/libpng/v1.6.44/LICENSE"
+    "sha256": "16d9daaafbf63a31a5bdc91d4600972548fef5aaa1244202393288dbd079c49a",
+    "url": "https://raw.githubusercontent.com/pnggroup/libpng/v1.6.51/LICENSE"
   },
   "aapt2-linux-clang-notice": {
     "notice_for": "aapt2",
     "notice_format": "gitiles",
     "payload_sha256": "f96f763beb66a7ba7a667647fc64c0226ace875e590c831fdd9579ec1c1d91e1",
     "sha256": "962a6e33181071f88164e9796d09d2a4f85923a76254dcf6d4b3949284161299",
-    "url": "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+/refs/tags/android-16.0.0_r1/clang-r547379/NOTICE?format=TEXT"
+    "url": "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+/refs/tags/android-17.0.0_r1/clang-r584948b/NOTICE?format=TEXT"
   },
   "aapt2-mingw-notice": {
     "notice_for": "aapt2",
     "notice_format": "gitiles",
     "payload_sha256": "4666db9dcb517144c786372783cf026a648e3af722d6c56f84f643ccee7aaa57",
     "sha256": "c3137f65aaa7299c242f8e1af822128f5d762e2785cd2a47a90fee0448bd5c75",
-    "url": "https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/host/x86_64-w64-mingw32-4.8/+/refs/tags/android-16.0.0_r1/NOTICE?format=TEXT"
+    "url": "https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/host/x86_64-w64-mingw32-4.8/+/refs/tags/android-17.0.0_r1/NOTICE?format=TEXT"
   },
   "aapt2-system-core-libcutils-notice": {
     "notice_for": "aapt2",
     "notice_format": "gitiles",
     "payload_sha256": "38751245389e1e23f73e6f5384b5cbe7fa972cc4410c5adc9c04b082a0b9561a",
     "sha256": "57b452d74748db9e319d5c80f2305cb1556f3da48da1e8033abeb5cfa4fb8e4d",
-    "url": "https://android.googlesource.com/platform/system/core/+/refs/tags/android-16.0.0_r1/libcutils/NOTICE?format=TEXT"
+    "url": "https://android.googlesource.com/platform/system/core/+/refs/tags/android-17.0.0_r1/libcutils/NOTICE?format=TEXT"
   },
   "aapt2-system-core-libutils-notice": {
     "notice_for": "aapt2",
     "notice_format": "gitiles",
     "payload_sha256": "38751245389e1e23f73e6f5384b5cbe7fa972cc4410c5adc9c04b082a0b9561a",
     "sha256": "57b452d74748db9e319d5c80f2305cb1556f3da48da1e8033abeb5cfa4fb8e4d",
-    "url": "https://android.googlesource.com/platform/system/core/+/refs/tags/android-16.0.0_r1/libutils/NOTICE?format=TEXT"
+    "url": "https://android.googlesource.com/platform/system/core/+/refs/tags/android-17.0.0_r1/libutils/NOTICE?format=TEXT"
   },
   "aapt2-system-libbase-notice": {
     "notice_for": "aapt2",
     "notice_format": "gitiles",
     "payload_sha256": "e0afbb47be661ce2076d21a1d4dc02caa58b7c215ab7ff9d151b6724be341f77",
     "sha256": "50cf79e995c66ddc476e954de01da095f8e70ee2b2e88543bbd7dd65936154fa",
-    "url": "https://android.googlesource.com/platform/system/libbase/+/refs/tags/android-16.0.0_r1/NOTICE?format=TEXT"
+    "url": "https://android.googlesource.com/platform/system/libbase/+/refs/tags/android-17.0.0_r1/NOTICE?format=TEXT"
   },
   "aapt2-system-logging-liblog-notice": {
     "notice_for": "aapt2",
     "notice_format": "gitiles",
     "payload_sha256": "f09747e3bc87e0ec3bdea983b37e18eeda223e01e678f76418a8a731ed8f590f",
     "sha256": "8f0ff742b62ec82b150f587fdc88961262621c92bb06306bf0e41460dcd90893",
-    "url": "https://android.googlesource.com/platform/system/logging/+/refs/tags/android-16.0.0_r1/liblog/NOTICE?format=TEXT"
+    "url": "https://android.googlesource.com/platform/system/logging/+/refs/tags/android-17.0.0_r1/liblog/NOTICE?format=TEXT"
   },
   "adb.deb": {
     "files": {
@@ -288,28 +288,28 @@
   "apktool": {
     "resources": {
       "prebuilt/android-framework.jar": {
-        "sha256": "5dd984016ed5a5eb0eef866e2c6e8cd352e1427828ec23adb18005cf5648f3d7",
-        "size": 4488013
+        "sha256": "bcc238a7c2171417e1af9a064e664da765033ec03b9b7f05a30821386e34c59e",
+        "size": 5141411
       },
       "prebuilt/linux/aapt2": {
-        "sha256": "df312db814c018019b2b79a993b041b738d7b76f4a8f28da25bc874a026368cc",
-        "size": 6449680
+        "sha256": "6fbed5edaddcfbee99a3ae6e7208c8654c6cb2bedb4ed5cbbf4e154d7d38a745",
+        "size": 6135688
       },
       "prebuilt/macosx/aapt2": {
-        "sha256": "5a06b9d0561bcdc88fb20acd676b740ab9159aae41c872685934b6cbd1b1cd28",
-        "size": 10647944
+        "sha256": "810ced42f22857d7304a9c0375b4c92473949e8d7175cb3848b2fb7e45284792",
+        "size": 10075352
       },
       "prebuilt/windows/aapt2.exe": {
-        "sha256": "2624809203189839a9813ef1806b5870ad6d030cfd99065bd0560c0e2cff7702",
-        "size": 5417472
+        "sha256": "67164534584a98fea6f2d1646daeff5187a536244e4f28cd3345f02f197fb68e",
+        "size": 5026304
       }
     },
-    "sha256": "dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423",
-    "url": "https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar"
+    "sha256": "3f842b204c9f4a6ace43bf6faa67edb7d2b2f816b62c64242332d87554864713",
+    "url": "https://github.com/iBotPeaches/Apktool/releases/download/v3.1.0/apktool_3.1.0.jar"
   },
   "apktool-license": {
     "sha256": "c49c53fdc79e1143a1892eb7333b595eecdbe40623e72be325267db28cb72114",
-    "url": "https://raw.githubusercontent.com/iBotPeaches/Apktool/v3.0.3/LICENSE.md"
+    "url": "https://raw.githubusercontent.com/iBotPeaches/Apktool/v3.1.0/LICENSE.md"
   },
   "appdirs-1.4.4-py2.py3-none-any.whl": {
     "license": "See wheel metadata",
@@ -2191,12 +2191,11 @@
     "frozen": "aioquic",
     "license": "BSD-3-Clause",
     "members": {
-      "aioquic/_buffer.abi3.so": "af4bf090e0a1dc152565b7fb962e683961701f4220cba7bc7542700ae1c8fdc4",
-      "aioquic/_crypto.abi3.so": "d658b1005ff118f761bcdb73b307258538efbc294c37d28398af7f1ab2657b09"
+      "aioquic/_buffer.abi3.so": "e4329542a8f44b2d905bf2961b0c965c995f28aa90087e74a45cda1c4a57b033"
     },
-    "sha256": "43ae3b11d43400a620ca0b4b4885d12b76a599c2cbddba755f74bebfa65fe587",
-    "url": "https://files.pythonhosted.org/packages/b0/0f/4a280923313b831892caaa45348abea89e7dd2e4422a86699bb0e506b1dd/aioquic-1.2.0-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
-    "version": "1.2.0"
+    "sha256": "c33f516ac387fef66e699a0e9583b2f03353d921abc7f011d4403148a3323da6",
+    "url": "https://files.pythonhosted.org/packages/5f/ce/db440969639362fe1073fc5f17b10cc14be68312392b1e41318a02967e18/aioquic-1.9.3-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "version": "1.9.3"
   },
   "frozen-bcrypt": {
     "frozen": "bcrypt",
@@ -2242,35 +2241,35 @@
     "frozen": "mitmproxy-linux",
     "license": "MIT",
     "members": {
-      "mitmproxy-linux-redirector": "93049ca65327f64eadbb49267eefb800d4721247350b58afbf9cb2ad85e87895"
+      "mitmproxy-linux-redirector": "30f014783523513bfa9d410ef01fea916ae73aabe88d48e7d98994a274d3d80d"
     },
-    "sha256": "b5b1c277980ba37de4af21da19fd67466e0ebdefba7c0c325d6c9d48c32a94f8",
-    "url": "https://files.pythonhosted.org/packages/fa/ef/32bf79a030d7d0775c31d0c866d68030da386d738be284e8527c0ffa230e/mitmproxy_linux-0.12.15-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
-    "version": "0.12.15"
+    "sha256": "87409215261b56ea7ccfedb0fe37b0f4accdd5e84d32596f6bdbabd0f42e5a9f",
+    "url": "https://files.pythonhosted.org/packages/f2/b2/90837d64dec0aad3483edb0977d4792acf111047415c9dc4e5ed008fc7ff/mitmproxy_linux-0.12.16-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "version": "0.12.16"
   },
   "frozen-mitmproxy-rs": {
     "frozen": "mitmproxy-rs",
     "license": "MIT",
     "members": {
-      "mitmproxy_rs/mitmproxy_rs.abi3.so": "237d523892a47c14d861fb9c340c5f16a21ddeec0c07bf015eab1de14445c6cc"
+      "mitmproxy_rs/mitmproxy_rs.abi3.so": "5ac35e49efcf8b89f6c0bb92b14c12f149fa2a6809bbf4645cc962c4b623197a"
     },
-    "sha256": "dfb364abc722a0c55099047fcdc2987c44d496ea7f5ae199a238268de1b09d15",
-    "url": "https://files.pythonhosted.org/packages/83/d4/6ebfa9950727c8da2a750e0aea64518ac9ed237599cdf3f6d54d01ce1110/mitmproxy_rs-0.12.15-cp312-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
-    "version": "0.12.15"
+    "sha256": "f790729a26e26f3af2542f5a7e274cec757369098b95a25788600e6d1d12166f",
+    "url": "https://files.pythonhosted.org/packages/89/d4/f2f638b4ed4d5f585b2dfcf445d31fed95f0b2d0f79106af49a20656995b/mitmproxy_rs-0.12.16-cp312-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "version": "0.12.16"
   },
   "frozen-pylsqpack": {
     "frozen": "pylsqpack",
     "license": "BSD-3-Clause",
     "members": {
-      "pylsqpack/_binding.abi3.so": "6db1bc28eb6bd93a2ce79af6ec23cb50b2b31739e6e61fb4a871b8905349cc12"
+      "pylsqpack/_binding.abi3.so": "83b562c6fb5cccab81b6c0baedb053077fc1f67097c74227c9d82b0e0dcebb38"
     },
-    "sha256": "829a2466b80af9766cf0ad795b866796a4000cec441a0eb222357efd01ec6d42",
-    "url": "https://files.pythonhosted.org/packages/1f/46/1f0eb601215bc7596e3003dde6a4c9ad457a4ab35405cdcc56c0727cdf49/pylsqpack-0.3.23-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
-    "version": "0.3.23"
+    "sha256": "6ff5229fbfd23e11f821718225a453f8f52a8fe8361e03c40d2502792a69a46a",
+    "url": "https://files.pythonhosted.org/packages/47/eb/6471226b7950bee372ae18ea573e73635388b8918e7bf5f79513b191e8b7/pylsqpack-1.1.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "version": "1.1.1"
   },
   "frozen-pylsqpack-src": {
-    "sha256": "f55b126940d8b3157331f123d4428d703a698a6db65a6a7891f7ec1b90c86c56",
-    "url": "https://files.pythonhosted.org/packages/9a/f3/2681d5d38cd789a62352e105619d353d3c245f463a376c1b9a735e3c47b3/pylsqpack-0.3.23.tar.gz"
+    "sha256": "d20d920ccac8aac5ffa2c65fa2816b76f6d11c47b9b01145ad786fc2399c1b3b",
+    "url": "https://files.pythonhosted.org/packages/d0/ad/626c576d364e011586aede12167836faaf653555888cafcb57000102700a/pylsqpack-1.1.1.tar.gz"
   },
   "fs-2.4.16-py2.py3-none-any.whl": {
     "license": "See wheel metadata",
@@ -4465,35 +4464,17 @@
     "sha256": "8f7f8605d68e15bf32db61ec94eac6fdafc51b1bdbe1e0e0802b57d23f387792",
     "url": "https://repo.maven.apache.org/maven2/commons-cli/commons-cli/1.11.0/commons-cli-1.11.0.jar"
   },
-  "maven-commons-io-2.22.0": {
-    "license": "Apache-2.0",
-    "maven": "commons-io:commons-io:2.22.0",
-    "sha256": "2b9a7b1f726fb86216dbd2c8321eabe0221dbd5b1be81c18e1cb53811b104758",
-    "url": "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.22.0/commons-io-2.22.0.jar"
-  },
-  "maven-commons-lang3-3.20.0": {
-    "license": "Apache-2.0",
-    "maven": "org.apache.commons:commons-lang3:3.20.0",
-    "sha256": "69e5c9fa35da7a51a5fd2099dfe56a2d8d32cf233e2f6d770e796146440263f4",
-    "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.20.0/commons-lang3-3.20.0.jar"
-  },
-  "maven-commons-text-1.15.0": {
-    "license": "Apache-2.0",
-    "maven": "org.apache.commons:commons-text:1.15.0",
-    "sha256": "58d2da30f058512a1e7f914e39241deca4dff5c27a085b4ed2faa9e7208067f6",
-    "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-text/1.15.0/commons-text-1.15.0.jar"
-  },
-  "maven-error_prone_annotations-2.47.0": {
-    "license": "Apache-2.0",
-    "maven": "com.google.errorprone:error_prone_annotations:2.47.0",
-    "sha256": "5364bc6f22e72e98195e406a58d3ba1c09ffa11dea0729592cb870dc2de4056d",
-    "url": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.47.0/error_prone_annotations-2.47.0.jar"
-  },
   "maven-error_prone_annotations-2.48.0": {
     "license": "Apache-2.0",
     "maven": "com.google.errorprone:error_prone_annotations:2.48.0",
     "sha256": "b49c5c958316ed67a09c699dda9aa749caf434d51d863dea599ef36a49b9c855",
     "url": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.jar"
+  },
+  "maven-error_prone_annotations-2.52.0": {
+    "license": "Apache-2.0",
+    "maven": "com.google.errorprone:error_prone_annotations:2.52.0",
+    "sha256": "24822b246a2da324006fc5a1c940b1d2cf9cd716e530155c39fea695d5ab01c4",
+    "url": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.52.0/error_prone_annotations-2.52.0.jar"
   },
   "maven-failureaccess-1.0.3": {
     "license": "Apache-2.0",
@@ -4513,17 +4494,17 @@
     "sha256": "dc573e1fca4fd5454f4a5fd3d7da2df03002876a4175bafc14a95980dd7713b3",
     "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.6.0-jre/guava-33.6.0-jre.jar"
   },
+  "maven-guava-33.8.0-jre": {
+    "license": "Apache-2.0",
+    "maven": "com.google.guava:guava:33.8.0-jre",
+    "sha256": "97b79ec3f2c0a6313a0c2df51ce1abdf8907e6531803467b81efcaaf99b35161",
+    "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.jar"
+  },
   "maven-j2objc-annotations-3.1": {
     "license": "Apache-2.0",
     "maven": "com.google.j2objc:j2objc-annotations:3.1",
     "sha256": "84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b",
     "url": "https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.jar"
-  },
-  "maven-jcommander-1.48": {
-    "license": "Apache-2.0",
-    "maven": "com.beust:jcommander:1.48",
-    "sha256": "a7313fcfde070930e40ec79edf3c5948cf34e4f0d25cb3a09f9963d8bdd84113",
-    "url": "https://repo.maven.apache.org/maven2/com/beust/jcommander/1.48/jcommander-1.48.jar"
   },
   "maven-jsr305-3.0.2": {
     "license": "Apache-2.0 AND CC-BY-2.5",
@@ -4576,14 +4557,14 @@
   },
   "mitmdump": {
     "local_extensions": {
-      "markupsafe/_speedups.cpython-315-x86_64-linux-gnu.so": "6d8a0ecf4cdd6ff8e341d15dfab22289dff203fbf533df76a226adc37fd566c5"
+      "markupsafe/_speedups.cpython-315-x86_64-linux-gnu.so": "130b1fddb938ab8736e66914eb4e0ca6666b2b0241ee717adadf7b8bc936af69"
     },
-    "sha256": "f7b4237f5702f6cd21357fe6e4680a7e905f8f9b816b872230d018ea696c34d5",
-    "url": "https://downloads.mitmproxy.org/12.3.1/mitmproxy-12.3.1-linux-x86_64.tar.gz"
+    "sha256": "76d44fbaaf15eeedad04477e768de6e13053ce03ca137be9676c1a90d80e4042",
+    "url": "https://downloads.mitmproxy.org/12.3.2/mitmproxy-12.3.2-linux-x86_64.tar.gz"
   },
   "mitmdump-license": {
     "sha256": "cc4ab04ed7180af6c0ede7147f9ec2aa05212c088d7b3c8e38bbffe91c9c8f82",
-    "url": "https://raw.githubusercontent.com/mitmproxy/mitmproxy/v12.3.1/LICENSE"
+    "url": "https://raw.githubusercontent.com/mitmproxy/mitmproxy/v12.3.2/LICENSE"
   },
   "mitmdump-openssl-license": {
     "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
@@ -4594,8 +4575,8 @@
     "url": "https://raw.githubusercontent.com/python/cpython/v3.15.1/LICENSE"
   },
   "mitmdump-src": {
-    "sha256": "699d61561cf20f374fd654a30afc0e82af609976b1f589c42e1809210eb6f89b",
-    "url": "https://codeload.github.com/mitmproxy/mitmproxy/tar.gz/refs/tags/v12.3.1"
+    "sha256": "dcc0d7ab18a4b20167fcf5043d5a91eda2da1def54ef6c929262fe81a6a550c6",
+    "url": "https://codeload.github.com/mitmproxy/mitmproxy/tar.gz/refs/tags/v12.3.2"
   },
   "mpdecimal_2.5.1-2build2.debian.tar.xz": {
     "sha256": "547ea3bbf9f6ecfc0d7124881aa6b34816d7c84eff59c23ea5a94213ed8506c3",
@@ -4716,8 +4697,8 @@
     "version": "0.1.1-1"
   },
   "node": {
-    "sha256": "6c172a9ab6718f7b801fb5a7bd486af2ee5e32758086a04b84fcce2aa77095e6",
-    "url": "https://nodejs.org/dist/v24.22.1/node-v24.22.1-linux-x64.tar.xz"
+    "sha256": "e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17",
+    "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.xz"
   },
   "npm-balanced-match": {
     "integrity": "sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==",
@@ -7341,6 +7322,12 @@
     "sha256": "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582",
     "url": "https://static.crates.io/crates/find-msvc-tools/find-msvc-tools-0.1.9.crate"
   },
+  "reference-flate2-1.1.10": {
+    "mitmdump_only": true,
+    "reference": "flate2-1.1.10",
+    "sha256": "6e634e2e0ebac1ee034020da1ca582e17ffe4e0f5e985823721e168928136dcb",
+    "url": "https://static.crates.io/crates/flate2/flate2-1.1.10.crate"
+  },
   "reference-flate2-1.1.11": {
     "reference": "flate2-1.1.11",
     "sha256": "626d4928326b646e70f65ed36fc7cf9f206bdb68a0019ee7c6b4709da4e084c4",
@@ -7661,23 +7648,23 @@
     "sha256": "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70",
     "url": "https://static.crates.io/crates/hex/hex-0.4.3.crate"
   },
-  "reference-hickory-net-0.26.1": {
+  "reference-hickory-net-0.26.3": {
     "mitmdump_only": true,
-    "reference": "hickory-net-0.26.1",
-    "sha256": "e2295ed2f9c31e471e1428a8f88a3f0e1f4b27c15049592138d1eebe9c35b183",
-    "url": "https://static.crates.io/crates/hickory-net/hickory-net-0.26.1.crate"
+    "reference": "hickory-net-0.26.3",
+    "sha256": "c480823ed7c2c5d0f09c41020cb6b7c28029ce60ec42dc942158dcf22f8e0a4d",
+    "url": "https://static.crates.io/crates/hickory-net/hickory-net-0.26.3.crate"
   },
-  "reference-hickory-proto-0.26.1": {
+  "reference-hickory-proto-0.26.3": {
     "mitmdump_only": true,
-    "reference": "hickory-proto-0.26.1",
-    "sha256": "0bab31817bfb44672a252e97fe81cd0c18d1b2cf892108922f6818820df8c643",
-    "url": "https://static.crates.io/crates/hickory-proto/hickory-proto-0.26.1.crate"
+    "reference": "hickory-proto-0.26.3",
+    "sha256": "12b92608f679a6fa515dd1d15c1ff89443026e391200a2c840c7afcba482893d",
+    "url": "https://static.crates.io/crates/hickory-proto/hickory-proto-0.26.3.crate"
   },
-  "reference-hickory-resolver-0.26.1": {
+  "reference-hickory-resolver-0.26.3": {
     "mitmdump_only": true,
-    "reference": "hickory-resolver-0.26.1",
-    "sha256": "f0d58d28879ceecde6607729660c2667a081ccdc082e082675042793960f178c",
-    "url": "https://static.crates.io/crates/hickory-resolver/hickory-resolver-0.26.1.crate"
+    "reference": "hickory-resolver-0.26.3",
+    "sha256": "3f3da5255c95d5a716857d54b5b8f4e8d67c3484d3beaaaae2ce25063b3ba981",
+    "url": "https://static.crates.io/crates/hickory-resolver/hickory-resolver-0.26.3.crate"
   },
   "reference-hmac-0.12.1": {
     "mitmdump_only": true,
@@ -8377,11 +8364,11 @@
     "sha256": "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897",
     "url": "https://static.crates.io/crates/log/log-0.4.29.crate"
   },
-  "reference-log-0.4.33": {
+  "reference-log-0.4.34": {
     "mitmdump_only": true,
-    "reference": "log-0.4.33",
-    "sha256": "0ceec5bc11778974d1bcb055b18002eba7f4b3518b6a0081b3af5f21666da9ad",
-    "url": "https://static.crates.io/crates/log/log-0.4.33.crate"
+    "reference": "log-0.4.34",
+    "sha256": "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6",
+    "url": "https://static.crates.io/crates/log/log-0.4.34.crate"
   },
   "reference-log-0.4.35": {
     "reference": "log-0.4.35",
@@ -9616,11 +9603,11 @@
     "sha256": "d2e8e8bcc7961af1fdac401278c6a831614941f6164ee3bf4ce61b7edb162207",
     "url": "https://static.crates.io/crates/rand/rand-0.10.1.crate"
   },
-  "reference-rand-0.10.2": {
+  "reference-rand-0.10.3": {
     "mitmdump_only": true,
-    "reference": "rand-0.10.2",
-    "sha256": "c7f5fa3a058cd35567ef9bfa5e75732bee0f9e4c55fa90477bef2dfcdbc4be80",
-    "url": "https://static.crates.io/crates/rand/rand-0.10.2.crate"
+    "reference": "rand-0.10.3",
+    "sha256": "65c9fb96cbc91e3478eaae79a69fcd3f1ae4ad052e471fe6732fff548984b4af",
+    "url": "https://static.crates.io/crates/rand/rand-0.10.3.crate"
   },
   "reference-rand-0.8.6": {
     "reference": "rand-0.8.6",
@@ -10825,11 +10812,11 @@
     "sha256": "cb7f578e5945fb242538965c2d0b04418d38ec25c79d160cd279bf0731c8d319",
     "url": "https://static.crates.io/crates/tracing-subscriber/tracing-subscriber-0.3.23.crate"
   },
-  "reference-tree-sitter-0.26.12": {
+  "reference-tree-sitter-0.26.13": {
     "mitmdump_only": true,
-    "reference": "tree-sitter-0.26.12",
-    "sha256": "83c567a8e18ae93f20982c90370b16fd24023aeaf52f6052b96957ab253a0fec",
-    "url": "https://static.crates.io/crates/tree-sitter/tree-sitter-0.26.12.crate"
+    "reference": "tree-sitter-0.26.13",
+    "sha256": "17ebdd3a5a7e28a1890b876fdbd0c3c0fe0a6336cffaa104f11b9f720c9daa29",
+    "url": "https://static.crates.io/crates/tree-sitter/tree-sitter-0.26.13.crate"
   },
   "reference-tree-sitter-css-0.25.0": {
     "mitmdump_only": true,
@@ -10837,11 +10824,11 @@
     "sha256": "a5cbc5e18f29a2c6d6435891f42569525cf95435a3e01c2f1947abcde178686f",
     "url": "https://static.crates.io/crates/tree-sitter-css/tree-sitter-css-0.25.0.crate"
   },
-  "reference-tree-sitter-highlight-0.26.12": {
+  "reference-tree-sitter-highlight-0.26.13": {
     "mitmdump_only": true,
-    "reference": "tree-sitter-highlight-0.26.12",
-    "sha256": "12bf7c298789885e63e7c1c9c86976875136064d23f541007bae3a02a23a74f9",
-    "url": "https://static.crates.io/crates/tree-sitter-highlight/tree-sitter-highlight-0.26.12.crate"
+    "reference": "tree-sitter-highlight-0.26.13",
+    "sha256": "662316ecd27166f79e18865429638c05194aee76a7bc374136d844f05d778f74",
+    "url": "https://static.crates.io/crates/tree-sitter-highlight/tree-sitter-highlight-0.26.13.crate"
   },
   "reference-tree-sitter-javascript-0.25.0": {
     "mitmdump_only": true,
@@ -11443,11 +11430,11 @@
     "sha256": "87ba24419a2078cd2b0f2ede2691b6c66d8e47836da3b6db8265ebad47afbfc7",
     "url": "https://static.crates.io/crates/which/which-4.4.2.crate"
   },
-  "reference-which-8.0.5": {
+  "reference-which-8.0.6": {
     "mitmdump_only": true,
-    "reference": "which-8.0.5",
-    "sha256": "8f3ef584124b911bcc3875c2f1472e80f24361ceb789bd1c62b3e9a3df9ff43c",
-    "url": "https://static.crates.io/crates/which/which-8.0.5.crate"
+    "reference": "which-8.0.6",
+    "sha256": "bae2f2b2b816647a1cab1acc91f5bd20812d53cb344382635ec2181940c8034f",
+    "url": "https://static.crates.io/crates/which/which-8.0.6.crate"
   },
   "reference-widestring-1.2.1": {
     "mitmdump_only": true,
