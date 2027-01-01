@@ -10,6 +10,7 @@ import tarfile
 import tempfile
 
 import android
+import compatibility
 import crates
 import evidence
 import frozen
@@ -248,6 +249,12 @@ def headless_ghidra(cache, app):
 def assemble(cache, lock, app, work, sbom):
     inventory = json.loads((ROOT / 'inventory.json').read_text())
     check_scope(lock, inventory)
+    discovery = discover(cache / 'upstream')
+    if discovery != json.loads((ROOT / 'discovery.json').read_text()):
+        raise ValueError('Review updated upstream dependencies and refresh discovery.json')
+    check_credits(inventory, discovery)
+    compatibility.check_package(cache/'rea', discovery['compatibility'])
+    compatibility.validate(discovery['compatibility'], inventory['tools'], lock)
     app.mkdir()
     for name in ('LICENSE', 'NOTICE'):
         copy(ROOT/name, app/'legal'/name)
@@ -274,6 +281,8 @@ def assemble(cache, lock, app, work, sbom):
     for name in ['apktool', 'jadx-mcp']:
         copy(cache / name, app / (name + '.jar'))
     headless_ghidra(cache, app)
+    compatibility.check_java((app/'ghidra/Ghidra/application.properties').read_text(),
+                             inventory['tools']['jdk']['version'])
     nativeaot(cache, app, work)
     unzip(cache / 'ilspycmd', work / 'ilspy')
     shutil.copytree(work / 'ilspy/tools/net10.0/any', app / 'ilspy')
@@ -306,10 +315,11 @@ def assemble(cache, lock, app, work, sbom):
     if any(inventory['tools']['rea'][k] != package[k] for k in ('version', 'license')):
         raise ValueError('REA manifest differs from inventory')
     npm.check_pins(lock, inventory['tools'])
-    discovery = discover(cache / 'upstream')
-    check_credits(inventory, discovery)
-    if discovery != json.loads((ROOT / 'discovery.json').read_text()):
-        raise ValueError('Review updated upstream dependencies and refresh discovery.json')
+    binding = '@napi-rs/lzma-linux-x64-gnu'
+    lzma = json.loads((modules/'@napi-rs/lzma/package.json').read_text())
+    binding_version = json.loads((modules/binding/'package.json').read_text())['version']
+    if binding_version != lzma['optionalDependencies'][binding] or binding_version != inventory['tools']['lzma']['version']:
+        raise ValueError('LZMA native binding differs from REA')
     reviewed = licensing(lock, app, cache, native_files)
     sbom.write_text(json.dumps(report(lock, inventory, app, reviewed), sort_keys=True, indent=2)+'\n')
     reviewed['sbom_sha256'] = digest(sbom)

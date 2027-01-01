@@ -27,6 +27,47 @@
     "REA_WAKARU_COMMAND",
     "REA_YARA_COMMAND"
   ],
+  "compatibility": {
+    "apktool": {
+      "requires": ">=2.7.0"
+    },
+    "frida": {
+      "requires": "17.31.1"
+    },
+    "ghidra": {
+      "requires": ">=12.2.0 <13.0.0",
+      "verified": "12.2"
+    },
+    "jadx-mcp": {
+      "requires": "0.8.0",
+      "sha256": "4b9a01c23845c123c217840182d2b5f2c26a7ca20dec3d08810b310fc80a2372"
+    },
+    "jdk": {
+      "verified_major": 25
+    },
+    "kuna": {
+      "verified": "1.1000"
+    },
+    "lzma": {
+      "requires": "1.5.3"
+    },
+    "mitmdump": {
+      "requires": "12.3.1"
+    },
+    "node": {
+      "requires": "^22.23.4 || ^24.22.1 || >=26.12.1"
+    },
+    "sigrok-cli": {
+      "requires": "0.7.2"
+    },
+    "wabt": {
+      "requires": ">=1.0.42 <1.1.0",
+      "verified": "1.0.42"
+    },
+    "wakaru": {
+      "requires": "^1.13.0"
+    }
+  },
   "credits": [
     "Android Debug Bridge (adb)",
     "Apktool",
@@ -77,7 +118,7 @@
     "REA_XPROP_COMMAND"
   ],
   "package.json": "bae30f3cac229e774560dc975ecc3c675032509abf7fea48f2a513dc56b6f60a",
-  "reviewed_tree": "d0a36842f8c005f6eb35cf7c7eacaa72af29c8ce006e2698f801eaf3a2726d85",
+  "reviewed_tree": "888a9b997047faa655a14b31afb640be5256364930b970c90648e0987ed6b447",
   "settings": [
     "REA_DARWIN_MODULE_CACHE_PATH",
     "REA_ESPTOOL_PYTHON",

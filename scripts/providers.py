@@ -11,10 +11,11 @@ import tarfile
 import zlib
 from zipfile import BadZipFile
 
+import compatibility
 import refresh_android
 import refresh_frozen
 from fetch import ROOT
-from update import get
+from update import get, prepare
 
 
 def newer(old, observed):
@@ -74,39 +75,102 @@ def resolve(name, item, tag, lock, components):
         replace('yr-src')
 
 
-def propose(folder, observations=None):
-    inv = json.loads((folder/'inventory.json').read_text())
-    lock = json.loads((folder/'sources.json').read_text())
-    previous = json.loads((folder/'providers.json').read_text())
-    observed = previous if observations is None else observations
-    component_path = folder/'packaging/components.json'
-    components = json.loads(component_path.read_text())
-    held = [f"{name} release check failed — {tag['error']}" for name, tag in observed.items()
-            if isinstance(tag, dict)]
+RESOLUTION_ERRORS = (ValueError, KeyError, IndexError, BadZipFile, tarfile.TarError, csv.Error,
+                     zlib.error, subprocess.CalledProcessError)
+
+
+def select(tools, rules, lock, components, observed, held):
     for name in ['node', 'apktool', 'yr', 'mitmdump']:
-        item = inv['tools'][name]
+        item = tools[name]
         old, tag = item['version'], observed[name]
         if not isinstance(tag, str) or not newer(old, tag):
             continue
         version = tag.removeprefix('v')
+        if name != 'yr':  # REA selects YARA-X by command name and has no version constraint.
+            requirement = rules[name]['requires']
+            if not compatibility.accepts(version, requirement):
+                exact = re.fullmatch(compatibility.STABLE, requirement)
+                reason = ('exactly ' if exact else '') + requirement
+                held.append(f"{name} {version} held — REA {tools['rea']['version']} requires {reason}")
+                # The newest release may already be beyond the new bridge profile.
+                if not exact or not newer(old, requirement) or newer(version, requirement):
+                    continue
+                version = requirement
+                tag = ('v' if tag.startswith('v') else '') + version
         candidate, embedded = deepcopy(lock), deepcopy(components)
         try:
             resolve(name, item, tag, candidate, embedded)
-        except (ValueError, KeyError, IndexError, BadZipFile, tarfile.TarError, csv.Error, zlib.error,
-                subprocess.CalledProcessError) as error:
-            message = f'{name} {version} held at {old} — {error}'
-            print(message)
-            held.append(message)
+        except RESOLUTION_ERRORS as error:
+            held.append(f'{name} {version} held at {old} — {error}')
             continue
-        print(f"{name}: {old} -> {version}")
         lock, components = candidate, embedded
         item['version'] = version
-    # Keep the last successful observation for failed feeds without proposing it.
-    feeds = {k: v if isinstance(v, str) else previous[k] for k, v in observed.items()
-             if isinstance(v, str) or k in previous}
-    for filename, document in [('sources.json', lock), ('inventory.json', inv),
-                               ('packaging/components.json', components), ('providers.json', feeds)]:
+    return lock, components
+
+
+def propose(folder, observations=None, *, update_rea=False, native=None):
+    def read(name):
+        return json.loads((folder/name).read_text())
+
+    previous = read('providers.json')
+    observed = previous if observations is None else observations
+    held = [f"{name} release check failed — {tag['error']}" for name, tag in observed.items()
+            if isinstance(tag, dict)]
+    original = read('inventory.json')['tools']
+    current = original['rea']['version']
+
+    def attempt(upgrade):
+        inv, lock = read('inventory.json'), read('sources.json')
+        info = prepare(inv, lock, 'latest') if upgrade else read('discovery.json')
+        rules, tools = info['compatibility'], inv['tools']
+        reasons = []
+        components = read('packaging/components.json')
+        if observations is not None or not native:
+            lock, components = select(tools, rules, lock, components, observed, reasons)
+        snapshot = None
+        if native:
+            # The Ubuntu packages share libraries and source archives. Apply the whole set or none.
+            packages, stamp = native
+            pinned = {key: row for key, row in lock.items() if 'source' not in row}
+            if packages.keys() & pinned.keys():
+                raise ValueError('Native update collides with another input')
+            try:
+                compatibility.validate(rules, tools, pinned | packages)
+            except ValueError as error:
+                reasons.append(f'Native package refresh held — {error}')
+            else:
+                if lock != pinned | packages:
+                    lock, snapshot = pinned | packages, stamp
+        try:
+            compatibility.validate(rules, tools, lock)
+        except ValueError as error:
+            context = ' — '.join([str(error), *reasons])
+            raise ValueError(f"REA {tools['rea']['version']} — {context}") from error
+        files = {'sources.json': lock, 'inventory.json': inv, 'discovery.json': info,
+                 'packaging/components.json': components}
+        return files, snapshot, reasons
+
+    try:
+        files, snapshot, reasons = attempt(update_rea)
+    except RESOLUTION_ERRORS as error:
+        if not update_rea:
+            raise
+        held.append(f'REA held at {current} — {error}')
+        # Restart with the committed graph, including all embedded libraries and notices.
+        files, snapshot, reasons = attempt(False)
+    held.extend(reasons)
+    for name, row in files['inventory.json']['tools'].items():
+        if row['version'] != original[name]['version']:
+            print(f"{name}: {original[name]['version']} -> {row['version']}")
+    for message in held:
+        print(message)
+    # A release feed is a record of availability, independent of the selected version.
+    files['providers.json'] = {k: v if isinstance(v, str) else previous[k] for k, v in observed.items()
+                               if isinstance(v, str) or k in previous}
+    for filename, document in files.items():
         (folder/filename).write_text(json.dumps(document, indent=2, sort_keys=filename!='inventory.json')+'\n')
+    if snapshot:
+        (folder/'packaging/ubuntu-snapshot').write_text(snapshot+'\n')
     return held
 
 
@@ -114,8 +178,24 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--project', type=Path, default=ROOT)
     parser.add_argument('--observations', type=Path)
+    parser.add_argument('--update-rea', action='store_true')
+    parser.add_argument('--refresh-native', action='store_true')
     args = parser.parse_args()
     parent = args.project
-    held = propose(parent, json.loads(args.observations.read_text()) if args.observations else None)
+    native = None
+    native_error = None
+    if args.refresh_native:
+        try:
+            output = subprocess.check_output([ROOT/'scripts/refresh-native.sh', '--resolve'])
+            packages = json.loads(output)
+            native = packages['packages'], packages['snapshot']
+        except RESOLUTION_ERRORS as error:
+            if not args.observations:
+                raise
+            native_error = f'Native package refresh held — {error}'
+    held = propose(parent, json.loads(args.observations.read_text()) if args.observations else None,
+                   update_rea=args.update_rea, native=native)
+    if native_error:
+        held.append(native_error)
     (parent/'tmp').mkdir(exist_ok=True)
     (parent/'tmp/held-updates.md').write_text(''.join(f'- {message}\n' for message in held))

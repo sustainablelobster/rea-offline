@@ -168,22 +168,21 @@ class PackageTests(unittest.TestCase):
             (project/'packaging').mkdir()
             shutil.copyfile(fetch.ROOT/'packaging/components.json', project/'packaging/components.json')
             new_rea = next_patch('rea')
-            node = self.inventory['tools']['node']['version'].encode()
-            with (patch.object(update, 'release', return_value=(new_rea, 'Apache-2.0', {})),
-                  patch.object(update, 'data', return_value=node),
-                  patch.object(npm, 'refresh') as refresh,
-                  patch.object(update, 'discover', return_value={})):
-                update.update(project, new_rea)
-            updated = json.loads((project/'inventory.json').read_text())
-            refresh.assert_called_once()
-            self.assertEqual(updated['tools']['rea']['license'], 'Apache-2.0')
+            info = json.loads((fetch.ROOT/'discovery.json').read_text())
+            info['compatibility']['mitmdump']['requires'] = next_patch('mitmdump')
             observed = {k: self.inventory['tools'][k]['version'] for k in ('node', 'yr', 'apktool', 'mitmdump')}
             observed['mitmdump'] = next_patch('mitmdump')
             (project/'providers.json').write_text(json.dumps(observed))
-            with (patch.object(providers, 'get', return_value=b'updated provider'),
+            with (patch.object(update, 'release', return_value=(new_rea, 'Apache-2.0', {})),
+                  patch.object(update.compatibility, 'check_package'),
+                  patch.object(npm, 'refresh') as refresh,
+                  patch.object(update, 'discover', return_value=info),
+                  patch.object(providers, 'get', return_value=b'updated provider'),
                   patch.object(providers.refresh_frozen, 'refresh', return_value={})):
-                providers.propose(project)
+                self.assertEqual(providers.propose(project, update_rea=True), [])
+            refresh.assert_called_once()
             refreshed = json.loads((project/'inventory.json').read_text())
+            self.assertEqual(refreshed['tools']['rea']['license'], 'Apache-2.0')
             self.assertEqual(refreshed['tools']['rea']['version'], new_rea)
             self.assertEqual(refreshed['tools']['mitmdump']['version'], observed['mitmdump'])
             for key in ('external', 'verification_tools', 'upstream_credits'):

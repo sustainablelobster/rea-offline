@@ -7,6 +7,7 @@ import re
 import tarfile
 
 import android
+import compatibility
 import component_licenses as terms
 import crates
 import evidence
@@ -35,6 +36,7 @@ JDK_COMMANDS = {'java', 'javac', 'jar'}
 
 def discover(archive):
     names = set()
+    modules = {}
     result = {}
     evidence = hashlib.sha256()
     with tarfile.open(archive) as data:
@@ -42,12 +44,18 @@ def discover(archive):
             path = item.name.partition('/')[2]
             if not item.isfile():
                 continue
-            if path not in ['THIRD_PARTY_NOTICES.md', '.gitmodules', 'package.json', 'LICENSE'] and not (
+            if path not in ['THIRD_PARTY_NOTICES.md', '.gitmodules', 'package.json', 'LICENSE',
+                            compatibility.BRIDGE] and not (
                 path.startswith(('src/', 'docs/', '.agents/skills/reverse-engineer-anything/'))
                 and path.endswith(('.ts', '.md')) and '.test.' not in path
             ):
                 continue
             raw = data.extractfile(item).read()
+            if path in compatibility.SOURCE:
+                key = compatibility.SOURCE[path]
+                if key in modules:
+                    raise ValueError(f'Duplicate REA module {path}')
+                modules[key] = raw.decode()
             evidence.update(path.encode()+b'\0'+hashlib.sha256(raw).digest())
             if path == 'THIRD_PARTY_NOTICES.md':
                 rows = re.findall(r'^\| ([^|]+?) +\|', raw.decode(), re.M)
@@ -60,6 +68,7 @@ def discover(archive):
             names.update(s.decode() for s in re.findall(
                 rb'\bREA_[A-Z0-9_]+_(?:COMMAND|PATH|JAR|ARCHIVE|EXECUTABLE|BIN_DIRECTORY|BRIDGE_DIR|MCP_CONFIG|PYTHON|GDB)\b', raw))
     result['reviewed_tree'] = evidence.hexdigest()
+    result['compatibility'] = compatibility.extract(modules)
     launcher = (ROOT/'packaging/AppRun').read_text()
     bundled = set(re.findall(r'^\s*export (REA_\w+)=', launcher, re.M))
     unexpected = bundled & (HOST_SETTINGS | VERIFICATION_SETTINGS)
