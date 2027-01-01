@@ -132,7 +132,9 @@ class RefreshTests(unittest.TestCase):
             root = Path(folder)
             (root/'packaging').mkdir()
             names = ['apktool', 'mitmdump', 'node', 'yr']
-            for file, obj in [('inventory', {'tools': {k: {'version': '1.0.0'} for k in names}}),
+            tools = {k: {'version': '1.0.0'} for k in [*names, 'rea']}
+            rules = {k: {'requires': '^1.0.0'} for k in names if k != 'yr'}
+            for file, obj in [('inventory', {'tools': tools}), ('discovery', {'compatibility': rules}),
                               ('sources', {k: {'url': 'old'} for k in names}),
                               ('providers', {k: '1.1.0' for k in names}),
                               ('packaging/components', [{'version': 'old'}])]:

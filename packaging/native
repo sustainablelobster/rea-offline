@@ -3,6 +3,9 @@ set -eu
 root=$(CDPATH='' cd -- "${0%/*}/.." && pwd -P)
 cmd=${0##*/}
 case "$cmd" in
+  prlimit)
+    # Its child may be the host shell. Keep the bundled libraries local to prlimit.
+    exec /lib64/ld-linux-x86-64.so.2 --library-path "$root/native/lib" "$root/native/bin/prlimit" "$@" ;;
   apktool) exec "$root/jdk/bin/java" -jar "$root/apktool.jar" "$@" ;;
   ilspycmd)
     export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1

@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
-# Regenerate only the Debian package and matching source section of the lock.
+# Apply the same compatibility checks in local and scheduled refreshes.
 set -euo pipefail
+if [[ $# == 0 ]]; then
+    exec python3 scripts/providers.py --refresh-native
+fi
+[[ $1 == --resolve ]]
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 key=A2E402B85A4B70CD78D8A3D9D875551314ECA0F0
@@ -37,13 +41,8 @@ BUILDER
 python3 - "$work/packages.json" "$snapshot" <<'PY'
 import json, sys
 from pathlib import Path
-lock = Path("sources.json")
-current = json.loads(lock.read_text())
-pinned = {key: entry for key, entry in current.items() if 'source' not in entry}
 native = json.loads(Path(sys.argv[1]).read_text())
-if native.keys() & pinned.keys() or not all(f'{k}.deb' in native for k in ['procps','adb','tshark','yara']):
+if not all(f'{k}.deb' in native for k in ['procps','adb','tshark','yara','sigrok-cli']):
     raise ValueError("Review the generated native package set")
-if current != pinned | native:
-    lock.write_text(json.dumps(pinned | native, indent=2, sort_keys=True)+'\n')
-    Path('packaging/ubuntu-snapshot').write_text(sys.argv[2]+'\n')
+print(json.dumps(dict(packages=native, snapshot=sys.argv[2])))
 PY

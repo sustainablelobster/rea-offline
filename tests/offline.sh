@@ -83,6 +83,61 @@ printf '\000asm\001\000\000\000' > empty.wasm
 "$cli" inspect-wasm-artifact /tmp/empty.wasm --json > wasm.json
 "$cli" inspect-with-objdump /bin/true file_headers --json > headers.json
 "$cli" inspect-apktool-client --json > apktool.json
+"$app/bin/prlimit" -- /bin/sh -eu <<'SH'
+test -z "${LD_LIBRARY_PATH:-}"
+SH
+timeout 90 "$cli" inspect-signal-decoders --limit 1 --json > decoders.json || {
+    cat decoders.json >&2
+    exit 1
+}
+timeout 90 "$cli" inspect-adb-client --json > adb.json
+timeout 90 "$cli" inspect-pcap-client --json > pcap.json
+
+# A single empty tnetstring dictionary exercises the offline capture bridge.
+printf '0:}' > sample.mitm
+timeout 90 "$cli" inspect-web-network-capture /tmp/sample.mitm mitmproxy --json > capture.json || {
+    cat capture.json >&2
+    exit 1
+}
+cat > sample.yar <<'YARA'
+rule OfflineTest { strings: $s = "offline fixture" condition: $s }
+YARA
+printf 'offline fixture' > sample.txt
+timeout 90 "$cli" inspect-yara-matches /tmp/sample.txt --rule-paths /tmp/sample.yar --json > matches.json
+
+# Build a tiny unsigned APK using only resources already shipped in Apktool.
+mkdir -p res/values compiled
+"$app/bin/python3" - "$app/apktool.jar" <<'PY'
+import sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as jar:
+    for name in ['prebuilt/linux/aapt2', 'prebuilt/android-framework.jar']:
+        jar.extract(name)
+PY
+chmod u+x prebuilt/linux/aapt2
+cat > AndroidManifest.xml <<'XML'
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.example.offline"
+    android:versionCode="1" android:versionName="1.0">
+    <application android:label="@string/app_name"/>
+</manifest>
+XML
+echo '<resources><string name="app_name">Offline test</string></resources>' > res/values/strings.xml
+prebuilt/linux/aapt2 compile res/values/strings.xml -o compiled
+prebuilt/linux/aapt2 link -I prebuilt/android-framework.jar -o test.apk --manifest AndroidManifest.xml compiled/*.flat
+JAVA_TOOL_OPTIONS="-Duser.home=$HOME" timeout 90 "$cli" decode-android-resources /tmp/test.apk --json > resources.json
+"$app/node/bin/node" - "$app" <<'JS'
+const assert = require('node:assert/strict');
+const rea = process.argv[2] + '/rea';
+assert.ok(require(rea + '/node_modules/semver').satisfies(process.version, require(rea + '/package.json').engines.node));
+const capture = require('./capture.json').normalized_result;
+assert.equal(capture.total_records, 1);
+assert.deepEqual(capture.records[0].reported, {});
+const matches = require('./matches.json').normalized_result;
+assert.equal(matches.implementation, 'yara-x');
+assert.deepEqual(matches.matches.map(m => m.rule), ['OfflineTest']);
+const apk = require('./resources.json').normalized_result;
+assert.equal(apk.metadata.package_name, 'org.example.offline');
+assert.ok(apk.strings.some(s => s.name === 'app_name' && s.value === 'Offline test'));
+JS
 timeout 180 "$cli" setup --client codex --yes --json > setup.json
 # Re-register over an existing installation without duplicating entries.
 timeout 180 "$cli" setup --client codex --yes --json > setup.json

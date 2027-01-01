@@ -9,6 +9,7 @@ import re
 import subprocess
 import tempfile
 
+import compatibility
 import npm
 from catalog import discover
 from fetch import ROOT, digest
@@ -49,9 +50,8 @@ def release(requested, folder):
     return version, meta['license'], pins
 
 
-def update(project, requested):
-    inv = json.loads((project/'inventory.json').read_text())
-    lock = json.loads((project/'sources.json').read_text())
+def prepare(inv, lock, requested):
+    # Keep REA and its npm graph private until all required tools have resolved.
     with tempfile.TemporaryDirectory() as d:
         folder = Path(d)
         version, license_name, pins = release(requested, folder)
@@ -59,14 +59,20 @@ def update(project, requested):
         if version == old and any(lock[key] != value for key, value in pins.items()):
             raise ValueError('Upstream changed an already locked release')
         info = discover(folder/'upstream')
-        if data(folder/'upstream', '.nvmrc').decode().strip().lstrip('v') != inv['tools']['node']['version']:
-            print("Upstream Node baseline changed. Check engine requirements before publication.")
-        print(f"REA {old} -> {version}")
+        compatibility.check_package(folder/'rea', info['compatibility'])
         inv['tools']['rea'].update(version=version, license=license_name)
         npm.refresh(folder, lock, inv['tools'], get)
         lock.update(pins)
-        for name, obj in [('sources', lock), ('discovery', info), ('inventory', inv)]:
-            (project / (name + '.json')).write_text(json.dumps(obj, indent=2, sort_keys=name != 'inventory')+'\n')
+        return info
+
+
+def update(project, requested):
+    inv = json.loads((project/'inventory.json').read_text())
+    lock = json.loads((project/'sources.json').read_text())
+    info = prepare(inv, lock, requested)
+    compatibility.validate(info['compatibility'], inv['tools'], lock)
+    for name, obj in [('sources', lock), ('discovery', info), ('inventory', inv)]:
+        (project / (name + '.json')).write_text(json.dumps(obj, indent=2, sort_keys=name != 'inventory')+'\n')
 
 
 if __name__ == '__main__':
