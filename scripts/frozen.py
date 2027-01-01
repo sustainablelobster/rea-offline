@@ -13,10 +13,13 @@ import component_licenses as terms
 from fetch import ROOT, digest
 
 
-def native_members(path):
+def native_member(name):
+    return name.endswith('.so') or name == 'mitmproxy-linux-redirector'
+
+
+def payloads(raw, extra=()):
     # PyInstaller's cookie precedes optional trailing ELF data. Never extract
     # member paths or import objects from the frozen Python archive.
-    raw = path.read_bytes()
     cookie = struct.Struct('!8sIIII64s')
     pos = raw.rfind(b'MEI\014\013\012\013\016')
     if pos < 0 or pos + cookie.size > len(raw):
@@ -38,7 +41,7 @@ def native_members(path):
             raise ValueError('Invalid archive member')
         name = raw[cursor+18:cursor+n].rstrip(b'\0').decode()
         cursor += n
-        if not (name.endswith('.so') or name == 'mitmproxy-linux-redirector'):
+        if not native_member(name) and name not in extra:
             continue
         if name in output or unpacked > 128*1024*1024:
             raise ValueError(f'Invalid extension {name}')
@@ -50,8 +53,12 @@ def native_members(path):
                 raise ValueError(f'Invalid compressed member {name}')
         if len(data) != unpacked:
             raise ValueError(f'Wrong size for {name}')
-        output[name] = hashlib.sha256(data).hexdigest()
+        output[name] = data
     return output
+
+
+def native_members(path):
+    return {name: hashlib.sha256(data).hexdigest() for name, data in payloads(path.read_bytes()).items()}
 
 
 def install(app, lock, cache):

@@ -1,7 +1,7 @@
 """Check release feeds independently of the versions selected by the package locks."""
 from concurrent.futures import ThreadPoolExecutor
 import json
-from urllib.error import HTTPError
+from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 from fetch import ROOT
@@ -22,13 +22,8 @@ def latest(entry):
         url, field = f'https://api.github.com/repos/{repo}/commits/HEAD', 'sha'
     elif key == 'node':
         url, field = 'https://nodejs.org/dist/index.json', 'version'
-    try:
-        with urlopen(Request(url, headers={'User-Agent': 'rea-offline-maintenance'}), timeout=30) as response:
-            metadata = json.load(response)
-    except HTTPError as error:
-        if error.code == 404:
-            return key, 'No latest release feed. Review manually.'
-        raise
+    with urlopen(Request(url, headers={'User-Agent': 'rea-offline-maintenance'}), timeout=30) as response:
+        metadata = json.load(response)
     if key == 'node':
         major = provider['version'].split('.')[0]
         metadata = next(item for item in metadata if item['version'].startswith('v'+major+'.'))
@@ -38,6 +33,16 @@ def latest(entry):
     if field == 'versions':
         tag = [v for v in tag if '-' not in v][-1]
     return key, tag
+
+
+def observe(entry):
+    try:
+        key, version = latest(entry)
+        if not isinstance(version, str) or not version:
+            raise ValueError('Empty version')
+        return key, version
+    except (URLError, TimeoutError, ValueError, KeyError, IndexError, TypeError, StopIteration) as error:
+        return entry[0], {'error': str(error) or 'No matching release'}
 
 
 if __name__ == '__main__':
@@ -50,5 +55,5 @@ if __name__ == '__main__':
         if 'wheel' in item:
             tools['pypi/'+item['wheel']] = item
     with ThreadPoolExecutor(max_workers=4) as pool:
-        result = dict(pool.map(latest, tools.items()))
+        result = dict(pool.map(observe, tools.items()))
     print(json.dumps(result, indent=2, sort_keys=True))

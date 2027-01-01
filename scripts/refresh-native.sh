@@ -9,7 +9,8 @@ curl -fsSL --retry 3 "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x$k
 fingerprints=$(gpg --batch --with-colons --show-keys "$work/ws.asc" | awk -F: '$1=="pub"{pub=1} $1=="fpr" && pub {print $10; pub=0}')
 [[ "$fingerprints" == "$key" ]]
 chmod 644 "$work/ws.asc"
-docker run --rm -i \
+snapshot=$(date -u +%Y%m%dT000000Z)
+docker run --rm -i -e "SNAPSHOT=$snapshot" \
     -v "$PWD/scripts/native.py:/resolver.py:ro" -v "$work/ws.asc:/ws.asc:ro" \
     -v /etc/ssl/certs/ca-certificates.crt:/mounted.crt:ro \
     ubuntu:22.04 bash -se >"$work/packages.json" <<'BUILDER'
@@ -17,7 +18,8 @@ export DEBIAN_FRONTEND=noninteractive
 echo force-unsafe-io >/etc/dpkg/dpkg.cfg.d/fast-temporary-builder
 mkdir -p /etc/ssl/certs
 cp /mounted.crt /etc/ssl/certs/ca-certificates.crt
-sed -i 's|http://|https://|g' /etc/apt/sources.list
+# Resolve against the same archive that will back up the normal mirror.
+sed -Ei "s#https?://(archive|security)\.ubuntu\.com/ubuntu/? #https://snapshot.ubuntu.com/ubuntu/$SNAPSHOT/ #g" /etc/apt/sources.list
 sed -n 's/^deb /deb-src /p' /etc/apt/sources.list >/etc/apt/sources.list.d/src.list
 cat >/etc/apt/sources.list.d/ws.list <<'SOURCES'
 deb [signed-by=/ws.asc] https://ppa.launchpadcontent.net/wireshark-dev/stable/ubuntu jammy main
@@ -32,13 +34,16 @@ apt-get -o Acquire::Retries=3 -y --no-install-recommends install \
     android-sdk-libsparse-utils unar zstd partclone cabextract unzip bzip2 xz-utils >&2
 python3.10 /resolver.py
 BUILDER
-python3 - "$work/packages.json" <<'PY'
+python3 - "$work/packages.json" "$snapshot" <<'PY'
 import json, sys
 from pathlib import Path
 lock = Path("sources.json")
-pinned = {key: entry for key, entry in json.loads(lock.read_text()).items() if 'source' not in entry}
+current = json.loads(lock.read_text())
+pinned = {key: entry for key, entry in current.items() if 'source' not in entry}
 native = json.loads(Path(sys.argv[1]).read_text())
 if native.keys() & pinned.keys() or not all(f'{k}.deb' in native for k in ['procps','adb','tshark','yara']):
     raise ValueError("Review the generated native package set")
-lock.write_text(json.dumps(pinned | native, indent=2, sort_keys=True)+'\n')
+if current != pinned | native:
+    lock.write_text(json.dumps(pinned | native, indent=2, sort_keys=True)+'\n')
+    Path('packaging/ubuntu-snapshot').write_text(sys.argv[2]+'\n')
 PY

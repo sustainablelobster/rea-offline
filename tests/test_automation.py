@@ -22,12 +22,17 @@ class ProposalTests(unittest.TestCase):
         self.git('remote', 'add', 'origin', str(self.work/'origin.git'))
         for name in ('inventory', 'discovery', 'providers', 'sources'):
             (self.work/f'{name}.json').write_text('{"tools":{"rea":{"version":"7.2.0"}}}')
-        self.git('add', '*.json')
+        (self.work/'packaging').mkdir()
+        (self.work/'packaging/components.json').write_text('[]')
+        (self.work/'packaging/ubuntu-snapshot').write_text('20261230T000000Z')
+        self.git('add', '*.json', 'packaging')
         self.git('-c', 'user.name=Test', '-c', 'user.email=test@example.org', 'commit', '-qm', 'base')
         cli = self.work/'gh'
         cli.write_text('#!' + shutil.which('sh') + r"""
 echo "$@" >> calls
 case "$1 $2" in
+  "issue list") echo "${EXISTING:-}" ;;
+  "issue create") exit 0 ;;
   "pr list") echo "${STATE:-}" ;;
   "pr create") test "${FAIL:-}" != create ;;
   "run list") echo "${RUN:-}" ;;
@@ -56,6 +61,29 @@ esac
         proposal = self.propose()
         self.assertIn('rea — absent → MIT', proposal)
         self.assertIn('example — absent → ISC', proposal)
+
+    def test_held_updates_and_dependency_summary(self):
+        (self.work/'tmp').mkdir()
+        (self.work/'tmp/held-updates.md').write_text('- tool held at 1.0.0 — missing dependency')
+        self.assertIn('issue create', self.propose())
+        self.assertNotIn('issue create', self.propose(EXISTING='12'))
+        (self.work/'inventory.json').write_text('{"tools":{"rea":{"version":"7.2.1"}}}')
+        (self.work/'packaging/components.json').write_text(
+            '[{"name":"libpng","parent":"apktool","version":"2"}]')
+        (self.work/'packaging/ubuntu-snapshot').write_text('20270101T000000Z')
+        proposal = self.propose()
+        self.assertIn('rea — 7.2.0 → 7.2.1', proposal)
+        self.assertIn('apktool / libpng — absent → 2', proposal)
+        self.assertIn('missing dependency', proposal)
+        self.assertNotIn('issue create', proposal)
+
+    def test_unexpected_changes_are_rejected(self):
+        (self.work/'inventory.json').write_text('{}')
+        (self.work/'README.md').write_text('original')
+        self.git('add', 'README.md')
+        self.git('-c', 'user.name=Test', '-c', 'user.email=test@example.org', 'commit', '-qm', 'readme')
+        (self.work/'README.md').write_text('unrelated edits')
+        self.assertEqual(self.propose(False), '')
 
     def test_release_tags(self):
         commit = self.git('rev-parse', 'HEAD')

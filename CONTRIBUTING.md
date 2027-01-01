@@ -36,7 +36,14 @@ Keep the AppImage relocatable and use the statically linked Type 2 runtime.
 Browsers, Docker, agent clients and models stay on the host.
 
 Review dependency changes in the pull request, including
-[automated updates](.github/workflows/update.yml).
+[automated updates](.github/workflows/update.yml). The updater keeps the
+installed version of a tool when it cannot verify an upgrade. Check the
+held updates in the PR or the discovery run summary. If there is no diff,
+the workflow tracks held updates in an issue.
+
+Ubuntu downloads fall back to the [snapshot archive](https://snapshot.ubuntu.com/)
+with the same checksums. The weekly native refresh updates the snapshot
+date when its package set changes.
 
 - Check the URL and hash in [sources.json](sources.json), the tool's role in
   [inventory.json](inventory.json) and any new [upstream settings](discovery.json).

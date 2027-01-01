@@ -165,6 +165,8 @@ class PackageTests(unittest.TestCase):
             for filename in ('inventory.json', 'sources.json'):
                 # The Nix store is read-only. The updater writes to its temporary checkout.
                 shutil.copyfile(fetch.ROOT/filename, project/filename)
+            (project/'packaging').mkdir()
+            shutil.copyfile(fetch.ROOT/'packaging/components.json', project/'packaging/components.json')
             new_rea = next_patch('rea')
             node = self.inventory['tools']['node']['version'].encode()
             with (patch.object(update, 'release', return_value=(new_rea, 'Apache-2.0', {})),
@@ -178,7 +180,8 @@ class PackageTests(unittest.TestCase):
             observed = {k: self.inventory['tools'][k]['version'] for k in ('node', 'yr', 'apktool', 'mitmdump')}
             observed['mitmdump'] = next_patch('mitmdump')
             (project/'providers.json').write_text(json.dumps(observed))
-            with patch.object(providers, 'get', return_value=b'updated provider'):
+            with (patch.object(providers, 'get', return_value=b'updated provider'),
+                  patch.object(providers.refresh_frozen, 'refresh', return_value={})):
                 providers.propose(project)
             refreshed = json.loads((project/'inventory.json').read_text())
             self.assertEqual(refreshed['tools']['rea']['version'], new_rea)
