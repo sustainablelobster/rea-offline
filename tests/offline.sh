@@ -83,7 +83,13 @@ printf '\000asm\001\000\000\000' > empty.wasm
 "$cli" inspect-wasm-artifact /tmp/empty.wasm --json > wasm.json
 "$cli" inspect-with-objdump /bin/true file_headers --json > headers.json
 "$cli" inspect-apktool-client --json > apktool.json
-timeout 90 "$cli" inspect-signal-decoders --limit 1 --json > decoders.json
+"$app/bin/prlimit" -- /bin/sh -eu <<'SH'
+test -z "${LD_LIBRARY_PATH:-}"
+SH
+timeout 90 "$cli" inspect-signal-decoders --limit 1 --json > decoders.json || {
+    cat decoders.json >&2
+    exit 1
+}
 timeout 90 "$cli" inspect-adb-client --json > adb.json
 timeout 90 "$cli" inspect-pcap-client --json > pcap.json
 
