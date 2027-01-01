@@ -312,10 +312,10 @@ def licensing(lock, app, source_dir, native_files):
         for path in pkg.get('notices', []):
             notice_files[path] = digest(app/path)
     upstream_notices.check(lock, notice_files)
-    upstream_notices.validate_upstream(app)
+    upstream_notices.validate_upstream(app, lock)
     return dict(packages=records, jars=archives, firmware=firmware, input_digest=input_digest(),
                 aapt2_libraries={name: 'legal/notices/aapt2-'+suffix
-                                 for name, suffix in upstream_notices.AAPT2.items()},
+                                 for name, suffix in upstream_notices.aapt2_libraries(lock).items()},
                 native_files=evidence.native_files(app, lock, native_files), firmware_links=evidence.firmware_links(app),
                 frozen=frozen.inventory(app, lock),
                 android=android.inventory(app, lock), rust_references=evidence.rust_references(app, lock, binaries),
@@ -359,7 +359,7 @@ def check_component_evidence(lock, data, sbom):
             if data['notice_files'].get('legal/'+name) != digest(ROOT/name):
                 raise ValueError(f'Unexpected packaging {name}')
         if data['aapt2_libraries'] != {name: 'legal/notices/aapt2-'+suffix
-                                      for name, suffix in upstream_notices.AAPT2.items()}:
+                                      for name, suffix in upstream_notices.aapt2_libraries(lock).items()}:
             raise ValueError('Incomplete aapt2 license mapping')
         android.check(lock, data, sbom)
         frozen.check(lock, data, sbom)

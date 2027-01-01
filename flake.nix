@@ -15,10 +15,14 @@
       # Maven Central rate-limits shared runners. Try Google's mirror first.
       mavenCentral = "https://repo.maven.apache.org/maven2/";
       mavenMirror = "https://maven-central.storage-download.googleapis.com/maven2/";
+      ubuntu = "https://archive.ubuntu.com/ubuntu/";
+      snapshot = lib.removeSuffix "\n" (builtins.readFile ./packaging/ubuntu-snapshot);
       fetchUrls = url:
         lib.optional (lib.hasPrefix mavenCentral url)
           (mavenMirror + lib.removePrefix mavenCentral url)
-        ++ [ url ];
+        ++ [ url ]
+        ++ lib.optional (lib.hasPrefix ubuntu url)
+          ("https://snapshot.ubuntu.com/ubuntu/${snapshot}/" + lib.removePrefix ubuntu url);
       inputs = pkgs.linkFarm "rea-sources" (lib.mapAttrsToList (name: entry: {
         inherit name;
         path = pkgs.fetchurl {

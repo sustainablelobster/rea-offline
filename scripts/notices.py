@@ -108,16 +108,49 @@ def build_manifests(app, lock):
         yield path, name, sha
 
 
-def validate_upstream(app):
-    folder = app/'legal/notices'
-    bp = (folder/'aapt2-blueprint-notice').read_text()
-    defaults = bp.split('name: "aapt2_defaults",', 1)[1].split('\n}', 1)[0]
-    static = defaults.split('static_libs: [', 1)[1].split(']', 1)[0]
-    if set(re.findall(r'"(lib[^"]+)"', static)) != AAPT2.keys() - {'libc++_static'} or (
-            'stl: "libc++_static"' not in defaults or 'static_executable: true' not in bp):
-        raise ValueError('Review the aapt2 static libraries')
-    if 'android-16-release' not in (folder/'aapt2-build-notice').read_text():
+def android_release(guide):
+    releases = re.findall(r'^\s*\* aapt2 - `android-(\d+)-release`\s*$', guide, re.M)
+    if releases not in (['16'], ['17']):
         raise ValueError('Review the Apktool Android build branch')
+    return releases[0]
+
+
+def aapt2_libraries(lock):
+    tags = set()
+    for key, row in lock.items():
+        if key.startswith('aapt2-') and row.get('notice_format') == 'gitiles':
+            tag, = re.findall(r'/android-(\d+)\.0\.0_r1/', row['url'])
+            tags.add(tag)
+    if tags == {'16'}:
+        return AAPT2
+    if tags != {'17'}:
+        raise ValueError('Inconsistent aapt2 notice versions')
+    libs = AAPT2.copy()
+    libs['libprotobuf-cpp-lite'] = libs.pop('libprotobuf-cpp-full')
+    libs['android.content.res.flags-aconfig-cc-host-ro'] = 'framework-notice'
+    return libs
+
+
+def validate_aapt2(bp, guide, lock):
+    release = android_release(guide)
+    if f'/android-{release}.0.0_r1/' not in lock['aapt2-linux-clang-notice']['url']:
+        raise ValueError('Android notices differ from the build branch')
+    defaults = bp.split('name: "aapt2_defaults",', 1)[1].split('\n}', 1)[0]
+    binary = bp.split('name: "aapt2",', 1)[1].split('\n}', 1)[0]
+    # Both releases have common defaults. Android 17 moves some libraries to
+    # target.host and adds device-only dependencies that do not ship here.
+    common, = re.findall(r'^    static_libs: \[([^\]]+)\]', defaults, re.M)
+    host = re.findall(r'\bhost: \{\s*static_libs: \[([^\]]+)\]', defaults)
+    libs = set(re.findall(r'"([^"]+)"', common + ''.join(host)))
+    if (libs != aapt2_libraries(lock).keys() - {'libc++_static'} or
+            'stl: "libc++_static"' not in defaults or 'static_executable: true' not in binary):
+        raise ValueError('Review the aapt2 static libraries')
+
+
+def validate_upstream(app, lock):
+    folder = app/'legal/notices'
+    validate_aapt2((folder/'aapt2-blueprint-notice').read_text(),
+                   (folder/'aapt2-build-notice').read_text(), lock)
 
 
 def check(lock, files):

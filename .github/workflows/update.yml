@@ -18,8 +18,8 @@ jobs:
       - name: Resolve proposed updates
         run: |
           python3 scripts/update.py
-          python3 scripts/check-tools.py > providers.json
-          python3 scripts/providers.py
+          python3 scripts/check-tools.py > "$RUNNER_TEMP/observed.json"
+          python3 scripts/providers.py --observations "$RUNNER_TEMP/observed.json"
           if [[ $(date -u +%u) == 1 ]]; then scripts/refresh-native.sh; fi
       - name: Open or resume draft and request a candidate build
         env:

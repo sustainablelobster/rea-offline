@@ -72,6 +72,16 @@ def install(app, lock, cache):
                 raise ValueError(f'Missing Maven evidence for {identity}')
 
 
+def prebuilt(jar):
+    resources = {}
+    for m in jar.infolist():
+        if m.filename.startswith('prebuilt/') and not m.is_dir():
+            if m.filename in resources:
+                raise ValueError(f'Duplicate resource {m.filename}')
+            resources[m.filename] = dict(size=m.file_size, sha256=hashlib.sha256(jar.read(m)).hexdigest())
+    return resources
+
+
 def inventory(app, lock):
     pins = {pin['maven']: k for k, pin in lock.items() if 'maven' in pin}
     packages, resources = {}, {}
@@ -89,9 +99,7 @@ def inventory(app, lock):
                     packages[identity] = dict(input=key, notices=files, parents={})
                 packages[identity]['parents'][path.name] = sha
             if parent == 'apktool':
-                for m in jar.infolist():
-                    if m.filename.startswith('prebuilt/') and not m.is_dir():
-                        resources[m.filename] = dict(size=m.file_size, sha256=hashlib.sha256(jar.read(m)).hexdigest())
+                resources = prebuilt(jar)
     if packages.keys() != pins.keys() or resources != lock['apktool']['resources']:
         raise ValueError('Review Android embedded packages and platform resources')
     return dict(packages=packages, resources=resources)

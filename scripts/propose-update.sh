@@ -2,8 +2,21 @@
 # Called from a fresh main checkout after the resolvers run.
 set -euo pipefail
 git diff --cached --quiet || { echo 'Unexpected staged changes' >&2; exit 1; }
-git add discovery.json inventory.json providers.json sources.json
+git add discovery.json inventory.json providers.json sources.json packaging/components.json packaging/ubuntu-snapshot
 git diff --quiet || { echo 'Unexpected resolver changes' >&2; exit 1; }
+held=tmp/held-updates.md
+if [[ -s $held ]]; then
+  [[ -z ${GITHUB_STEP_SUMMARY:-} ]] || cat "$held" >> "$GITHUB_STEP_SUMMARY"
+  # A previously observed version may need attention even when the tree is unchanged.
+  if git diff --cached --quiet; then
+    title='REA provider updates need review'
+    existing=$(gh issue list --state open --search "in:title \"$title\"" --json title,number \
+      --jq 'map(select(.title == "REA provider updates need review"))[0].number // empty')
+    if [[ -z $existing ]]; then
+      gh issue create --title "$title" --body-file "$held"
+    fi
+  fi
+fi
 git diff --cached --quiet && exit 0
 
 version=$(jq -er '.tools.rea.version' inventory.json)
@@ -33,21 +46,12 @@ case "$state" in
   CLOSED|MERGED) exit 0 ;;
   OPEN) ;;
   '')
-    changes=$(jq -rs '
-      def licenses:
-        with_entries(select(.value.license != null) | .value = .value.license);
-      ((.[0].tools | licenses) + (.[1] | licenses)) as $old |
-      ((.[2].tools | licenses) + (.[3] | licenses)) as $new |
-      (($old + $new) | keys[]) as $name |
-      select($old[$name] != $new[$name]) |
-      "- \($name) — \($old[$name] // "absent") → \($new[$name] // "absent")"
-    ' <(git show HEAD:inventory.json) <(git show HEAD:sources.json) inventory.json sources.json)
+    body=$(python3 "$(dirname "$0")/update_summary.py")
+    if [[ -s $held ]]; then
+      body+=$'\n\n### Held updates\n'"$(cat "$held")"
+    fi
     gh pr create --draft --base main --head "$branch" \
-        --title "Review REA $version and provider updates" \
-        --body "Review dependency discovery, licensing and offline checks. providers.json tracks available releases independently of the tested pins in sources.json.
-
-### Declared license changes
-${changes:-No changes to declared licenses.}" ;;
+        --title "Review REA $version and provider updates" --body "$body" ;;
   *) echo "Unexpected pull request state $state" >&2; exit 1 ;;
 esac
 

@@ -300,6 +300,30 @@ def check_native(lock, files):
                 raise ValueError(f'Missing native file for {key}: {name}')
 
 
+def rust_notice(archive, row):
+    identity = row['reference']
+    manifest = archive.extractfile(identity+'/Cargo.toml').read()
+    pkg = tomllib.loads(manifest.decode())['package']
+    if identity != pkg['name']+'-'+pkg['version']:
+        raise ValueError(f'Unexpected reference archive {identity}')
+    parts = [manifest]
+    for item in archive:
+        # Files such as src/copying.rs implement code, not terms.
+        if Path(item.name).suffix.lower() in {'.rs', '.yml'}:
+            continue
+        if item.isfile() and item.size and re.match(
+                'licen[cs]e|copying|notice|copyright|unlicense', Path(item.name).name, re.I):
+            parts.extend([item.name.encode(), archive.extractfile(item).read()])
+    if 'header' in row:
+        header = archive.extractfile(identity+'/'+row['header']).read().splitlines()
+        parts.extend(line for line in header if line.startswith(b'//'))
+    if 'supplement' in row:
+        parts.append(('Supplement: '+row['supplement']).encode())
+    elif len(parts) == 1:
+        raise ValueError(f'No matching notice for {identity}')
+    return b'\n\n'.join(parts)+b'\n'
+
+
 def rust_notices(cache, lock, app):
     """Keep the upstream text for path matches without inferring a dependency graph."""
     target = app/'legal/notices/rust'
@@ -309,26 +333,7 @@ def rust_notices(cache, lock, app):
             continue
         identity = row['reference']
         with tarfile.open(cache/key) as archive:
-            manifest = archive.extractfile(identity+'/Cargo.toml').read()
-            pkg = tomllib.loads(manifest.decode())['package']
-            if identity != pkg['name']+'-'+pkg['version']:
-                raise ValueError(f'Unexpected reference archive {key}')
-            parts = [manifest]
-            for item in archive:
-                # Files such as src/copying.rs implement code, not terms.
-                if Path(item.name).suffix.lower() in {'.rs', '.yml'}:
-                    continue
-                if item.isfile() and item.size and re.match(
-                        'licen[cs]e|copying|notice|copyright|unlicense', Path(item.name).name, re.I):
-                    parts.extend([item.name.encode(), archive.extractfile(item).read()])
-            if 'header' in row:
-                header = archive.extractfile(identity+'/'+row['header']).read().splitlines()
-                parts.extend(line for line in header if line.startswith(b'//'))
-            if 'supplement' in row:
-                parts.append(('Supplement: '+row['supplement']).encode())
-            elif len(parts) == 1:
-                raise ValueError(f'No matching notice for {identity}')
-            (target/(identity+'.txt')).write_bytes(b'\n\n'.join(parts)+b'\n')
+            (target/(identity+'.txt')).write_bytes(rust_notice(archive, row))
 
 
 def rust_references(app, lock, binaries):
@@ -378,6 +383,13 @@ def rust_references(app, lock, binaries):
             observe(component['name']+'-'+component['version'], path, sha)
     for path, identity, sha in notices.build_manifests(app, lock):
         observe(identity, path, sha)
+    for name, key in refs.items():
+        if name not in result:
+            continue
+        ref = result[name]
+        exclusive = not ref['observed_in'] and all(p.startswith('legal/notices/frozen-') for p in ref['manifests'])
+        if exclusive != lock[key].get('mitmdump_only', False):
+            raise ValueError(f'Review shared Rust reference {name}')
     if refs.keys() - result.keys():
         raise ValueError('Stale Rust notice references')
     return result

@@ -10,6 +10,14 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+UBUNTU = 'https://archive.ubuntu.com/ubuntu/'
+
+
+def mirrors(url):
+    yield url
+    if url.startswith(UBUNTU):
+        stamp = (ROOT/'packaging/ubuntu-snapshot').read_text().strip()
+        yield f"https://snapshot.ubuntu.com/ubuntu/{stamp}/{url.removeprefix(UBUNTU)}"
 
 
 def digest(path):
@@ -27,8 +35,13 @@ def check(name, entry, cache, offline):
         raise ValueError(f"missing or corrupt input {name}")
     with tempfile.TemporaryDirectory(dir=cache) as folder:
         part = Path(folder) / name
-        subprocess.run(['curl', '--proto', '=https', '-fsSL', '--retry', '3', '--retry-all-errors',
-                        '--max-time', '600', '-o', part, entry['url']], check=True)
+        for url in mirrors(entry['url']):
+            result = subprocess.run(['curl', '--proto', '=https', '-fsSL', '--retry', '3',
+                                     '--max-time', '600', '-o', part, url])
+            if result.returncode == 0:
+                break
+        else:
+            result.check_returncode()
         if digest(part) != entry['sha256']:
             raise ValueError(f"wrong hash for {name}")
         os.replace(part, path)
