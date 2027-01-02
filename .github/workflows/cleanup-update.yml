@@ -1,6 +1,6 @@
 name: Clean up update branch
 on:
-  pull_request_target:
+  pull_request:
     types: [closed]
     branches: [main]
 permissions:
