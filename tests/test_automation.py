@@ -1,4 +1,5 @@
 """Exercise proposal retries against a real local origin and a fake GitHub CLI."""
+import json
 import os
 from pathlib import Path
 import shutil
@@ -37,6 +38,12 @@ case "$1 $2" in
   "pr create") test "${FAIL:-}" != create ;;
   "run list") echo "${RUN:-}" ;;
   "workflow run") test "${FAIL:-}" != dispatch ;;
+  "api repos/test/rea/pulls/1") echo "$PR" ;;
+  "api repos/test/rea/git/commits/"*) git show -s --format='{"parents":[{"sha":"%P"}],"tree":{"sha":"%T"}}' "${2##*/}" ;;
+  "api --paginate")
+    test "${FAIL:-}" != list || exit 1
+    if test -n "${RACE_PUSH:-}"; then git push -qf origin "$RACE_PUSH"; fi
+    echo "$ACTIVE" ;;
   *) exit 2 ;;
 esac
 """)
@@ -136,6 +143,64 @@ esac
             self.assertNotIn('workflow run', final)
         self.git('push', '-qf', 'origin', f'HEAD:{ref}')
         self.assertEqual(self.propose(False), '')
+
+    def create_update(self):
+        (self.work/'providers.json').write_text('{}')
+        self.propose()
+        self.head, self.ref = self.git('ls-remote', '--heads', 'origin').split()
+        self.branch = self.ref.removeprefix('refs/heads/')
+
+    def cleanup(self, *, state='closed', merged=False, author='github-actions[bot]', repo='test/rea',
+                branch=None, head=None, active=(), success=True, **env):
+        pr = {'state': state, 'merged': merged, 'user': {'login': author}, 'base': {'ref': 'main'},
+              'head': {'sha': head or self.head, 'ref': branch or self.branch, 'repo': {'full_name': repo}}}
+        proc = subprocess.run(['bash', PROPOSE.with_name('cleanup-update.sh'), '1', self.head],
+                              cwd=self.work, capture_output=True, text=True,
+                              env=self.env | dict(GITHUB_REPOSITORY='test/rea', PR=json.dumps(pr),
+                                                  ACTIVE=json.dumps(active)) | env)
+        self.assertEqual(proc.returncode == 0, success, proc.stderr)
+
+    def test_cleanup_and_retry_after_closure(self):
+        for state in ('CLOSED', 'MERGED'):
+            with self.subTest(state=state):
+                self.create_update()
+                self.cleanup(merged=state == 'MERGED')
+                self.assertEqual(self.git('ls-remote', '--heads', 'origin'), '')
+                self.cleanup(merged=state == 'MERGED')
+                calls = self.propose(STATE=state)
+                self.assertNotIn('pr create', calls)
+                self.assertNotIn('workflow run', calls)
+                self.assertEqual(self.git('ls-remote', '--heads', 'origin'), '')
+
+    def test_cleanup_keeps_ineligible_branches(self):
+        self.create_update()
+        self.git('push', '-q', 'origin', f'{self.head}:refs/heads/automation/rea-other')
+        refs = self.git('ls-remote', '--heads', 'origin')
+        for case in (dict(state='open'), dict(author='human'), dict(repo='fork/rea'),
+                     dict(branch='automation/rea-other'), dict(head='0'*40),
+                     dict(active=[{'head': {'ref': self.branch}}]),
+                     dict(active=[{'base': {'ref': self.branch}}]),
+                     dict(FAIL='list', success=False)):
+            with self.subTest(case=case):
+                self.cleanup(**case)
+                self.assertEqual(self.git('ls-remote', '--heads', 'origin'), refs)
+
+    def test_cleanup_keeps_edits_before_and_after_closure(self):
+        self.create_update()
+        # Advance the branch between ls-remote and the push to exercise the lease.
+        self.cleanup(RACE_PUSH=f'HEAD:{self.ref}', success=False)
+        changed = self.git('rev-parse', 'HEAD')
+        self.cleanup()
+        self.assertEqual(self.git('ls-remote', '--heads', 'origin').split()[0], changed)
+        # If the edit preceded closure, even the PR and event agree on the new tip.
+        self.head = changed
+        self.cleanup()
+        self.assertEqual(self.git('ls-remote', '--heads', 'origin').split()[0], changed)
+
+    def test_concurrent_deletion_is_harmless(self):
+        self.create_update()
+        self.cleanup(RACE_PUSH=f':{self.ref}')
+        self.assertEqual(self.git('ls-remote', '--heads', 'origin'), '')
 
 
 if __name__ == '__main__':

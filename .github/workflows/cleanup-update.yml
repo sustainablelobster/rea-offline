@@ -1,0 +1,26 @@
+name: Clean up update branch
+on:
+  pull_request_target:
+    types: [closed]
+    branches: [main]
+permissions:
+  contents: write
+  pull-requests: read
+jobs:
+  cleanup:
+    if: >-
+      github.event.pull_request.user.login == 'github-actions[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'automation/rea-')
+    runs-on: ubuntu-24.04
+    steps:
+      # Only run the cleanup script from the trusted base repository.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+      - name: Remove the closed proposal's unchanged branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.number }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: scripts/cleanup-update.sh "$PR_NUMBER" "$PR_HEAD"
