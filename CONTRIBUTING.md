@@ -43,8 +43,9 @@ When a required tool is unavailable, the updater keeps the current REA
 release and resolves other updates against it. Check the PR or discovery
 summary for held updates. With no diff, the workflow tracks them in an issue.
 
-Closing or merging an update PR removes its bot branch if it is unchanged
-and no other open PR uses it. The updater skips the same proposal on retries.
+GitHub deletes branches after merge. To decline an update and remove its
+branch, run `gh pr close <number> --delete-branch`. The updater skips the
+same proposal on retries.
 
 Ubuntu downloads fall back to the [snapshot archive](https://snapshot.ubuntu.com/)
 with the same checksums. The weekly native refresh updates the snapshot
